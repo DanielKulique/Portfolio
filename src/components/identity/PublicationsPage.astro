@@ -18,7 +18,7 @@ const types = [...new Set(publications.map(({ data }) => data.type))];
   description={t.publicationsIntro}
 >
   <div class="shell directory-stack" data-publications>
-    <form class="publication-filters" hidden aria-label={t.publications}>
+    <form class="publication-filters" aria-label={t.publications}>
       <label>
         {t.search}
         <input type="search" name="title" />
@@ -42,7 +42,7 @@ const types = [...new Set(publications.map(({ data }) => data.type))];
         </select>
       </label>
     </form>
-    <p role="status" class="publication-status" hidden>
+    <p role="status" class="publication-status">
       {t.found} <span data-publication-count>{publications.length}</span>
     </p>
     <p data-publication-empty hidden>
@@ -112,8 +112,6 @@ const types = [...new Set(publications.map(({ data }) => data.type))];
     }
     form.addEventListener('submit', (event) => event.preventDefault());
     form.addEventListener('input', filter);
-    form.hidden = false;
-    status.hidden = false;
     filter();
   }
 </script>

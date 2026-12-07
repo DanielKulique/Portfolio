@@ -105,6 +105,11 @@
   margin-top: 0.35rem;
 }
 
+:root:not([data-js])
+  :is(.publication-filters, .publication-status, .share-actions button) {
+  display: none;
+}
+
 .publication-filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(6.25rem, 0.3fr) minmax(
@@ -225,13 +230,13 @@
 }
 
 @media (max-width: 800px) {
-  .site-header:not([data-menu-ready]) .header-inner {
+  :root:not([data-js]) .site-header .header-inner {
     height: auto;
     min-height: 72px;
     flex-wrap: wrap;
   }
 
-  .site-header:not([data-menu-ready]) #navigation {
+  :root:not([data-js]) .site-header #navigation {
     position: static;
     display: flex;
     flex-basis: 100%;
@@ -242,7 +247,7 @@
     background: transparent;
   }
 
-  .site-header:not([data-menu-ready]) .mobile-toggle {
+  :root:not([data-js]) .site-header .mobile-toggle {
     display: none;
   }
 }

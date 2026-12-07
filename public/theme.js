@@ -1,4 +1,5 @@
-/* Apply theme before paint; fall back gracefully when storage is unavailable. */
+/* Apply the theme and mobile navigation layout before the body is rendered. */
+document.documentElement.dataset.js = '';
 try {
   const saved = localStorage.getItem('theme');
   document.documentElement.dataset.theme =

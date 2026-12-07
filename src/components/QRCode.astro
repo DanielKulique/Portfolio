@@ -40,10 +40,10 @@ const filename = `daniel-kulique-${target.id}`;
         <input class="share-address" type="url" readonly value={target.href} />
       </label>
       <div class="share-actions">
-        <button type="button" class="button secondary" data-copy hidden>
+        <button type="button" class="button secondary" data-copy>
           {t.copy}
         </button>
-        <button type="button" class="button secondary" data-share hidden>
+        <button type="button" class="button secondary" data-share>
           {t.share}
         </button>
         <a
@@ -53,7 +53,7 @@ const filename = `daniel-kulique-${target.id}`;
         >
           {t.svg}
         </a>
-        <button type="button" class="button secondary" data-png hidden>
+        <button type="button" class="button secondary" data-png>
           {t.png}
         </button>
       </div>
@@ -127,6 +127,5 @@ const filename = `daniel-kulique-${target.id}`;
           announce('pngError');
         }
       });
-      copy.hidden = share.hidden = png.hidden = false;
     });
 </script>

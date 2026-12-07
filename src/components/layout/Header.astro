@@ -77,7 +77,6 @@ const pathname = Astro.url.pathname;
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.mobile-toggle');
   const nav = document.querySelector<HTMLElement>('#navigation');
-  nav?.closest('header')?.setAttribute('data-menu-ready', '');
   function closeMenu() {
     toggle?.setAttribute('aria-expanded', 'false');
     nav?.classList.remove('open');
