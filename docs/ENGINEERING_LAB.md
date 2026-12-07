@@ -31,3 +31,7 @@ Playwright testa os controles, edição por teclado, pausa, reset, resultado de 
 Novos experimentos devem ter algoritmo puro em `src/lib/algorithms`, UI em `src/components/lab`, traduções centralizadas e oráculos independentes. Somente criar links/rotas quando a demonstração estiver completa.
 
 Próximos experimentos ficam apenas em ROADMAP.md: ACO com seed e parâmetros, similaridade lexical corretamente identificada e comunicação cliente-servidor explicitamente simulada. Não há cards ou botões para esses trabalhos futuros.
+
+## Integração com a pesquisa
+
+As rotas do laboratório e o acesso a elas seguem no menu dos dois idiomas. As páginas `/pesquisa/` e `/en/research/` descrevem a metodologia da iniciação científica com referência aos anais. Os resultados acadêmicos referem-se ao trabalho publicado. Os controles e métricas do laboratório referem-se ao A* em grade.

@@ -2,12 +2,15 @@
 
 ## Geração estática e responsabilidades
 
-Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Content Collections; não acessa o GitHub em runtime. Framework, versões fixadas, configuração Cloudflare e identidade visual anteriores foram preservados.
+Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Content Collections e um snapshot local de metadados públicos do GitHub. Framework, versões fixadas, configuração Cloudflare e identidade visual anteriores foram preservados.
 
 - `BaseLayout`: documento semântico, idioma, SEO, Person/WebSite em JSON-LD e shell compartilhado.
 - `Hero`: nome, especialidade, disponibilidade, formação e links confirmados.
 - `ProfessionalLinks` + `src/data/profile.ts`: um contrato tipado para contatos e currículo autorizado; ações ausentes não são renderizadas.
-- `Projects`: seleção ordenada, filtros derivados dos projetos publicados e ações de estudo/código/demonstração válida.
+- `Projects` e `ProjectCard`: seleção ordenada, filtros derivados dos projetos publicados e ações de estudo/código/demonstração.
+- `ProjectsPage`: reutiliza a seleção e apresenta o catálogo por categoria. A rotina `update:github` cruza a API pública com a lista editorial de revisões e atualiza o snapshot local atomicamente.
+- `ResearchPage`, `PublicationsPage` e `PublicationCard`: coleções estáticas vinculadas por ID de atividade, com navegação recíproca. Busca por título e filtros combinados de ano e modalidade são aplicados em HTML pré-renderizado.
+- `LinkHub` e `QRCode`: links autorizados compartilhados com a apresentação e o rodapé. A geração SVG ocorre no build a partir de `SITE_URL`, com conversão PNG no navegador e compartilhamento ou cópia do endereço.
 - `ProjectEvidence`: captura original, protótipo, trecho de código ou saída real de teste com proveniência explícita. O Astro otimiza imagens locais.
 - `CaseStudy`: visão geral, problema/objetivo, contexto, contribuição, arquitetura, implementação, decisões, desafios, evidências, testes, resultados, limites, aprendizados, execução e fontes.
 - `ProfileSections`: formação, sete áreas de competências com referências explícitas, pesquisa em formação e contato.
@@ -26,7 +29,7 @@ Somente `!draft` entra no grid, filtros e getStaticPaths. Nenhum rascunho é env
 
 ## Idiomas e SEO
 
-pt-BR: `/`, `/projects/<slug>/`, `/lab/`. Inglês: prefixo `/en/`. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
+Os pares novos são `/projetos/` e `/en/projects/`, `/pesquisa/` e `/en/research/`, `/producoes/` e `/en/publications/`, `/links/` e `/en/links/`. A home, o laboratório e as rotas históricas `/projects/<slug>/` e `/en/projects/<slug>/` continuam disponíveis. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
 
 Com SITE_URL/CF_PAGES_URL configurado, o build emite canonical/hreflang/x-default absolutos, Open Graph com cartão por idioma, sitemap e robots. JSON-LD Person contém somente nome, formação textual e perfis confirmados; WebSite é emitido com a origem configurada. A serialização escapa `<` antes da inserção no HTML.
 

@@ -274,6 +274,14 @@ test('WCAG AA and horizontal overflow after fonts load in both themes', async ({
       for (const route of [
         prefix,
         `${prefix}lab/`,
+        ...(prefix === '/en/'
+          ? [
+              '/en/projects/',
+              '/en/research/',
+              '/en/publications/',
+              '/en/links/',
+            ]
+          : ['/projetos/', '/pesquisa/', '/producoes/', '/links/']),
         ...slugs.map((slug) => `${prefix}projects/${slug}/`),
       ]) {
         await page.goto(route);

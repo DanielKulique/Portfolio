@@ -30,7 +30,7 @@ Os rascunhos contêm somente sinopses fornecidas e campos pendentes. Não geram 
 
 - Nome, formação UTFPR/Ponta Grossa, interesses e tecnologias informadas: briefing do usuário.
 - [Perfil GitHub](https://github.com/DanielKulique) e README público do perfil inspecionados. GitHub e LinkedIn confirmados pelo proprietário no GOAL 02; e-mail não informado.
-- Currículo, fotografia, datas acadêmicas, experiência profissional, certificações e publicações: não publicados sem dados/autorização suficientes. Nenhuma informação foi inventada.
+- Neste inventário inicial, currículo, fotografia, datas acadêmicas, experiência profissional, certificações e publicações estavam pendentes de fonte ou autorização. Nenhuma informação foi inventada.
 - Competências verificadas por código possuem links para projetos; C, Node.js, Express, FAISS, embeddings, NLP e Pygame aparecem como conhecimento acadêmico/prático informado, sem porcentagem ou nível atribuído.
 
 ## Procedimento editorial
@@ -78,3 +78,18 @@ O proprietário confirmou nesta conversa GitHub e `https://www.linkedin.com/in/d
 ### Projetos estratégicos sem código público
 
 A iniciação científica, a plataforma de cursos e a extensão continuam consideradas; não foram descartadas por privacidade. As sinopses autorizadas informam interesses/tecnologias, mas faltam detalhes verificáveis de contribuição, metodologia, resultados e limites para os estudos completos exigidos. Essas pendências ficam no roadmap, sem avisos de construção na interface pública. A seção de pesquisa usa apenas o contexto de formação/interesses fornecido pelo proprietário. Não há timeline porque faltam datas suficientes.
+
+## Integração profissional e acadêmica — GOAL 03
+
+Revisão em 07/12/2026. As páginas dos anais confirmam modalidade, ano, evento e área temática. Os PDFs dos trabalhos confirmam a grafia e a ordem dos autores, Daniel Ricardo Kulique dos Passos e João Paulo Aires. Nenhum dos dois registros apresenta DOI atribuído.
+
+| Registro                                                         | Modalidade e tema                                                                                    | Projeto público relacionado                                                                                                                        | Fonte                                                                                                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Análise de Similaridade de Conteúdo em Tempo Real Apoiada por IA | SICITE 2026, resumo de iniciação científica e tecnológica, Ciência/Engenharia da Computação/Software | Similaridade textual acadêmica na UTFPR. O trabalho descreve embeddings, FAISS, decisão contextual e falsos alertas em amostras de temas próximos. | [Anais e documento](https://www.even3.com.br/anais/sicite-2026/1754520-analise-de-similaridade-de-conteudo-em-tempo-real-apoiada-por-ia/) |
+| Plágio: Não Copie Essa Ideia 3.0                                 | SEI 2025, resumo expandido de extensão, Educação                                                     | Extensão em integridade acadêmica. O trabalho descreve curso assíncrono, avaliação mista e automação em Python.                                    | [Anais e documento](https://www.even3.com.br/anais/sei-sicite-2025-593680/1266570-plagio--nao-copie-essa-ideia-30/)                       |
+
+As atividades públicas resumem a metodologia dos anais e remetem aos registros originais. Datas de início e fim, contribuições individuais e materiais necessários aos estudos de caso seguem pendentes. A área pública de pesquisa usa somente os anais como evidência dessas atividades.
+
+O catálogo usa 16 repositórios públicos em seis áreas, fixados pelos SHAs de `src/data/repository-review.json`. A revisão usou os metadados e árvores de arquivos públicos, junto das evidências prévias dos seis estudos. Listagens de código existente foram usadas para classificação, sem reivindicar autoria. A listagem da API também apresenta o README do perfil, dois repositórios de cursos e o Jogo de Cores. O README já tem acesso pelo perfil, os cursos ficam fora do escopo público autorizado e o Jogo de Cores segue em revisão de proveniência e dos arquivos de uso. Nenhum conteúdo dos cursos ou dos logs foi baixado.
+
+GitHub, LinkedIn, Lattes e código do portfólio foram autorizados neste objetivo. Os perfis são exibidos conforme os endereços fornecidos pelo proprietário. E-mail e currículo em PDF continuam pendentes de autorização. A produção pública do site ainda precisa de confirmação para ativar os QR codes.

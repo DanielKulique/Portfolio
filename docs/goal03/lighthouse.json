@@ -1,0 +1,170 @@
+{
+  "baselineCommit": "ab29c6c",
+  "configuration": "Lighthouse 13.6.0, Chromium, simulated mobile profile, static fixture with production CSP",
+  "baseline": [
+    {
+      "path": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1351,
+      "cls": 0,
+      "transferBytes": 189915
+    },
+    {
+      "path": "/en/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1352,
+      "cls": 0.002,
+      "transferBytes": 189266
+    },
+    {
+      "path": "/lab/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1364,
+      "cls": 0.001,
+      "transferBytes": 233206
+    },
+    {
+      "path": "/en/lab/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1363,
+      "cls": 0.001,
+      "transferBytes": 232622
+    },
+    {
+      "path": "/projects/sistemas-distribuidos/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1202,
+      "cls": 0.02,
+      "transferBytes": 126741
+    },
+    {
+      "path": "/projects/otimizacao-colonia-formigas/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1052,
+      "cls": 0.002,
+      "transferBytes": 145029
+    }
+  ],
+  "final": [
+    {
+      "path": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1351,
+      "cls": 0,
+      "transferBytes": 197173
+    },
+    {
+      "path": "/en/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1351,
+      "cls": 0,
+      "transferBytes": 196562
+    },
+    {
+      "path": "/lab/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1363,
+      "cls": 0.001,
+      "transferBytes": 238407
+    },
+    {
+      "path": "/en/lab/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1213,
+      "cls": 0.001,
+      "transferBytes": 237831
+    },
+    {
+      "path": "/projects/sistemas-distribuidos/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1201,
+      "cls": 0.02,
+      "transferBytes": 131942
+    },
+    {
+      "path": "/projects/otimizacao-colonia-formigas/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1052,
+      "cls": 0.002,
+      "transferBytes": 150230
+    }
+  ],
+  "newPages": [
+    {
+      "path": "/projetos/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1201,
+      "cls": 0,
+      "transferBytes": 183892
+    },
+    {
+      "path": "/pesquisa/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1052,
+      "cls": 0,
+      "transferBytes": 120553
+    },
+    {
+      "path": "/producoes/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1051,
+      "cls": 0,
+      "transferBytes": 123177
+    },
+    {
+      "path": "/links/",
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcpMs": 1052,
+      "cls": 0.055,
+      "transferBytes": 120160
+    }
+  ]
+}

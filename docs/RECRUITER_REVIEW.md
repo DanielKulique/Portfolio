@@ -22,3 +22,10 @@ Avaliação técnica/editorial realizada pelo agente, sem participantes, entrevi
 ## Pendências que afetam contratação
 
 O contato profissional por e-mail e um currículo real podem reduzir atrito para recrutamento; precisam de dados/autorização do proprietário. Datas acadêmicas e contribuições individuais também devem ser confirmadas. Nenhuma dessas lacunas foi preenchida com informação fictícia.
+
+## Integração da identidade — GOAL 03
+
+- A apresentação conserva nome, formação, especialidade e disponibilidade. GitHub, LinkedIn, Lattes e código do portfólio dão acesso direto aos perfis e à implementação.
+- A home mantém os seis projetos selecionados. A página de projetos reúne a mesma seleção com instruções nos estudos e um catálogo de repositórios por área.
+- A navegação liga atividades de pesquisa e extensão aos anais. As modalidades ficam visíveis e a lista aceita busca, ano e tipo de publicação.
+- A análise segue heurística. As verificações de interface e acessibilidade estão em [VALIDATION.md](VALIDATION.md).
