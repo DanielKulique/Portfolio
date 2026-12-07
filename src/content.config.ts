@@ -106,4 +106,38 @@ const projects = defineCollection({
         });
     }),
 });
-export const collections = { projects };
+const bilingual = z.object({ 'pt-BR': text, en: text });
+const slug = z.string().regex(/^[a-z0-9-]+$/);
+
+const publications = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/publications' }),
+  schema: z.object({
+    title: text,
+    authors: z.array(text).min(1),
+    year: z.number().int().min(1900),
+    event: z.object({ short: text, name: text }),
+    type: z.enum(['abstract', 'expanded-abstract']),
+    modality: text,
+    theme: z.object({ original: text, en: text }),
+    url: z.url().startsWith('https://'),
+    doi: z
+      .string()
+      .regex(/^10\.\d{4,}\/\S+$/)
+      .optional(),
+    relatedProject: slug,
+  }),
+});
+
+const activities = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/activities' }),
+  schema: z.object({
+    order: z.number().int().nonnegative(),
+    title: bilingual,
+    summary: bilingual,
+    areas: z.array(bilingual).min(1),
+    methodology: z.array(bilingual).min(1),
+    findings: bilingual.optional(),
+  }),
+});
+
+export const collections = { projects, publications, activities };

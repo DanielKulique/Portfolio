@@ -1,0 +1,66 @@
+{
+  "ACO-PROJECT": {
+    "category": "ai",
+    "revision": "4cbe32826318d27734695d7631cab99cf614470c"
+  },
+  "algoritmos_linguagem_C": {
+    "category": "systems",
+    "revision": "20a04b4fc2bbe06c510323f1eec4b8263aadb065"
+  },
+  "computacaoGrafica": {
+    "category": "games",
+    "revision": "e861101cc553d2c1a049a9cf54da279aa6e6f1b6"
+  },
+  "DesenvolvimentoDeJogos": {
+    "category": "games",
+    "revision": "5715de37b7649dfaa61de62dde0522e167b08630"
+  },
+  "HTML": {
+    "category": "academic",
+    "revision": "80330d9ce326af9d6f02c09b68544f62169c4f3f"
+  },
+  "IA_Project2": {
+    "category": "ai",
+    "revision": "39f06f1b9adf112efc07059aac32b977a55c12f2"
+  },
+  "initial_exercises_python": {
+    "category": "academic",
+    "revision": "fb70f3b539a4a658c84b0a2a17494d01630d2e87"
+  },
+  "pacman": {
+    "category": "games",
+    "revision": "51abacdccf0cfedcffe5d408a76ec6d93df6721d"
+  },
+  "Portfolio": {
+    "category": "academic",
+    "revision": "ab29c6c8b6a38258c26bcb041e9b2e0974cd43ca"
+  },
+  "program": {
+    "category": "systems",
+    "revision": "93d34532abb8afc77aeaeebc401b2fc4e8654bb8"
+  },
+  "ProjetoJogoFinal": {
+    "category": "games",
+    "revision": "a796edd0f7d9adfe5267ce8fb8590de7b16d0c5d"
+  },
+  "PROTOTIPO-IHC": {
+    "category": "academic",
+    "revision": "cfb6ee67bc8cd583f2d4f691f15e6a29dfabbe65"
+  },
+  "sistemasDistribuidos": {
+    "category": "backend",
+    "revision": "5e92390ec882c7723fd7355ce40b535d82f1e5de"
+  },
+  "teste_nivelamento": {
+    "category": "data",
+    "revision": "7a5ea092025eebff367c199f7f0f0be7ac7ceb7d"
+  },
+  "trabalhoApoo": {
+    "category": "academic",
+    "revision": "e323109589b3e90928e94923fce95f9a6b210e73"
+  },
+  "xadrez": {
+    "category": "games",
+    "revision": "eeda62a38a10e8f92a4f4ac17ad8f45a7e59e842"
+  }
+}

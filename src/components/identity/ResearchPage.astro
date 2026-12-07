@@ -1,0 +1,59 @@
+---
+import IdentityLayout from './IdentityLayout.astro';
+import type { Locale } from '../../i18n';
+import { identity, identityPath } from '../../i18n/identity';
+import { getScholarship } from '../../data/scholarship';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = identity[locale];
+const { activities, publications } = await getScholarship();
+---
+
+<IdentityLayout
+  locale={locale}
+  page="research"
+  title={t.research}
+  description={t.researchIntro}
+>
+  <div class="shell directory-stack">
+    {activities.map(({ id, data }) => (
+      <section
+        class="directory-card research-entry"
+        id={id}
+        aria-labelledby={`${id}-title`}
+      >
+        <h2 id={`${id}-title`}>{data.title[locale]}</h2>
+        <p>{data.summary[locale]}</p>
+        <h3>{t.areas}</h3>
+        <ul class="tags">
+          {data.areas.map((area) => (
+            <li>{area[locale]}</li>
+          ))}
+        </ul>
+        <h3>{t.methodology}</h3>
+        <ul class="method-list">
+          {data.methodology.map((step) => (
+            <li>{step[locale]}</li>
+          ))}
+        </ul>
+        {data.findings && (
+          <>
+            <h3>{t.findings}</h3>
+            <p>{data.findings[locale]}</p>
+          </>
+        )}
+        {publications
+          .filter((publication) => publication.data.relatedProject === id)
+          .map((publication) => (
+            <a
+              class="text-link directory-action"
+              href={`${identityPath('publications', locale)}#${publication.id}`}
+            >
+              {t.relatedPublication}{' '}
+              <span lang="pt-BR">({publication.data.event.short})</span>
+            </a>
+          ))}
+      </section>
+    ))}
+  </div>
+</IdentityLayout>

@@ -1,0 +1,40 @@
+{
+  "order": 1,
+  "title": {
+    "pt-BR": "Similaridade textual acadêmica",
+    "en": "Academic text similarity"
+  },
+  "summary": {
+    "pt-BR": "Projeto de iniciação científica na UTFPR, orientado por João Paulo Aires, com apoio da Fundação Araucária. A pesquisa avalia se um sistema de busca semântica consegue recuperar trechos para revisão e distinguir possíveis reutilizações de textos apenas tematicamente próximos.",
+    "en": "Undergraduate research at UTFPR supervised by João Paulo Aires and supported by Fundação Araucária. The study evaluates whether semantic search can retrieve passages for review and distinguish possible text reuse from passages on similar topics."
+  },
+  "areas": [
+    {
+      "pt-BR": "Processamento de linguagem natural",
+      "en": "Natural language processing"
+    },
+    {
+      "pt-BR": "Recuperação semântica de informação",
+      "en": "Semantic information retrieval"
+    },
+    { "pt-BR": "Integridade acadêmica", "en": "Academic integrity" }
+  ],
+  "methodology": [
+    {
+      "pt-BR": "Representar trechos com embeddings multilíngues e recuperar candidatos com FAISS e similaridade de cosseno.",
+      "en": "Represent passages with multilingual embeddings and retrieve candidates using FAISS and cosine similarity."
+    },
+    {
+      "pt-BR": "Examinar sinais contextuais como sobreposição lexical, citações e referências para recomendar revisão humana.",
+      "en": "Examine contextual signals such as lexical overlap, citations and references to recommend human review."
+    },
+    {
+      "pt-BR": "Avaliar uma versão experimental fixa em três cenários: pares sintéticos, documentos acadêmicos reais com pares negativos e casos positivos controlados.",
+      "en": "Evaluate a fixed experimental version across three scenarios: synthetic pairs, negative pairs from academic documents, and controlled positive cases."
+    }
+  ],
+  "findings": {
+    "pt-BR": "O resumo relata boa recuperação de candidatos e falsos alertas frequentes entre documentos de temas próximos. Os autores propõem o uso como apoio à revisão humana.",
+    "en": "The abstract reports strong candidate retrieval and frequent false alarms between documents on similar topics. The authors propose using the system to support human review."
+  }
+}

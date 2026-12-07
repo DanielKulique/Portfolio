@@ -13,6 +13,7 @@ import {
 } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import { copy, projectPath, type Locale } from '../../i18n';
+import { identity, identityPath } from '../../i18n/identity';
 import { profile } from '../../data/profile';
 import { technologyGroups } from '../../data/technologies';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
@@ -128,7 +129,13 @@ const levels = {
         {en ? 'UNDERGRADUATE RESEARCH' : 'INICIAÇÃO CIENTÍFICA'} · UTFPR
       </p>
       <h2 id="research-title">{t.researchTitle}</h2>
-      <p>{t.researchText}</p>
+      <p>{identity[locale].researchIntro}</p>
+      <a
+        class="text-link directory-action"
+        href={identityPath('research', locale)}
+      >
+        {identity[locale].researchLink}
+      </a>
     </div>
   </div>
 </section>

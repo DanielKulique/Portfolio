@@ -1,0 +1,63 @@
+---
+import { FolderGit2 } from '@lucide/astro';
+import IdentityLayout from './IdentityLayout.astro';
+import Projects from '../sections/Projects.astro';
+import { repositoryCatalog, repositoryCategory } from '../../data/repositories';
+import type { Locale } from '../../i18n';
+import { identity } from '../../i18n/identity';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = identity[locale];
+const groups = repositoryCategory.options
+  .map((category) => ({
+    category,
+    repositories: repositoryCatalog.filter(
+      (entry) => entry.category === category,
+    ),
+  }))
+  .filter(({ repositories }) => repositories.length > 0);
+---
+
+<IdentityLayout
+  locale={locale}
+  page="projects"
+  title={t.projects}
+  description={t.projectsIntro}
+>
+  <a
+    slot="intro-action"
+    class="text-link directory-action"
+    href="#repositorios"
+  >
+    {t.toCatalog}
+  </a>
+  <Projects locale={locale} />
+  <section
+    class="section shell"
+    id="repositorios"
+    aria-labelledby="repository-title"
+  >
+    <div class="section-heading">
+      <h2 id="repository-title">{t.catalog}</h2>
+      <p class="section-description">{t.catalogIntro}</p>
+    </div>
+    <div class="repository-grid">
+      {groups.map(({ category, repositories }) => (
+        <section class="directory-card">
+          <h3>{t.categories[category]}</h3>
+          <ul class="repository-list">
+            {repositories.map((entry) => (
+              <li>
+                <a class="text-link" href={entry.href}>
+                  <FolderGit2 size={17} aria-hidden="true" />
+                  {entry.name}
+                </a>
+                {entry.language && <span class="mono">{entry.language}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</IdentityLayout>

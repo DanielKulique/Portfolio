@@ -1,0 +1,119 @@
+---
+import PublicationCard from '../PublicationCard.astro';
+import IdentityLayout from './IdentityLayout.astro';
+import type { Locale } from '../../i18n';
+import { identity } from '../../i18n/identity';
+import { getScholarship } from '../../data/scholarship';
+const { locale } = Astro.props as { locale: Locale };
+const t = identity[locale];
+const { publications, byId } = await getScholarship();
+const years = [...new Set(publications.map(({ data }) => data.year))];
+const types = [...new Set(publications.map(({ data }) => data.type))];
+---
+
+<IdentityLayout
+  locale={locale}
+  page="publications"
+  title={t.publications}
+  description={t.publicationsIntro}
+>
+  <div class="shell directory-stack" data-publications>
+    <form class="publication-filters" hidden aria-label={t.publications}>
+      <label>
+        {t.search}
+        <input type="search" name="title" />
+      </label>
+      <label>
+        {t.year}
+        <select name="year">
+          <option value="">{t.all}</option>
+          {years.map((year) => (
+            <option value={year}>{year}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {t.type}
+        <select name="type">
+          <option value="">{t.all}</option>
+          {types.map((type) => (
+            <option value={type}>{t.types[type]}</option>
+          ))}
+        </select>
+      </label>
+    </form>
+    <p role="status" class="publication-status" hidden>
+      {t.found} <span data-publication-count>{publications.length}</span>
+    </p>
+    <p data-publication-empty hidden>
+      {t.empty}
+    </p>
+    {years.map((year) => (
+      <section
+        class="publication-year"
+        data-publication-year
+        aria-labelledby={`year-${year}`}
+      >
+        <h2 id={`year-${year}`}>{year}</h2>
+        {publications
+          .filter(({ data }) => data.year === year)
+          .map((publication) => (
+            <PublicationCard
+              publication={publication}
+              projectTitle={
+                byId.get(publication.data.relatedProject)!.data.title[locale]
+              }
+              locale={locale}
+            />
+          ))}
+      </section>
+    ))}
+  </div>
+</IdentityLayout>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-publications]');
+  const form = root?.querySelector<HTMLFormElement>('form');
+  if (root && form) {
+    const year = form.querySelector<HTMLSelectElement>('select[name="year"]')!;
+    const type = form.querySelector<HTMLSelectElement>('select[name="type"]')!;
+    const query = form.querySelector<HTMLInputElement>('input')!;
+    const groups = root.querySelectorAll<HTMLElement>(
+      '[data-publication-year]',
+    );
+    const status = root.querySelector<HTMLElement>('[role="status"]')!;
+    const count = status.querySelector<HTMLElement>(
+      '[data-publication-count]',
+    )!;
+    const empty = root.querySelector<HTMLElement>('[data-publication-empty]')!;
+    const normalize = (value: string) =>
+      value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    function filter() {
+      const search = normalize(query.value.trim());
+      let total = 0;
+      for (const group of groups) {
+        let matches = 0;
+        for (const card of group.querySelectorAll<HTMLElement>(
+          '.publication-card',
+        )) {
+          const title =
+            card.querySelector('[data-publication-title]')?.textContent ?? '';
+          card.hidden = !(
+            (!year.value || card.dataset.year === year.value) &&
+            (!type.value || card.dataset.type === type.value) &&
+            normalize(title).includes(search)
+          );
+          if (!card.hidden) matches++;
+        }
+        group.hidden = matches === 0;
+        total += matches;
+      }
+      count.textContent = String(total);
+      empty.hidden = total !== 0;
+    }
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', filter);
+    form.hidden = false;
+    status.hidden = false;
+    filter();
+  }
+</script>

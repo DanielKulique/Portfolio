@@ -2,18 +2,15 @@
 /** Shared accessible navigation, language pairing and persisted theme control. */
 import { Menu, Sun, Moon, CodeXml } from '@lucide/astro';
 import { copy, home, type Locale } from '../../i18n';
+import { identity, identityPath, type IdentityPage } from '../../i18n/identity';
 interface Props {
   locale: Locale;
   alternate: string;
 }
 const { locale, alternate } = Astro.props;
 const t = copy[locale];
-const links = [
-  ['projects', t.projects],
-  ['about', t.about],
-  ['stack', t.stack],
-  ['research', t.research],
-];
+const links: IdentityPage[] = ['projects', 'research', 'publications', 'links'];
+const pathname = Astro.url.pathname;
 ---
 
 <header class="site-header">
@@ -33,9 +30,14 @@ const links = [
       id="navigation"
       aria-label={locale === 'en' ? 'Main navigation' : 'Navegação principal'}
     >
-      {links.map(([id, label]) => (
-        <a href={`${home(locale)}#${id}`}>{label}</a>
-      ))}
+      {links.map((page) => {
+        const href = identityPath(page, locale);
+        return (
+          <a href={href} aria-current={pathname === href ? 'page' : undefined}>
+            {identity[locale][page]}
+          </a>
+        );
+      })}
       <a href={`${home(locale)}lab/`}>
         {locale === 'en' ? 'Lab' : 'Laboratório'}
       </a>
@@ -75,6 +77,7 @@ const links = [
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.mobile-toggle');
   const nav = document.querySelector<HTMLElement>('#navigation');
+  nav?.closest('header')?.setAttribute('data-menu-ready', '');
   function closeMenu() {
     toggle?.setAttribute('aria-expanded', 'false');
     nav?.classList.remove('open');
