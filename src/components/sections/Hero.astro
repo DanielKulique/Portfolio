@@ -2,7 +2,8 @@
 /** Recruiting-first introduction: name, specialty, availability and evidence-linked focus areas. */
 import { Braces, GraduationCap } from '@lucide/astro';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
-import { copy, projectPath, type Locale } from '../../i18n';
+import ShaderHero from '../interactive/ShaderHero.astro';
+import { copy, type Locale } from '../../i18n';
 const { locale } = Astro.props as { locale: Locale };
 const t = copy[locale];
 const en = locale === 'en';
@@ -38,35 +39,5 @@ const en = locale === 'en';
         : 'Ciência da Computação · UTFPR, Ponta Grossa'}
     </p>
   </div>
-  <aside
-    class="hero-focus"
-    aria-label={en ? 'Technical focus' : 'Foco técnico'}
-  >
-    <p class="eyebrow">
-      {en ? 'FROM FUNDAMENTALS TO SYSTEMS' : 'DOS FUNDAMENTOS AOS SISTEMAS'}
-    </p>
-    <a href={projectPath('sistemas-distribuidos', locale)}>
-      <strong>
-        {en
-          ? 'Back-end & distributed systems'
-          : 'Back-end e sistemas distribuídos'}
-      </strong>
-      <span>Java · TCP/IP · MySQL</span>
-    </a>
-    <a href={projectPath('pipeline-ans', locale)}>
-      <strong>
-        {en ? 'APIs & data processing' : 'APIs e processamento de dados'}
-      </strong>
-      <span>Python · FastAPI · SQL</span>
-    </a>
-    <a href={projectPath('otimizacao-colonia-formigas', locale)}>
-      <strong>
-        {en ? 'Optimization & algorithms' : 'Otimização e algoritmos'}
-      </strong>
-      <span>C++ · ACO · A*</span>
-    </a>
-    <p class="hero-tagline">
-      {t.heroStart} {t.heroEnd}
-    </p>
-  </aside>
+  <ShaderHero locale={locale} />
 </section>
