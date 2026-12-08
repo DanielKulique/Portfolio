@@ -1,0 +1,194 @@
+/* Original GPU illustration for the hero; decorative and progressively enhanced. */
+.hero .shader-showcase {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  isolation: isolate;
+}
+
+.shader-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12;
+  max-height: 345px;
+  min-height: 265px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 46%, var(--surface-raised), transparent 64%),
+    var(--surface);
+}
+
+.shader-visual::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--grid);
+  border-radius: 50%;
+  transform: scaleX(0.96) scaleY(0.9) rotate(-17deg);
+}
+
+.shader-fallback {
+  width: 51%;
+  aspect-ratio: 1;
+  border: 23px solid transparent;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #0b3a71, #38bdf8 32%, #6462be 65%, #102c62) border-box;
+  box-shadow: 0 20px 54px #0284c733, inset 0 7px 20px #02061744;
+  transform: rotate(-32deg) scaleY(0.75);
+  opacity: 0.9;
+}
+
+.shader-orbit {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 77%;
+  aspect-ratio: 1;
+  opacity: 0.7;
+}
+
+.shader-orbit-outer {
+  transform: rotate(36deg) scaleY(0.62);
+}
+
+.shader-orbit-inner {
+  width: 62%;
+  opacity: 0.35;
+  transform: rotate(-29deg) scaleY(0.8);
+}
+
+.shader-canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.shader-canvas.is-ready {
+  opacity: 1;
+}
+
+.shader-coordinate {
+  position: absolute;
+  font: 0.68rem/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.shader-coordinate-top {
+  top: 16px;
+  left: 18px;
+}
+
+.shader-coordinate-bottom {
+  bottom: 16px;
+  right: 18px;
+}
+
+.shader-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.shader-kicker {
+  color: var(--accent);
+  font: 0.7rem/1.5 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.shader-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.shader-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.shader-project-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  gap: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--surface);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.shader-project-links a:hover,
+.shader-project-links a:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    isolation: isolate;
+  }
+  .hero .shader-showcase {
+    position: absolute;
+    top: 4px;
+    right: 0;
+    width: min(39%, 170px);
+    min-width: 0;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .shader-visual {
+    aspect-ratio: 1;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+  }
+  .shader-visual::before,
+  .shader-orbit,
+  .shader-canvas,
+  .shader-coordinate,
+  .shader-meta,
+  .shader-project-links {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shader-canvas {
+    display: none;
+  }
+  .shader-fallback {
+    transition: none;
+  }
+}
+
+@media print {
+  .hero .shader-showcase {
+    display: none !important;
+  }
+}
