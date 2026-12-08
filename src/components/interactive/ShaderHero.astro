@@ -1,0 +1,50 @@
+---
+/**
+ * Decorative GPU scene with accessible links to real projects.
+ * No third-party models or assets; the WebGL canvas is progressively enhanced.
+ */
+import { projectPath, type Locale } from '../../i18n';
+
+const { locale } = Astro.props as { locale: Locale };
+const en = locale === 'en';
+---
+
+<aside
+  class="shader-showcase"
+  aria-label={en ? 'Interactive technology illustration and projects' : 'Ilustração tecnológica interativa e projetos'}
+>
+  <div class="shader-visual" aria-hidden="true">
+    <div class="shader-fallback"></div>
+    <div class="shader-orbit shader-orbit-outer"></div>
+    <div class="shader-orbit shader-orbit-inner"></div>
+    <canvas class="shader-canvas"></canvas>
+    <span class="shader-coordinate shader-coordinate-top">DK / 3D</span>
+    <span class="shader-coordinate shader-coordinate-bottom">WEBGL · GLSL</span>
+  </div>
+  <div class="shader-meta">
+    <p class="shader-kicker">{en ? 'FORM, LIGHT & CODE' : 'FORMA, LUZ E CÓDIGO'}</p>
+    <p class="shader-hint">
+      {en
+        ? 'An original shader responding gently to your pointer.'
+        : 'Um shader original que reage suavemente ao cursor.'}
+    </p>
+  </div>
+  <nav
+    class="shader-project-links"
+    aria-label={en ? 'Explore related work' : 'Explore trabalhos relacionados'}
+  >
+    <a href={projectPath('sistemas-distribuidos', locale)}>
+      {en ? 'Systems' : 'Sistemas'} <span aria-hidden="true">↗</span>
+    </a>
+    <a href={projectPath('pipeline-ans', locale)}>
+      {en ? 'Data & APIs' : 'Dados e APIs'} <span aria-hidden="true">↗</span>
+    </a>
+    <a href={projectPath('otimizacao-colonia-formigas', locale)}>
+      {en ? 'Algorithms' : 'Algoritmos'} <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
+</aside>
+
+<script>
+  import '../../scripts/shader-hero';
+</script>
