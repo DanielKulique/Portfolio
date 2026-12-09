@@ -75,9 +75,7 @@ const personal = Array.from(named.values()).filter(
       <ul class="home-publications">
         {scholarship.publications.slice(0, 2).map(({ id, data }) => (
           <li>
-            <span>
-              {data.event.short} · {data.year}
-            </span>
+            <span>{data.event.short}</span>
             <a
               href={`${identityPath('publications', locale)}#${id}`}
               lang="pt-BR"

@@ -5,18 +5,21 @@ import { identity, identityPath } from '../../i18n/identity';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
 
 const { locale } = Astro.props as { locale: Locale };
+const homeRoute = home(locale);
 ---
 
 <footer class="site-footer shell">
   <a
-    href={home(locale)}
+    href={homeRoute}
     class="brand"
     aria-label={`DK. — ${identity[locale].home}`}
   >
     <CodeXml size={20} aria-hidden="true" />
     DK<span class="accent">.</span>
   </a>
-  <ProfessionalLinks locale={locale} variant="footer" />
+  {Astro.url.pathname !== homeRoute && (
+    <ProfessionalLinks locale={locale} variant="footer" />
+  )}
   <a class="footer-source" href={identityPath('links', locale)}>
     {identity[locale].linkHub}
   </a>

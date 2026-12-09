@@ -672,12 +672,6 @@ svg {
   white-space: nowrap;
   min-height: 32px;
 }
-#research {
-  padding-top: 0;
-}
-#contact {
-  padding-top: 0;
-}
 .site-footer {
   display: flex;
   align-items: center;
