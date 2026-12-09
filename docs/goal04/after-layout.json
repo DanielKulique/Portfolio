@@ -1,0 +1,194 @@
+[
+  {
+    "language": "pt",
+    "theme": "light",
+    "width": 360,
+    "scrollWidth": 360,
+    "heroHeight": 872,
+    "projectsTop": 945
+  },
+  {
+    "language": "en",
+    "theme": "light",
+    "width": 360,
+    "scrollWidth": 360,
+    "heroHeight": 807,
+    "projectsTop": 880
+  },
+  {
+    "language": "pt",
+    "theme": "dark",
+    "width": 360,
+    "scrollWidth": 360,
+    "heroHeight": 872,
+    "projectsTop": 945
+  },
+  {
+    "language": "en",
+    "theme": "dark",
+    "width": 360,
+    "scrollWidth": 360,
+    "heroHeight": 807,
+    "projectsTop": 880
+  },
+  {
+    "language": "pt",
+    "theme": "light",
+    "width": 390,
+    "scrollWidth": 390,
+    "heroHeight": 823,
+    "projectsTop": 896
+  },
+  {
+    "language": "en",
+    "theme": "light",
+    "width": 390,
+    "scrollWidth": 390,
+    "heroHeight": 799,
+    "projectsTop": 872
+  },
+  {
+    "language": "pt",
+    "theme": "dark",
+    "width": 390,
+    "scrollWidth": 390,
+    "heroHeight": 823,
+    "projectsTop": 896
+  },
+  {
+    "language": "en",
+    "theme": "dark",
+    "width": 390,
+    "scrollWidth": 390,
+    "heroHeight": 799,
+    "projectsTop": 872
+  },
+  {
+    "language": "pt",
+    "theme": "light",
+    "width": 768,
+    "scrollWidth": 768,
+    "heroHeight": 507,
+    "projectsTop": 580
+  },
+  {
+    "language": "en",
+    "theme": "light",
+    "width": 768,
+    "scrollWidth": 768,
+    "heroHeight": 469,
+    "projectsTop": 542
+  },
+  {
+    "language": "pt",
+    "theme": "dark",
+    "width": 768,
+    "scrollWidth": 768,
+    "heroHeight": 507,
+    "projectsTop": 580
+  },
+  {
+    "language": "en",
+    "theme": "dark",
+    "width": 768,
+    "scrollWidth": 768,
+    "heroHeight": 469,
+    "projectsTop": 542
+  },
+  {
+    "language": "pt",
+    "theme": "light",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "heroHeight": 487,
+    "projectsTop": 576
+  },
+  {
+    "language": "en",
+    "theme": "light",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "heroHeight": 462,
+    "projectsTop": 551
+  },
+  {
+    "language": "pt",
+    "theme": "dark",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "heroHeight": 487,
+    "projectsTop": 576
+  },
+  {
+    "language": "en",
+    "theme": "dark",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "heroHeight": 462,
+    "projectsTop": 551
+  },
+  {
+    "language": "pt",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "heroHeight": 567,
+    "projectsTop": 656
+  },
+  {
+    "language": "en",
+    "theme": "light",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "heroHeight": 547,
+    "projectsTop": 636
+  },
+  {
+    "language": "pt",
+    "theme": "dark",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "heroHeight": 567,
+    "projectsTop": 656
+  },
+  {
+    "language": "en",
+    "theme": "dark",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "heroHeight": 547,
+    "projectsTop": 636
+  },
+  {
+    "language": "pt",
+    "theme": "light",
+    "width": 1920,
+    "scrollWidth": 1920,
+    "heroHeight": 579,
+    "projectsTop": 668
+  },
+  {
+    "language": "en",
+    "theme": "light",
+    "width": 1920,
+    "scrollWidth": 1920,
+    "heroHeight": 560,
+    "projectsTop": 649
+  },
+  {
+    "language": "pt",
+    "theme": "dark",
+    "width": 1920,
+    "scrollWidth": 1920,
+    "heroHeight": 579,
+    "projectsTop": 668
+  },
+  {
+    "language": "en",
+    "theme": "dark",
+    "width": 1920,
+    "scrollWidth": 1920,
+    "heroHeight": 560,
+    "projectsTop": 649
+  }
+]

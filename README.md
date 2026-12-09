@@ -2,7 +2,7 @@
 
 Portfólio profissional de Daniel Ricardo Kulique dos Passos, estudante de Ciência da Computação na UTFPR, campus Ponta Grossa, com foco em back-end, engenharia de software e IA aplicada.
 
-Astro estático, TypeScript strict, Tailwind CSS, Lucide Icons e ilhas Vue somente nas experiências interativas. Interface e seis estudos em português e inglês, com fontes verificáveis, instruções de execução e limitações técnicas. O Laboratório de Engenharia oferece uma demonstração A* completa, processada localmente.
+Astro estático, TypeScript strict, Tailwind CSS, Lucide Icons e ilhas Vue somente nas experiências interativas. Interface e seis estudos em português e inglês, com fontes verificáveis, instruções de execução e limitações técnicas. A página inicial apresenta uma prévia interativa de A*. O Laboratório de Engenharia oferece o editor completo, processado localmente.
 
 ## Executar localmente
 
@@ -44,7 +44,7 @@ SITE_URL=https://portfolio.test npm run validate
 
 A origem `.test` é reservada exclusivamente para validar metadados e sitemap; não representa um deployment. O gate inclui tipos Astro/Vue, lint, formatação, quatro testes de algoritmo, build, links e testes Playwright nas larguras 360, 390, 768, 1024, 1440 e 1920px. As verificações cobrem temas, idiomas, contatos autorizados, teclado, filtros, estudos, laboratório, 404, impressão, a11y e erros de execução/CSP.
 
-O servidor dos testes usa a porta 4325 e não reutiliza o preview de desenvolvimento. As capturas comparativas do GOAL 03 ficam em `docs/goal03/screenshots/`. O relatório HTML fica em `playwright-report/`. Consulte os resultados e limites. [VALIDATION.md](docs/VALIDATION.md).
+O servidor dos testes usa a porta 4325 e não reutiliza o preview de desenvolvimento. As capturas comparativas do redesign ficam em `docs/goal04/screenshots/`. O relatório HTML fica em `playwright-report/`. Consulte os resultados e limites. [VALIDATION.md](docs/VALIDATION.md).
 
 Lighthouse, com o servidor de produção local ativo:
 

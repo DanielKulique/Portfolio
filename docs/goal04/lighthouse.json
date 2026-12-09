@@ -1,0 +1,157 @@
+{
+  "baseline": "d25b402",
+  "version": "13.6.0",
+  "formFactor": "mobile",
+  "routes": [
+    {
+      "path": "/",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1351,
+        "cls": 0.0016,
+        "tbtMs": 0
+      },
+      "after": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1518,
+        "cls": 0.0023,
+        "tbtMs": 0
+      }
+    },
+    {
+      "path": "/en/",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1352,
+        "cls": 0.0016,
+        "tbtMs": 0
+      },
+      "after": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1518,
+        "cls": 0.023,
+        "tbtMs": 0
+      }
+    },
+    {
+      "path": "/lab/",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1364,
+        "cls": 0.001,
+        "tbtMs": 0
+      },
+      "after": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1362,
+        "cls": 0,
+        "tbtMs": 0
+      }
+    },
+    {
+      "path": "/en/lab/",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1364,
+        "cls": 0.0006,
+        "tbtMs": 2
+      },
+      "after": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1212,
+        "cls": 0.0004,
+        "tbtMs": 0
+      }
+    },
+    {
+      "path": "/projects/sistemas-distribuidos/",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1203,
+        "cls": 0,
+        "tbtMs": 0
+      },
+      "after": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1201,
+        "cls": 0.0009,
+        "tbtMs": 0
+      }
+    },
+    {
+      "path": "/projects/otimizacao-colonia-formigas/",
+      "before": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1051,
+        "cls": 0.0023,
+        "tbtMs": 0
+      },
+      "after": {
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "lcpMs": 1051,
+        "cls": 0.0105,
+        "tbtMs": 0
+      }
+    }
+  ]
+}
