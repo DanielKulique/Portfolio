@@ -26,7 +26,7 @@ test('identity routes are paired and project discovery preserves the selected st
   }
 
   await page.goto('/');
-  await expect(page.locator('.project-card')).toHaveCount(6);
+  await expect(page.locator('#projects [data-project]')).toHaveCount(6);
   await expect(page.locator('.repository-list')).toHaveCount(0);
   await page.getByRole('link', { name: 'Ver estudos e catálogo' }).click();
   await expect(page.locator('.project-card')).toHaveCount(6);

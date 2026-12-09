@@ -26,19 +26,46 @@ test('professional identity and earlier project discovery', async ({
 }) => {
   await page.goto('/');
   await ready(page);
-  await expect(page.locator('h1')).toHaveText('Daniel Kulique.');
+  await expect(page.locator('h1')).toHaveText('Daniel Kulique');
   await expect(page.locator('.availability')).toContainText('estágio');
   await expect(page.locator('.hero-specialty')).toContainText(
-    'Engenharia de software',
+    'Back-end, sistemas',
   );
-  const hero = await page.locator('.hero').boundingBox();
-  expect(hero!.height).toBeLessThan(720);
-  await expect(page.locator('.project-card')).toHaveCount(6);
+  const heading = page.locator('#hero-title');
+  const name = await heading.boundingBox();
+  expect(name!.y + name!.height).toBeLessThan(330);
+  const projects = page.locator('#projects [data-project]');
+  await expect(projects).toHaveCount(6);
+  await expect(projects.first()).toHaveAttribute(
+    'data-project',
+    'sistemas-distribuidos',
+  );
+  await expect(page.locator('#projects .filter-bar')).toHaveCount(0);
+  const captures = page.locator('.game-capture img');
+  await expect(captures).toHaveCount(2);
+  for (const capture of await captures.all()) {
+    await capture.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        capture.evaluate((image) => (image as HTMLImageElement).naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  }
+
+  await expect(
+    projects.first().getByRole('link', { name: /Ler estudo de caso/ }),
+  ).toHaveAttribute('href', '/projects/sistemas-distribuidos/');
+  await expect(
+    projects.first().getByRole('link', { name: /Ver código/ }),
+  ).toHaveAttribute(
+    'href',
+    /github\.com\/DanielKulique\/sistemasDistribuidos\/tree\/[a-f0-9]{40}$/,
+  );
 });
-test('every published category filters correctly and code links are public', async ({
+test('every published category filters correctly in the project catalog and code links are public', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/projetos/');
   for (const [name, count] of [
     ['Back-end', 2],
     ['Inteligência artificial', 1],
@@ -345,6 +372,7 @@ test('screenshots, printing, metadata and no-JavaScript content', async ({
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('.skip-link')).toBeHidden();
   await expect(page.locator('.site-header')).toBeHidden();
+  await expect(page.locator('.astar-preview')).toBeHidden();
   await page.pdf({
     path: `artifacts/goal02/after/${info.project.name}-print.pdf`,
     format: 'A4',
@@ -353,9 +381,13 @@ test('screenshots, printing, metadata and no-JavaScript content', async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await context.newPage();
   await staticPage.goto('http://127.0.0.1:4325/');
-  await expect(staticPage.locator('.project-card')).toHaveCount(6);
+  await expect(staticPage.locator('#projects [data-project]')).toHaveCount(6);
+  await expect(staticPage.locator('.astar-route')).toBeVisible();
+  await expect(
+    staticPage.getByRole('link', { name: 'Abrir laboratório' }).first(),
+  ).toHaveAttribute('href', '/lab/');
   await expect(staticPage.locator('.filter-bar')).toBeHidden();
-  await staticPage.locator('.project-card h3 a').first().click();
+  await staticPage.locator('.editorial-project h3 a').first().click();
   await expect(staticPage.locator('#execution')).not.toBeEmpty();
   await context.close();
 });
