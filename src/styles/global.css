@@ -45,7 +45,7 @@
   --algorithm-path: #f6af43;
   --algorithm-path-ink: #0b2033;
   --algorithm-board: #101b2c;
-  --algorithm-wall: #536980;
+  --algorithm-wall: #778da4;
   --algorithm-visited: #263e58;
   --algorithm-visited-edge: #587591;
   --header: rgba(11, 17, 32, 0.96);
@@ -66,7 +66,7 @@
   --algorithm-path: #9e5e00;
   --algorithm-path-ink: #fff;
   --algorithm-board: #edf3f8;
-  --algorithm-wall: #849bb0;
+  --algorithm-wall: #60788e;
   --algorithm-visited: #c8e1ef;
   --algorithm-visited-edge: #587c95;
   --header: rgba(246, 247, 249, 0.96);
