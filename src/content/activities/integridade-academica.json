@@ -1,0 +1,31 @@
+{
+  "order": 2,
+  "title": {
+    "pt-BR": "Extensão em integridade acadêmica",
+    "en": "Academic integrity outreach"
+  },
+  "summary": {
+    "pt-BR": "Projeto de extensão da UTFPR que ofereceu um curso assíncrono sobre prevenção de plágio e integridade acadêmica.",
+    "en": "A UTFPR outreach project that offered an asynchronous course on plagiarism prevention and academic integrity."
+  },
+  "areas": [
+    {
+      "pt-BR": "Educação para integridade acadêmica",
+      "en": "Academic integrity education"
+    },
+    {
+      "pt-BR": "Automação de processos educacionais",
+      "en": "Educational process automation"
+    }
+  ],
+  "methodology": [
+    {
+      "pt-BR": "Usar testes de aprendizagem, formulários de satisfação e respostas abertas para combinar avaliações quantitativas e qualitativas.",
+      "en": "Use learning assessments, feedback forms and open-ended responses to combine quantitative and qualitative evaluation."
+    },
+    {
+      "pt-BR": "Empregar scripts Python no acompanhamento das turmas e na emissão de certificados.",
+      "en": "Use Python scripts to help manage cohorts and issue certificates."
+    }
+  ]
+}

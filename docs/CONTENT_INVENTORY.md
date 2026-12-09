@@ -30,7 +30,7 @@ Os rascunhos contêm somente sinopses fornecidas e campos pendentes. Não geram 
 
 - Nome, formação UTFPR/Ponta Grossa, interesses e tecnologias informadas: briefing do usuário.
 - [Perfil GitHub](https://github.com/DanielKulique) e README público do perfil inspecionados. GitHub e LinkedIn confirmados pelo proprietário no GOAL 02; e-mail não informado.
-- Currículo, fotografia, datas acadêmicas, experiência profissional, certificações e publicações: não publicados sem dados/autorização suficientes. Nenhuma informação foi inventada.
+- Neste inventário inicial, currículo, fotografia, datas acadêmicas, experiência profissional, certificações e publicações estavam pendentes de fonte ou autorização. Nenhuma informação foi inventada.
 - Competências verificadas por código possuem links para projetos; C, Node.js, Express, FAISS, embeddings, NLP e Pygame aparecem como conhecimento acadêmico/prático informado, sem porcentagem ou nível atribuído.
 
 ## Procedimento editorial
@@ -78,3 +78,27 @@ O proprietário confirmou nesta conversa GitHub e `https://www.linkedin.com/in/d
 ### Projetos estratégicos sem código público
 
 A iniciação científica, a plataforma de cursos e a extensão continuam consideradas; não foram descartadas por privacidade. As sinopses autorizadas informam interesses/tecnologias, mas faltam detalhes verificáveis de contribuição, metodologia, resultados e limites para os estudos completos exigidos. Essas pendências ficam no roadmap, sem avisos de construção na interface pública. A seção de pesquisa usa apenas o contexto de formação/interesses fornecido pelo proprietário. Não há timeline porque faltam datas suficientes.
+
+## Integração profissional e acadêmica — GOAL 03
+
+Revisão em 07/12/2026. As páginas dos anais confirmam modalidade, ano, evento e área temática. Os PDFs dos trabalhos confirmam a grafia e a ordem dos autores, Daniel Ricardo Kulique dos Passos e João Paulo Aires. Nenhum dos dois registros apresenta DOI atribuído.
+
+| Registro                                                         | Modalidade e tema                                                                                    | Projeto público relacionado                                                                                                                        | Fonte                                                                                                                                     |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Análise de Similaridade de Conteúdo em Tempo Real Apoiada por IA | SICITE 2026, resumo de iniciação científica e tecnológica, Ciência/Engenharia da Computação/Software | Similaridade textual acadêmica na UTFPR. O trabalho descreve embeddings, FAISS, decisão contextual e falsos alertas em amostras de temas próximos. | [Anais e documento](https://www.even3.com.br/anais/sicite-2026/1754520-analise-de-similaridade-de-conteudo-em-tempo-real-apoiada-por-ia/) |
+| Plágio: Não Copie Essa Ideia 3.0                                 | SEI 2025, resumo expandido de extensão, Educação                                                     | Extensão em integridade acadêmica. O trabalho descreve curso assíncrono, avaliação mista e automação em Python.                                    | [Anais e documento](https://www.even3.com.br/anais/sei-sicite-2025-593680/1266570-plagio--nao-copie-essa-ideia-30/)                       |
+
+As atividades públicas resumem a metodologia dos anais e remetem aos registros originais. Datas de início e fim, contribuições individuais e materiais necessários aos estudos de caso seguem pendentes. A área pública de pesquisa usa somente os anais como evidência dessas atividades.
+
+O catálogo usa 16 repositórios públicos em seis áreas, fixados pelos SHAs de `src/data/repository-review.json`. A revisão usou os metadados e árvores de arquivos públicos, junto das evidências prévias dos seis estudos. Listagens de código existente foram usadas para classificação, sem reivindicar autoria. A listagem da API também apresenta o README do perfil, dois repositórios de cursos e o Jogo de Cores. O README já tem acesso pelo perfil, os cursos ficam fora do escopo público autorizado e o Jogo de Cores segue em revisão de proveniência e dos arquivos de uso. Nenhum conteúdo dos cursos ou dos logs foi baixado.
+
+GitHub, LinkedIn, Lattes e código do portfólio foram autorizados neste objetivo. Os perfis são exibidos conforme os endereços fornecidos pelo proprietário. E-mail e currículo em PDF continuam pendentes de autorização. A produção pública do site ainda precisa de confirmação para ativar os QR codes.
+
+## Evidências da home — GOAL 04
+
+- Reservas mostra uma visão curta do caminho cliente Swing, servidor TCP e MySQL ao lado do trecho JDBC da revisão [cadcc334](https://github.com/DanielKulique/sistemasDistribuidos/tree/cadcc334cb68d90efecc75ce554e18b73009d749).
+- ANS mostra trilhas separadas de extração e consulta. O trecho FastAPI e o fluxo vêm da revisão [7a5ea092](https://github.com/DanielKulique/teste_nivelamento/tree/7a5ea092025eebff367c199f7f0f0be7ac7ceb7d).
+- Modelagem educacional mostra a relação Turma–Atividade extraída do [diagrama público](https://github.com/DanielKulique/trabalhoApoo/blob/e323109589b3e90928e94923fce95f9a6b210e73/diagramas/Visao_de_Projeto/Classe/diagrama_de_classes.md#L82-L205). O caso completo preserva o protótipo original e o contexto de modelagem.
+- Space Arena foi compilado com CMake e SFML 2.6.1 na revisão [67b25ca](https://github.com/DanielKulique/ProjetoJogoFinal/tree/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3). A captura mostra uma partida na arena padrão com dados de jogo isolados. O mapa de aula preservado pelo projeto não aparece na imagem.
+- Masmorra 2D foi compilado com `make build/jogo` e SFML 2.6.1 na revisão [5715de3](https://github.com/DanielKulique/DesenvolvimentoDeJogos/tree/5715de37b7649dfaa61de62dde0522e167b08630). A opção `--assets` recebeu um mapa de 16 × 10 e dois sprites geométricos produzidos para a demonstração, com a fonte DejaVu Sans do sistema. A janela executada foi capturada em Xvfb. Os arquivos de mapa e sprites do professor não aparecem na captura. O caso completo conserva a evidência de teste separada.
+- Os seis estudos publicados e as respectivas traduções permanecem. A home usa somente as coleções aprovadas, e a confirmação da origem de produção e a autorização de um PDF de currículo permanecem registradas como pendências.

@@ -1,4 +1,6 @@
-# Validação — GOAL 02
+# Validação
+
+## GOAL 02
 
 Validação do artefato estático, sem deployment Cloudflare e sem métricas de campo. Baseline, métricas e capturas estão em `docs/goal02/` e `artifacts/goal02/`.
 
@@ -134,3 +136,61 @@ Sem deployment confirmado, não há URL de produção ou medição de compressã
 Push normal concluído para `DanielKulique/Portfolio`, branch `main`, sem force push. O commit `1acb8665e4c3a74a583165a26e0a0012e2a690e2`, que reúne a implementação e documentação, passou no [workflow 45057881535](https://github.com/DanielKulique/Portfolio/actions/runs/45057881535), execução 3. Logs confirmam quatro testes de algoritmo, 18 páginas, 584 referências internas, 16 entradas no sitemap e **72 testes de navegador aprovados (1,9min)** no runner Ubuntu. Instalação, tipos, lint, formatação e build também foram aprovados. O workflow preserva os artefatos de interface por 14 dias.
 
 O fechamento posterior altera somente documentação para registrar esse resultado e concluir o roadmap. O origin existente e o histórico foram preservados. A aplicação também foi iniciada para análise manual em `http://localhost:4321`; home, inglês e laboratório retornaram HTTP 200.
+
+## GOAL 03 — Identidade profissional e acadêmica
+
+Validação em 07/12/2026, com Node 24.20.0 e dependências instaladas por `npm ci`.
+
+| Verificação                                        | Resultado                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL=https://portfolio.test npm run validate` | Tipos, lint, formatação, 4 testes de algoritmo, build e 96 testes Playwright aprovados.                                                                                                                                                                                                                                                                                                                     |
+| Rotas, links internos e metadados                  | 26 páginas HTML, 802 referências internas válidas e 24 entradas no sitemap com alternates absolutos.                                                                                                                                                                                                                                                                                                        |
+| Temas, idiomas e acessibilidade                    | 360, 390, 768, 1024, 1440 e 1920 px após fontes e hidratação. Sem overflow horizontal ou violações nos testes axe executados.                                                                                                                                                                                                                                                                               |
+| Produções e navegação                              | Busca sem acentos, combinação ano/modalidade, estados vazios, vínculo pesquisa–publicação, alternância de idioma e leitura com JavaScript desativado.                                                                                                                                                                                                                                                       |
+| GitHub                                             | Snapshot com 16 repositórios públicos em seis categorias. Falha simulada HTTP 429 retornou erro e preservou o SHA-256 do snapshot.                                                                                                                                                                                                                                                                          |
+| Links externos                                     | 37 destinos únicos. 36 responderam HTTP 200, incluindo os anais, os links fixados do GitHub e a URL do Lattes. O LinkedIn respondeu HTTP 999 ao cliente automatizado. O perfil correspondente foi localizado no índice público do LinkedIn e o endereço fornecido pelo proprietário foi mantido.                                                                                                            |
+| QR sob CSP de produção                             | Fixture isolada com seis destinos locais e `node scripts/serve.mjs`. Links abriram com HTTP 200. ZXing decodificou os SVGs rasterizados, PNGs baixados e códigos exibidos. Cópia, fallback de seleção manual e downloads foram exercitados no Chromium. O SVG ficou disponível com JavaScript desativado. O compartilhamento verificou o endereço entregue ao navegador com uma simulação da Web Share API. |
+| Proteção contra origens de teste                   | `portfolio.test` e previews do Cloudflare ficam fora dos destinos. A suíte confirma que o build de CI omite os arquivos de QR e os controles.                                                                                                                                                                                                                                                               |
+
+As capturas completas e os relatórios locais estão em `artifacts/goal03/`. A inspeção visual incluiu mobile de 390 px e desktop de 1440 px, com os dois temas e idiomas. [Comparativo da home](goal03/screenshots/compare.webp) · [Páginas internas em desktop](goal03/screenshots/desktop-pages.webp) · [Páginas internas em mobile](goal03/screenshots/mobile-pages.webp).
+
+Os dois alertas transitivos das ferramentas de desenvolvimento, em `cross-spawn` e `minimatch`, já apareciam no lockfile anterior. `npm audit --omit=dev` reportou zero alertas. A análise automatizada de acessibilidade cobre os cenários testados e não substitui avaliações com usuários.
+
+Permanece pendente a confirmação de uma origem HTTPS de produção para ativar os QR codes públicos. As capturas da seção de compartilhamento mostram a fixture local. O processo de ativação e conferência está documentado em [DEPLOYMENT.md](DEPLOYMENT.md).
+
+### Lighthouse mobile
+
+A comparação usa o commit `ab29c6c` como baseline, o perfil simulado mobile do Lighthouse 13.6.0, Chromium e o servidor estático com CSP. A primeira medição encontrou CLS de 0,103 no estudo de reservas e 0,296 em Produções. O ajuste antecipou a escolha do layout do menu e a exibição dos filtros para antes da renderização do corpo. Os testes também conferem o menu com o JavaScript de interação atrasado e a navegação estática com JavaScript desativado.
+
+As seis rotas comparáveis obtiveram 100 em desempenho, acessibilidade, boas práticas e SEO na baseline e na medição final. As quatro novas rotas em português obtiveram 100 nessas categorias na medição final. O CLS caiu para 0,020 no estudo de reservas e para 0 em Produções. Entre as novas rotas, o maior CLS foi 0,055 na Central de links. O LCP medido ficou entre 1,05 s e 1,36 s. Os resultados vêm de simulação local. [Resumo numérico por rota](goal03/lighthouse.json).
+
+## GOAL 04 — Caderno de engenharia
+
+A comparação usa a `main` local `d25b402` como baseline. As duas versões foram construídas com Node 24.20.0, `npm ci` e a origem de teste `https://portfolio.test`. O servidor `scripts/serve.mjs` aplicou a CSP gerada no build. O Playwright manteve a porta 4325 exclusiva. O preview de desenvolvimento da branch usou a porta 4332.
+
+### Inspeção visual
+
+O Chromium capturou cada versão nas larguras de 360, 390, 768, 1024, 1440 e 1920 px, com viewport de 1000 px, DPR 1, ambos os temas e idiomas, fontes carregadas e hidratação concluída. As 48 capturas mostram a home com o A* estático no estado final. As imagens de projeto foram inspecionadas com os assets já decodificados.
+
+| Comparativo             | Captura                                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Celular                 | [360 px](goal04/screenshots/360px.webp) · [390 px](goal04/screenshots/390px.webp)                                                    |
+| Tablet                  | [768 px](goal04/screenshots/768px.webp) · [1024 px](goal04/screenshots/1024px.webp)                                                  |
+| Desktop                 | [1440 px](goal04/screenshots/1440px.webp) · [1920 px](goal04/screenshots/1920px.webp)                                                |
+| Composição dos projetos | [Português, escuro](goal04/screenshots/projetos-1440-pt-dark.webp) · [Inglês, claro](goal04/screenshots/projetos-1440-en-light.webp) |
+
+No tema escuro em português, a borda superior da seção de projetos passou de 699 para 896 px em uma tela de 390 px, em função da inclusão da grade. O botão da hero continua antes da visualização. Aos 768 px, a seção começa em 580 px, ante 612 px. Aos 1440 px, começa em 656 px, ante 605 px, e Reservas vem logo após a introdução da seção. As medições são de layout local. [Antes](goal04/before-layout.json) · [Depois](goal04/after-layout.json) · [Heurística de recrutamento](RECRUITER_REVIEW.md).
+
+A inspeção do SVG mediu os obstáculos contra o fundo e as células exploradas. Os contrastes finais foram 4,10:1 e 3,38:1 no tema claro e 5,04:1 e 3,21:1 no escuro. Origem e destino usam formas distintas. A grade ocupa mais espaço no celular para manter a visualização e seus controles.
+
+A revisão independente via Alethe usou somente o módulo A* público em uma worktree temporária. O worker gratuito encerrou com status 124 e não produziu relatório de revisão aproveitável. A implementação, a inspeção e a validação foram realizadas diretamente.
+
+### Gate final
+
+`SITE_URL=https://portfolio.test npm run validate` retornou 0. A verificação de tipos, o ESLint, o Prettier e os quatro testes unitários passaram. O build gerou 26 páginas HTML com CSP. O verificador percorreu 798 referências internas e confirmou 24 entradas de sitemap e os pares de idioma. O Playwright aprovou 102 testes em 2,3 minutos, incluindo reprodução por teclado, preferência por movimento reduzido, leitura sem JavaScript, impressão, erros de execução e CSP.
+
+A suíte verificou as seis larguras, os dois temas e ambos os idiomas, com zero violações axe nos cenários executados e sem overflow horizontal. A inspeção e os testes usaram Chromium. Aparelhos físicos e sessões com leitores de tela ficaram fora desta rodada. A avaliação da descoberta de conteúdo é heurística.
+
+### Lighthouse comparável
+
+O Lighthouse 13.6.0 usou o mesmo perfil mobile simulado e a fixture de produção nas seis rotas. Todas obtiveram 100 em desempenho, acessibilidade, boas práticas e SEO na rodada final. A pontuação de desempenho ficou estável, enquanto o LCP da home subiu de 1,35 s para 1,52 s nos dois idiomas. O CLS final da home foi 0,0023 em português e 0,0230 em inglês. Os dois cenários registraram TBT de 0 ms. São medições de laboratório em Chromium. [Dados antes e depois por rota](goal04/lighthouse.json).

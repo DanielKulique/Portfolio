@@ -2,7 +2,7 @@
 
 Portfólio profissional de Daniel Ricardo Kulique dos Passos, estudante de Ciência da Computação na UTFPR, campus Ponta Grossa, com foco em back-end, engenharia de software e IA aplicada.
 
-Astro estático, TypeScript strict, Tailwind CSS, Lucide Icons e ilhas Vue somente nas experiências interativas. Interface e seis estudos em português e inglês, com fontes verificáveis, instruções de execução e limitações técnicas. O Laboratório de Engenharia oferece uma demonstração A* completa, processada localmente.
+Astro estático, TypeScript strict, Tailwind CSS, Lucide Icons e ilhas Vue somente nas experiências interativas. Interface e seis estudos em português e inglês, com fontes verificáveis, instruções de execução e limitações técnicas. A página inicial apresenta uma prévia interativa de A*. O Laboratório de Engenharia oferece o editor completo, processado localmente.
 
 ## Executar localmente
 
@@ -14,7 +14,17 @@ npm ci
 npm run dev
 ```
 
-Abra a URL local informada pelo Astro, normalmente http://localhost:4321. Rotas principais: `/`, `/en/`, `/lab/`, `/en/lab/` e estudos em `/projects/<slug>/` e `/en/projects/<slug>/`.
+Abra a URL local informada pelo Astro, normalmente http://localhost:4321. As rotas abaixo formam pares de idioma.
+
+| Conteúdo                | Português           | English                |
+| ----------------------- | ------------------- | ---------------------- |
+| Início                  | `/`                 | `/en/`                 |
+| Projetos e repositórios | `/projetos/`        | `/en/projects/`        |
+| Pesquisa e extensão     | `/pesquisa/`        | `/en/research/`        |
+| Produções acadêmicas    | `/producoes/`       | `/en/publications/`    |
+| Central de links        | `/links/`           | `/en/links/`           |
+| Laboratório             | `/lab/`             | `/en/lab/`             |
+| Estudos de caso         | `/projects/<slug>/` | `/en/projects/<slug>/` |
 
 Para analisar o build com os mesmos headers/CSP de produção:
 
@@ -32,9 +42,9 @@ npx playwright install chromium
 SITE_URL=https://portfolio.test npm run validate
 ```
 
-A origem `.test` é reservada exclusivamente para validar metadados e sitemap; não representa um deployment. O gate inclui tipos Astro/Vue, lint, formatação, quatro testes de algoritmo, build, links e 72 testes Playwright nas larguras 360, 390, 768, 1024, 1440 e 1920px. As verificações cobrem temas, idiomas, contatos autorizados, teclado, filtros, estudos, laboratório, 404, impressão, a11y e erros de execução/CSP.
+A origem `.test` é reservada exclusivamente para validar metadados e sitemap; não representa um deployment. O gate inclui tipos Astro/Vue, lint, formatação, quatro testes de algoritmo, build, links e testes Playwright nas larguras 360, 390, 768, 1024, 1440 e 1920px. As verificações cobrem temas, idiomas, contatos autorizados, teclado, filtros, estudos, laboratório, 404, impressão, a11y e erros de execução/CSP.
 
-O servidor dos testes usa a porta 4325 e não reutiliza o preview de desenvolvimento. Capturas antes/depois ficam em `artifacts/goal02/`; o relatório HTML fica em `playwright-report/`. Resultados reais e limites: [VALIDATION.md](docs/VALIDATION.md).
+O servidor dos testes usa a porta 4325 e não reutiliza o preview de desenvolvimento. As capturas comparativas do redesign ficam em `docs/goal04/screenshots/`. O relatório HTML fica em `playwright-report/`. Consulte os resultados e limites. [VALIDATION.md](docs/VALIDATION.md).
 
 Lighthouse, com o servidor de produção local ativo:
 
@@ -49,8 +59,8 @@ Relatórios HTML/JSON: `artifacts/lighthouse/`. Compare sob as mesmas condiçõe
 ```text
 src/
   components/{layout,sections,interactive,ui,lab}/
-  content/projects/       # estudos bilíngues tipados e rascunhos
-  data/                   # perfil/contatos autorizados e tecnologias com evidência
+  content/{projects,publications,activities}/  # coleções e esquemas editoriais
+  data/                   # perfil, links autorizados e catálogo revisado
   i18n/                   # traduções da interface e do laboratório
   lib/algorithms/         # A* puro, independente da UI
   layouts/                # documento, SEO e JSON-LD factual
@@ -68,13 +78,21 @@ docs/                     # arquitetura, inventário, baseline e resultados
 
 A seleção começa por Sistema Distribuído de Reservas, Pipeline ANS, Modelagem de Sistema Educacional e ACO/TSP; os dois estudos de jogos aparecem depois. Capturas da aplicação ACO, protótipos UML, trechos de código e resultados reais de testes são identificados por origem. Veja o [inventário](docs/CONTENT_INVENTORY.md).
 
-GitHub e LinkedIn foram confirmados pelo proprietário e estão centralizados em `src/data/profile.ts`. E-mail e currículo permanecem ausentes até receber os dados corretos e autorização explícita. O PDF da raiz é uma impressão local do site e não é publicado. Não há código, corpus ou credenciais de projetos privados no build.
+GitHub, LinkedIn, Lattes e o repositório do portfólio foram fornecidos pelo proprietário e aparecem na apresentação, no rodapé e na central de links. O PDF da raiz é uma impressão local do site. As ações de e-mail e currículo dependem de autorização explícita.
+
+## Atualizar o catálogo e as produções
+
+- Para incluir ou recategorizar um repositório, confira a visibilidade pública, os materiais associados e a revisão que sustenta a classificação. Registre categoria e SHA completo em `src/data/repository-review.json`.
+- Execute `npm run update:github` para atualizar `src/data/repositories.json` a partir da API pública. A rotina pagina os resultados e grava o snapshot apenas após sucesso. Falhas retornam código diferente de zero e preservam a última versão. Compare o diff, confirme os links fixados e versione os dois arquivos. O build usa o snapshot local e a rotina dispensa tokens.
+- Para incluir uma produção, adicione um JSON em `src/content/publications` com metadados da fonte original, modalidade e tema. Inclua DOI apenas se confirmado. Vincule a produção pelo ID de um JSON de atividade em `src/content/activities`, com conteúdo em português e inglês. Atualize o inventário com a fonte e as pendências.
+
+A aprovação editorial cobre somente nomes, categoria, metadados de linguagem e revisão de repositórios inspecionados. Para publicar um estudo de caso, siga os requisitos de evidência e tradução de `src/content/projects`.
 
 ## Cloudflare Pages
 
 Preservada a configuração estática: repositório **DanielKulique/Portfolio**, branch **main**, preset **Astro**, comando **npm run build**, saída **dist**, raiz do repositório e Node **24.20.0**. Não há adapter SSR, Functions, banco, secrets ou serviço pago obrigatório.
 
-Após um deploy confirmar a URL, configure SITE_URL com a origem HTTPS e reconstrua. CF_PAGES_URL continua como fallback de build. [Procedimento de publicação](docs/DEPLOYMENT.md). Nenhuma URL de produção foi presumida.
+Após confirmar a origem pública, configure `SITE_URL` com a origem HTTPS e reconstrua. A configuração ativa QR codes locais em SVG para início, pesquisa e central de links em ambos os idiomas. A central oferece cópia, compartilhamento e download em SVG ou PNG. `CF_PAGES_URL` serve de fallback de metadados. [Procedimento de publicação e conferência dos QR codes](docs/DEPLOYMENT.md).
 
 ## Documentação
 

@@ -1,151 +1,151 @@
 ---
-/** Factual background, seven evidence-linked capability areas, research training and authorized contact actions. */
-import {
-  GraduationCap,
-  FlaskConical,
-  Layers,
-  CodeXml,
-  Database,
-  Cpu,
-  Server,
-  Wrench,
-  Monitor,
-} from '@lucide/astro';
+import { ArrowUpRight } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import { copy, projectPath, type Locale } from '../../i18n';
-import { profile } from '../../data/profile';
+import { identity, identityPath } from '../../i18n/identity';
+import { homeCopy } from '../../i18n/home';
 import { technologyGroups } from '../../data/technologies';
+import { getScholarship } from '../../data/scholarship';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
+
 const { locale } = Astro.props as { locale: Locale };
-const t = copy[locale],
-  en = locale === 'en';
+const t = copy[locale];
+const landing = homeCopy[locale];
+const directory = identity[locale];
+const scholarship = await getScholarship();
 const projects = await getCollection('projects', ({ data }) => !data.draft);
 const titles = new Map(
-  projects.map((p) => [p.data.slug, p.data.content[locale].title]),
+  projects.map(({ data }) => [data.slug, data.content[locale].title]),
 );
-const icons = [CodeXml, Server, Monitor, Database, Cpu, Layers, Wrench];
+const named = new Map(
+  technologyGroups.flatMap(({ items }) =>
+    items.map((item) => [item.name, item] as const),
+  ),
+);
+const groups = [
+  ['Python', 'SQL', 'FastAPI', 'Vue.js · JavaScript'],
+  ['Java', 'TCP/IP · JSON · JDBC', 'Linux · Git · GitHub'],
+  ['MySQL · MariaDB'],
+  ['C++'],
+  ['ACO'],
+  ['A*'],
+  ['POO / OOP · CTest'],
+  ['CMake · Make'],
+  ['UML · PlantUML'],
+];
 const levels = {
-  demonstrated: en
-    ? 'Demonstrated in public artifacts'
-    : 'Demonstrado em artefatos públicos',
-  academic: en
-    ? 'Reported academic knowledge'
-    : 'Conhecimento acadêmico informado',
-  reported: en
-    ? 'Owner-reported use in a private project'
-    : 'Uso informado em projeto privado',
-  learning: en
-    ? 'Learning and research training'
-    : 'Aprendizagem e formação em pesquisa',
+  academic: landing.academic,
+  reported: landing.reported,
+  learning: landing.learning,
+  demonstrated: landing.applications,
 };
+const personal = Array.from(named.values()).filter(
+  ({ level }) => level !== 'demonstrated',
+);
 ---
 
-<section class="section about-section" id="about" aria-labelledby="about-title">
-  <div class="shell about-grid">
+<section
+  class="home-section shell"
+  id="research"
+  aria-labelledby="research-title"
+>
+  <div class="home-title">
+    <h2 id="research-title">{t.research}</h2>
+    <a class="text-link" href={identityPath('research', locale)}>
+      {directory.researchLink}
+      <ArrowUpRight size={16} aria-hidden="true" />
+    </a>
+  </div>
+  <div class="home-split research-overview">
     <div>
-      <p class="eyebrow">{t.about.toUpperCase()}</p>
-      <h2 id="about-title" class="multiline">
-        {t.aboutTitle}
-      </h2>
-      <p class="about-copy">{t.aboutText}</p>
-      <p class="about-copy">{t.aboutMore}</p>
+      <p>{landing.researchIntro}</p>
+      <ul class="home-link-list">
+        {scholarship.activities.map(({ id, data }) => (
+          <li>
+            <a href={`${identityPath('research', locale)}#${id}`}>
+              {data.title[locale]}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-    <div class="about-notes">
-      <article>
-        <GraduationCap size={24} aria-hidden="true" />
-        <p class="mono">{t.academic}</p>
-        <h3>{t.degree}</h3>
-        <p>
-          {profile.education}
-          <br />
-          Campus {profile.campus}
-        </p>
-      </article>
-      <article>
-        <FlaskConical size={24} aria-hidden="true" />
-        <p class="mono">{t.interests}</p>
-        <p>{t.interestText}</p>
-      </article>
+    <div>
+      <h3>{directory.publications}</h3>
+      <ul class="home-publications">
+        {scholarship.publications.slice(0, 2).map(({ id, data }) => (
+          <li>
+            <span>{data.event.short}</span>
+            <a
+              href={`${identityPath('publications', locale)}#${id}`}
+              lang="pt-BR"
+            >
+              {data.title}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="text-link" href={identityPath('publications', locale)}>
+        {landing.publications}
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </a>
     </div>
   </div>
 </section>
-<section class="section shell" id="stack" aria-labelledby="stack-title">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">
-        {en ? 'TECHNOLOGIES & PRACTICE' : 'TECNOLOGIAS E PRÁTICA'}
-      </p>
-      <h2 id="stack-title">{t.stackTitle}</h2>
-    </div>
-    <p class="section-description">
-      {en
-        ? 'Follow each technology to the project that demonstrates its use. Academic knowledge and ongoing study are identified separately.'
-        : 'Da tecnologia ao projeto que demonstra sua utilização. Conhecimentos acadêmicos e estudos em andamento são identificados separadamente.'}
-    </p>
+
+<section class="home-section shell" id="stack" aria-labelledby="stack-title">
+  <div class="home-title">
+    <h2 id="stack-title">{t.stack}</h2>
   </div>
-  <div class="tech-grid">
-    {technologyGroups.map((group, index) => {
-      const Icon = icons[index]!;
+  <dl class="technology-matrix">
+    <div class="technology-header" aria-hidden="true">
+      <dt>{landing.technology}</dt>
+      <dd>{landing.applications}</dd>
+    </div>
+    {groups.map((names) => {
+      const slugs = [
+        ...new Set(names.flatMap((name) => named.get(name)?.projects ?? [])),
+      ].filter((slug) => titles.has(slug));
       return (
-        <article class="tech-card">
-          <Icon size={21} aria-hidden="true" />
-          <h3>{group.title[locale]}</h3>
-          <ul class="tech-evidence">
-            {group.items.map((item) => (
-              <li>
-                <strong>{item.name}</strong>
-                {item.focus && (
-                  <span class="tech-level">{item.focus[locale]}</span>
-                )}
-                {item.level !== 'demonstrated' && (
-                  <span class="tech-level">{levels[item.level]}</span>
-                )}
-                {item.projects
-                  .filter((slug) => titles.has(slug))
-                  .map((slug) => (
-                    <a href={projectPath(slug, locale)}>{titles.get(slug)}</a>
-                  ))}
-              </li>
+        <div>
+          <dt>{names.join(' · ')}</dt>
+          <dd>
+            {slugs.map((slug) => (
+              <a href={projectPath(slug, locale)}>{titles.get(slug)}</a>
             ))}
-          </ul>
-        </article>
+          </dd>
+        </div>
       );
     })}
+    {personal.map((item) => (
+      <div>
+        <dt>{item.name}</dt>
+        <dd>
+          <span>{levels[item.level]}</span>
+          {item.focus && <span>{item.focus[locale]}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<section class="home-section shell" id="about" aria-labelledby="about-title">
+  <div class="home-split">
+    <h2 id="about-title">{t.about}</h2>
+    <p>{t.aboutText}</p>
   </div>
 </section>
-<section class="section shell" id="research" aria-labelledby="research-title">
-  <div class="research-panel">
-    <div class="research-symbol" aria-hidden="true">
-      <FlaskConical size={48} />
-      <span class="mono">
-        NLP · EMBEDDINGS
-        <br />
-        {en ? 'VECTOR SEARCH' : 'BUSCA VETORIAL'}
-      </span>
-    </div>
+
+<section
+  class="home-section shell home-contact"
+  id="contact"
+  aria-labelledby="contact-title"
+>
+  <div class="home-split">
+    <h2 id="contact-title">{t.contact}</h2>
     <div>
-      <p class="eyebrow">
-        {en ? 'UNDERGRADUATE RESEARCH' : 'INICIAÇÃO CIENTÍFICA'} · UTFPR
-      </p>
-      <h2 id="research-title">{t.researchTitle}</h2>
-      <p>{t.researchText}</p>
-    </div>
-  </div>
-</section>
-<section class="section shell" id="contact" aria-labelledby="contact-title">
-  <div class="contact-panel">
-    <div>
-      <p class="eyebrow">{t.contact.toUpperCase()}</p>
-      <h2 id="contact-title" class="multiline">
-        {t.contactTitle}
-      </h2>
-    </div>
-    <div>
-      <p>
-        {en
-          ? 'Open to internships and junior roles in back-end development, software engineering and applied AI. Let’s talk about systems, data and research.'
-          : 'Disponível para estágio e posições júnior em desenvolvimento back-end, engenharia de software e IA aplicada. Vamos conversar sobre sistemas, dados e pesquisa.'}
-      </p>
+      <p>{landing.contact}</p>
       <ProfessionalLinks locale={locale} />
     </div>
   </div>

@@ -9,6 +9,7 @@ interface Props {
   project: CollectionEntry<'projects'>;
   locale: Locale;
 }
+import { identityPath } from '../../i18n/identity';
 const {
   project: { data: p },
   locale,
@@ -30,7 +31,7 @@ const runTitle = locale === 'en' ? 'How to run' : 'Como executar';
   alternate={projectPath(p.slug, locale === 'en' ? 'pt-BR' : 'en')}
 >
   <article class="case-study shell">
-    <a class="text-link back-link" href={`${home(locale)}#projects`}>
+    <a class="text-link back-link" href={identityPath('projects', locale)}>
       {t.back}
     </a>
     <p class="eyebrow">

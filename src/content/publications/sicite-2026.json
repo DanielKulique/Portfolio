@@ -1,0 +1,17 @@
+{
+  "title": "Análise de Similaridade de Conteúdo em Tempo Real Apoiada por IA",
+  "authors": ["Daniel Ricardo Kulique dos Passos", "João Paulo Aires"],
+  "year": 2026,
+  "event": {
+    "short": "SICITE 2026",
+    "name": "XXXI Seminário de Iniciação Científica e Tecnológica da UTFPR (SICITE 2026) — Seminário de Bolsistas da Pró-Reitoria de Pós-Graduação (SBPROPPG 2026 Stricto Sensu) — I Encontro de Bolsistas do LabMulti (I EBL)"
+  },
+  "type": "abstract",
+  "modality": "Resumo - Iniciação Científica e Tecnológica - PIBIC, PIBIC-AF, PIBITI, PIBIC-EM ou PIVICT",
+  "theme": {
+    "original": "05 - Ciência/Engenharia da Computação/Software",
+    "en": "05 - Computer Science, Computer Engineering and Software"
+  },
+  "url": "https://www.even3.com.br/anais/sicite-2026/1754520-analise-de-similaridade-de-conteudo-em-tempo-real-apoiada-por-ia/",
+  "relatedProject": "similaridade-academica"
+}

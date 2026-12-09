@@ -31,3 +31,15 @@ Playwright testa os controles, edição por teclado, pausa, reset, resultado de 
 Novos experimentos devem ter algoritmo puro em `src/lib/algorithms`, UI em `src/components/lab`, traduções centralizadas e oráculos independentes. Somente criar links/rotas quando a demonstração estiver completa.
 
 Próximos experimentos ficam apenas em ROADMAP.md: ACO com seed e parâmetros, similaridade lexical corretamente identificada e comunicação cliente-servidor explicitamente simulada. Não há cards ou botões para esses trabalhos futuros.
+
+## Integração com a pesquisa
+
+As rotas do laboratório e o acesso a elas seguem no menu dos dois idiomas. As páginas `/pesquisa/` e `/en/research/` descrevem a metodologia da iniciação científica com referência aos anais. Os resultados acadêmicos referem-se ao trabalho publicado. Os controles e métricas do laboratório referem-se ao A* em grade.
+
+## Prévia A* na hero — GOAL 04
+
+`PathfindingPreview.vue` apresenta uma grade fixa de 15 × 8 e usa a mesma função `findPath` da ilha do editor. A busca percorre quatro vizinhos por célula, com custo unitário e heurística Manhattan. A interface lê a ordem de expansão e o caminho devolvidos pelo algoritmo. A grade publicada tem 19 passos no caminho encontrado.
+
+A prévia chega com o resultado no HTML e mantém a legenda e o link do laboratório sem JavaScript. Reproduzir busca percorre os nós visitados e desenha a rota em até 1,15 s com `requestAnimationFrame`. O desligamento do componente cancela o frame pendente e libera o listener da preferência de movimento. O resultado fica disponível ao terminar. A grade fixa e seu custo pertencem somente à demonstração da home.
+
+O Playwright cobre reprodução por teclado, resultado persistente, movimento reduzido, link pareado do laboratório e largura. O oráculo BFS e os testes do editor existente continuam no gate.

@@ -1,72 +1,28 @@
 ---
-/** Recruiting-first introduction: name, specialty, availability and evidence-linked focus areas. */
-import { Braces, GraduationCap } from '@lucide/astro';
+import { ArrowDown } from '@lucide/astro';
+import PathfindingPreview from '../lab/PathfindingPreview.vue';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
-import { copy, projectPath, type Locale } from '../../i18n';
+import { profile } from '../../data/profile';
+import { copy, type Locale } from '../../i18n';
+import { homeCopy } from '../../i18n/home';
+
 const { locale } = Astro.props as { locale: Locale };
-const t = copy[locale];
-const en = locale === 'en';
+const t = homeCopy[locale];
 ---
 
 <section class="hero shell" aria-labelledby="hero-title">
   <div class="hero-intro">
-    <p class="eyebrow">
-      <span class="short-line"></span>
-      {t.eyebrow}
-    </p>
-    <h1 id="hero-title">
-      Daniel Kulique<span class="accent">.</span>
-    </h1>
-    <p class="hero-specialty">{t.focus}</p>
-    <p class="availability">
-      {en
-        ? 'Open to internships and junior opportunities'
-        : 'Disponível para estágio e oportunidades júnior'}
-    </p>
-    <p class="hero-description">{t.intro}</p>
+    <h1 id="hero-title">{profile.name}</h1>
+    <p class="hero-specialty">{t.specialty}</p>
+    <p class="hero-description">{t.introduction}</p>
+    <p class="availability">{t.availability}</p>
     <div class="hero-actions">
       <a href="#projects" class="button primary">
-        <Braces size={19} aria-hidden="true" />
-        {t.explore}
+        {copy[locale].explore}
+        <ArrowDown size={17} aria-hidden="true" />
       </a>
-      <ProfessionalLinks locale={locale} />
+      <ProfessionalLinks locale={locale} variant="hero" />
     </div>
-    <p class="hero-education">
-      <GraduationCap size={18} aria-hidden="true" />
-      {en
-        ? 'Computer Science · UTFPR, Ponta Grossa'
-        : 'Ciência da Computação · UTFPR, Ponta Grossa'}
-    </p>
   </div>
-  <aside
-    class="hero-focus"
-    aria-label={en ? 'Technical focus' : 'Foco técnico'}
-  >
-    <p class="eyebrow">
-      {en ? 'FROM FUNDAMENTALS TO SYSTEMS' : 'DOS FUNDAMENTOS AOS SISTEMAS'}
-    </p>
-    <a href={projectPath('sistemas-distribuidos', locale)}>
-      <strong>
-        {en
-          ? 'Back-end & distributed systems'
-          : 'Back-end e sistemas distribuídos'}
-      </strong>
-      <span>Java · TCP/IP · MySQL</span>
-    </a>
-    <a href={projectPath('pipeline-ans', locale)}>
-      <strong>
-        {en ? 'APIs & data processing' : 'APIs e processamento de dados'}
-      </strong>
-      <span>Python · FastAPI · SQL</span>
-    </a>
-    <a href={projectPath('otimizacao-colonia-formigas', locale)}>
-      <strong>
-        {en ? 'Optimization & algorithms' : 'Otimização e algoritmos'}
-      </strong>
-      <span>C++ · ACO · A*</span>
-    </a>
-    <p class="hero-tagline">
-      {t.heroStart} {t.heroEnd}
-    </p>
-  </aside>
+  <PathfindingPreview locale={locale} client:load />
 </section>

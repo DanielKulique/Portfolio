@@ -1,0 +1,66 @@
+[
+  {
+    "name": "ACO-PROJECT",
+    "language": "C++"
+  },
+  {
+    "name": "algoritmos_linguagem_C",
+    "language": "C"
+  },
+  {
+    "name": "computacaoGrafica",
+    "language": "C++"
+  },
+  {
+    "name": "DesenvolvimentoDeJogos",
+    "language": "C++"
+  },
+  {
+    "name": "HTML",
+    "language": null
+  },
+  {
+    "name": "IA_Project2",
+    "language": "Python"
+  },
+  {
+    "name": "initial_exercises_python",
+    "language": "Python"
+  },
+  {
+    "name": "pacman",
+    "language": "Python"
+  },
+  {
+    "name": "Portfolio",
+    "language": "TypeScript"
+  },
+  {
+    "name": "program",
+    "language": "C"
+  },
+  {
+    "name": "ProjetoJogoFinal",
+    "language": "C++"
+  },
+  {
+    "name": "PROTOTIPO-IHC",
+    "language": "HTML"
+  },
+  {
+    "name": "sistemasDistribuidos",
+    "language": "Java"
+  },
+  {
+    "name": "teste_nivelamento",
+    "language": "Python"
+  },
+  {
+    "name": "trabalhoApoo",
+    "language": "Java"
+  },
+  {
+    "name": "xadrez",
+    "language": "Python"
+  }
+]

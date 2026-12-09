@@ -22,3 +22,20 @@ Avaliação técnica/editorial realizada pelo agente, sem participantes, entrevi
 ## Pendências que afetam contratação
 
 O contato profissional por e-mail e um currículo real podem reduzir atrito para recrutamento; precisam de dados/autorização do proprietário. Datas acadêmicas e contribuições individuais também devem ser confirmadas. Nenhuma dessas lacunas foi preenchida com informação fictícia.
+
+## Integração da identidade — GOAL 03
+
+- A apresentação conserva nome, formação, especialidade e disponibilidade. GitHub, LinkedIn, Lattes e código do portfólio dão acesso direto aos perfis e à implementação.
+- A home mantém os seis projetos selecionados. A página de projetos reúne a mesma seleção com instruções nos estudos e um catálogo de repositórios por área.
+- A navegação liga atividades de pesquisa e extensão aos anais. As modalidades ficam visíveis e a lista aceita busca, ano e tipo de publicação.
+- A análise segue heurística. As verificações de interface e acessibilidade estão em [VALIDATION.md](VALIDATION.md).
+
+## Heurística GOAL 04
+
+| Janela de leitura     | Avaliação da apresentação                                                                                                                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primeiros 5 segundos  | O nome abre a página. A especialidade e a disponibilidade aparecem junto da descrição curta. A grade A* mostra o tipo de problema que Daniel explora.                                                            |
+| Primeiros 30 segundos | O botão da hero leva à seleção. Reservas ocupa o primeiro bloco, com fluxo, código e estudo. A versão mobile reserva espaço para o A* e depende do salto para Projetos para chegar mais cedo ao primeiro estudo. |
+| Primeiros 2 minutos   | O catálogo e cada caso levam a artefatos. Pesquisa, Produções e Lattes estão acessíveis por navegação e links contextuais. LinkedIn e GitHub aparecem na hero e em Contato.                                      |
+
+O desenho diferencia projetos pelas respectivas evidências e mantém a modelagem educacional identificada como modelagem. A leitura é uma avaliação heurística do site, sem participantes.

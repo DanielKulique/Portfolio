@@ -2,15 +2,18 @@
 
 ## Geração estática e responsabilidades
 
-Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Content Collections; não acessa o GitHub em runtime. Framework, versões fixadas, configuração Cloudflare e identidade visual anteriores foram preservados.
+Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Content Collections e um snapshot local de metadados públicos do GitHub. Framework, versões fixadas, configuração Cloudflare e identidade visual anteriores foram preservados.
 
 - `BaseLayout`: documento semântico, idioma, SEO, Person/WebSite em JSON-LD e shell compartilhado.
-- `Hero`: nome, especialidade, disponibilidade, formação e links confirmados.
+- `Hero`: nome, especialidade, disponibilidade, formação e links confirmados. `PathfindingPreview.vue` apresenta o resultado de A* no HTML e reproduz a busca sob demanda.
 - `ProfessionalLinks` + `src/data/profile.ts`: um contrato tipado para contatos e currículo autorizado; ações ausentes não são renderizadas.
-- `Projects`: seleção ordenada, filtros derivados dos projetos publicados e ações de estudo/código/demonstração válida.
+- `HomeProjects`: composição editorial baseada no tipo de evidência. `Projects` e `ProjectCard` organizam os mesmos estudos publicados e filtros no catálogo.
+- `ProjectsPage`: reutiliza a seleção e apresenta o catálogo por categoria. A rotina `update:github` cruza a API pública com a lista editorial de revisões e atualiza o snapshot local atomicamente.
+- `ResearchPage`, `PublicationsPage` e `PublicationCard`: coleções estáticas vinculadas por ID de atividade, com navegação recíproca. Busca por título e filtros combinados de ano e modalidade são aplicados em HTML pré-renderizado.
+- `LinkHub` e `QRCode`: links autorizados compartilhados com a apresentação e o rodapé. A geração SVG ocorre no build a partir de `SITE_URL`, com conversão PNG no navegador e compartilhamento ou cópia do endereço.
 - `ProjectEvidence`: captura original, protótipo, trecho de código ou saída real de teste com proveniência explícita. O Astro otimiza imagens locais.
 - `CaseStudy`: visão geral, problema/objetivo, contexto, contribuição, arquitetura, implementação, decisões, desafios, evidências, testes, resultados, limites, aprendizados, execução e fontes.
-- `ProfileSections`: formação, sete áreas de competências com referências explícitas, pesquisa em formação e contato.
+- `ProfileSections`: pesquisa e produções selecionadas, matriz de tecnologias vinculada a evidências, formação e contatos autorizados.
 - `EngineeringSection`: acesso ao experimento funcional; o diagrama de reservas foi preservado em disclosure abaixo dos projetos.
 - `SystemDiagram.vue`: seleção de camadas; hidrata quando visível e mantém controles desabilitados até estar pronto.
 - `PathfindingLab.vue`: editor acessível e reprodução do traço A*. Uma ilha local, sem servidor ou dados de pesquisa.
@@ -26,7 +29,7 @@ Somente `!draft` entra no grid, filtros e getStaticPaths. Nenhum rascunho é env
 
 ## Idiomas e SEO
 
-pt-BR: `/`, `/projects/<slug>/`, `/lab/`. Inglês: prefixo `/en/`. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
+Os pares novos são `/projetos/` e `/en/projects/`, `/pesquisa/` e `/en/research/`, `/producoes/` e `/en/publications/`, `/links/` e `/en/links/`. A home, o laboratório e as rotas históricas `/projects/<slug>/` e `/en/projects/<slug>/` continuam disponíveis. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
 
 Com SITE_URL/CF_PAGES_URL configurado, o build emite canonical/hreflang/x-default absolutos, Open Graph com cartão por idioma, sitemap e robots. JSON-LD Person contém somente nome, formação textual e perfis confirmados; WebSite é emitido com a origem configurada. A serialização escapa `<` antes da inserção no HTML.
 
@@ -38,7 +41,7 @@ O 404 padrão é pt-BR; `en/404.html` atende caminhos ingleses. Astro emite inic
 
 Menu, filtros e tema usam scripts nativos tipados. Sem JavaScript, o conteúdo dos projetos/estudos continua disponível. O laboratório informa a necessidade de JS para executar o experimento e mantém explicação estática. Tab/Enter/Espaço e setas cobrem os controles apropriados; a grade usa roving tabindex. Os estados são anunciados e os endpoints não se sobrepõem.
 
-Reduced motion remove transições e mostra o resultado da busca sem animação automática. O skip link só aparece ao receber foco visível. Estilos de impressão removem navegação e controles, mantêm conteúdo legível e evitam o skip link sobreposto ao PDF. A grade decorativa foi contida na hero para corrigir overflow real em tablet.
+Reduced motion remove transições e mostra o resultado da busca sem animação automática. O skip link só aparece ao receber foco visível. Estilos de impressão removem navegação e controles, mantêm conteúdo legível e evitam o skip link sobreposto ao PDF. A grade compacta da hero é um SVG com resultado renderizado no servidor, legenda e acesso ao editor.
 
 ## Segurança e validação
 

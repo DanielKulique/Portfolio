@@ -41,3 +41,10 @@ Referência: https://developers.cloudflare.com/pages/framework-guides/deploy-an-
 ## Fallbacks por idioma
 
 O build agora inclui 404.html e en/404.html, ambos sem canonical e fora do sitemap. A geração ajusta o caminho emitido pelo Astro antes de calcular a CSP, seguindo a [busca do Pages pelo 404 mais próximo](https://developers.cloudflare.com/pages/configuration/serving-pages/#not-found-behavior). Preset, branch, comando, saída e hospedagem permanecem os mesmos.
+
+## Ativar e conferir compartilhamento
+
+1. Publique o build estático e confirme que a origem pública pertence a este projeto. Abra `/`, `/pesquisa/`, `/links/` e seus pares `/en/`, `/en/research/`, `/en/links/`. Confirme que cada rota serve a página correspondente.
+2. Configure `SITE_URL` com essa origem HTTPS estável, sem caminho nem fragmento, e reconstrua com `npm run build`. `CF_PAGES_URL` pode apontar para um preview e serve apenas como fallback de metadados.
+3. Nas duas centrais de links, escaneie os três códigos, compare o endereço com a respectiva página e teste cópia, compartilhamento e download. Os SVGs ficam em `/qr/`. O PNG usa os pixels do SVG no próprio navegador.
+4. Registre a origem verificada e os resultados neste documento. Builds sem origem confirmada e a origem reservada usada na CI exibem os links autorizados da central. Os códigos entram no build com `SITE_URL` de produção.

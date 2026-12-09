@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { FolderGit2, FileCode } from '@lucide/astro';
+import ProjectVisual from './ui/ProjectVisual.astro';
+import ProjectEvidence from './ui/ProjectEvidence.astro';
+import { copy, projectPath, type Locale } from '../i18n';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+  locale: Locale;
+}
+const { project: p, locale } = Astro.props;
+const t = copy[locale];
+---
+
+<article
+  class:list={['project-card', { 'featured-project': p.order === 0 }]}
+  data-categories={p.categories.join(' ')}
+>
+  {p.evidence ? (
+    <ProjectEvidence evidence={p.evidence} locale={locale} preview />
+  ) : (
+    <ProjectVisual kind={p.visual} label={t.sketch} />
+  )}
+  <div class="project-body">
+    <div class="project-meta mono">
+      <span>
+        <FolderGit2 size={14} aria-hidden="true" />
+        {t.category[p.categories[0]!]}
+      </span>
+      <span>{p.content[locale].status}</span>
+    </div>
+    <h3>
+      <a href={projectPath(p.slug, locale)}>{p.content[locale].title}</a>
+    </h3>
+    {p.content[locale].subtitle && (
+      <p class="project-subtitle">{p.content[locale].subtitle}</p>
+    )}
+    <p>{p.content[locale].summary}</p>
+    <p class="project-contribution">
+      <strong>{locale === 'en' ? 'Contribution: ' : 'Atuação: '}</strong>
+      {p.content[locale].contribution.split('. ')[0]}.
+    </p>
+    <ul class="tags" aria-label={t.technologies}>
+      {p.technologies.slice(0, 4).map((tech) => (
+        <li>{tech}</li>
+      ))}
+    </ul>
+    <div class="card-bottom">
+      <span class="mono">{p.content[locale].context.split(' · ')[0]}</span>
+      <a
+        href={projectPath(p.slug, locale)}
+        class="study-link"
+        aria-label={`${t.read}: ${p.content[locale].title}`}
+      >
+        <FileCode size={16} aria-hidden="true" />
+        {t.read}
+      </a>
+      {p.repository && (
+        <a class="study-link" href={p.repository}>
+          {t.repo}
+          <span class="sr-only">: {p.content[locale].title}</span>
+        </a>
+      )}
+      {p.slug === 'masmorra-2d' && (
+        <a class="study-link" href={`${locale === 'en' ? '/en/' : '/'}lab/`}>
+          {locale === 'en' ? 'Try A*' : 'Experimentar A*'}
+        </a>
+      )}
+    </div>
+  </div>
+</article>

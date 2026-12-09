@@ -1,0 +1,34 @@
+---
+import IdentityLayout from './identity/IdentityLayout.astro';
+import ProfessionalLinks from './ui/ProfessionalLinks.astro';
+import QRCode from './QRCode.astro';
+import { profile } from '../data/profile';
+import { shareTargets } from '../data/share';
+import type { Locale } from '../i18n';
+import { identity } from '../i18n/identity';
+const { locale } = Astro.props as { locale: Locale };
+const t = identity[locale];
+const targets = shareTargets(locale);
+---
+
+<IdentityLayout
+  locale={locale}
+  page="links"
+  title={t.linkHub}
+  description={t.linkHubIntro}
+>
+  <div class="shell directory-stack link-hub">
+    <section class="directory-card" aria-labelledby="identity-name">
+      <h2 id="identity-name">{profile.fullName}</h2>
+      <ProfessionalLinks locale={locale} variant="hub" />
+    </section>
+    {targets.length > 0 && (
+      <section class="share-section" aria-labelledby="share-title">
+        <h2 id="share-title">{t.shareTitle}</h2>
+        {targets.map((target, index) => (
+          <QRCode target={target} locale={locale} open={index === 0} />
+        ))}
+      </section>
+    )}
+  </div>
+</IdentityLayout>
