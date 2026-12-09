@@ -24,8 +24,9 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
     "@astrojs/vue": "7.1.6",
+    "@fontsource-variable/bricolage-grotesque": "5.3.1",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
-    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/source-sans-3": "5.3.2",
     "@lucide/astro": "1.77.0",
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.13",

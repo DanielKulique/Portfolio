@@ -1,0 +1,223 @@
+---
+import { Image } from 'astro:assets';
+import arenaCapture from '../../assets/space-arena-capture.png';
+import dungeonCapture from '../../assets/masmorra-demo-capture.png';
+import { getCollection } from 'astro:content';
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from '@lucide/astro';
+import ProjectEvidence from '../ui/ProjectEvidence.astro';
+import { copy, projectPath, type Locale } from '../../i18n';
+import { homeCopy } from '../../i18n/home';
+import { identity, identityPath } from '../../i18n/identity';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = homeCopy[locale];
+const common = copy[locale];
+const projects = (await getCollection('projects', ({ data }) => !data.draft))
+  .map(({ data }) => data)
+  .sort((a, b) => a.order - b.order);
+const isGame = (project: (typeof projects)[number]) =>
+  project.categories.includes('games');
+const main = projects.filter((project) => !isGame(project));
+const games = projects.filter(isGame);
+const screenshots = new Map<
+  string,
+  { image: typeof arenaCapture; alt: string; caption: string }
+>([
+  ['space-arena', { image: arenaCapture, ...t.gameCapture.arena }],
+  ['masmorra-2d', { image: dungeonCapture, ...t.gameCapture.dungeon }],
+]);
+const classSource =
+  'https://github.com/DanielKulique/trabalhoApoo/blob/e323109589b3e90928e94923fce95f9a6b210e73/diagramas/Visao_de_Projeto/Classe/diagrama_de_classes.md#L82-L205';
+---
+
+<section
+  class="home-section shell"
+  id="projects"
+  aria-labelledby="projects-title"
+>
+  <div class="home-title">
+    <h2 id="projects-title">{common.projects}</h2>
+    <p>{t.projectsIntro}</p>
+  </div>
+  <div class="project-editorial">
+    {main.map((project) => {
+      const entry = project.content[locale];
+      const href = projectPath(project.slug, locale);
+      const featured = project.slug === 'sistemas-distribuidos';
+      const pipeline = project.slug === 'pipeline-ans';
+      const modeling = project.slug === 'modelagem-sistema-educacional';
+      const flow = featured
+        ? t.architecture.reservation
+        : t.architecture.pipeline;
+      return (
+        <article
+          class:list={[
+            'editorial-project',
+            {
+              'editorial-featured': featured,
+              'editorial-visual-first':
+                modeling || project.evidence?.kind === 'screenshot',
+            },
+          ]}
+          data-project={project.slug}
+        >
+          <div class="editorial-content">
+            {featured && <p class="featured-label">{t.featured}</p>}
+            <h3>
+              <a href={href}>{entry.title}</a>
+            </h3>
+            <p>{entry.summary}</p>
+            <ul class="editorial-technologies" aria-label={common.technologies}>
+              {project.technologies.slice(0, 4).map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+            <p class="editorial-context">{entry.context.split(' · ')[0]}</p>
+            <div class="editorial-actions">
+              <a
+                class="text-link"
+                href={href}
+                aria-label={`${common.read}: ${entry.title}`}
+              >
+                {common.read}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              {project.repository && (
+                <a
+                  class="text-link editorial-code"
+                  href={project.sources[0]?.url ?? project.repository}
+                >
+                  {common.repo}
+                  <span class="sr-only">: {entry.title}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+          <div class="editorial-artifact">
+            {(featured || pipeline) && (
+              <div class="project-flow">
+                <ol
+                  aria-label={
+                    featured
+                      ? t.architecture.reservationLabel
+                      : t.architecture.pipelineLabel
+                  }
+                >
+                  {flow.map((stage, index) => (
+                    <li>
+                      {index > 0 && <ArrowRight size={15} aria-hidden="true" />}
+                      <span>{stage}</span>
+                    </li>
+                  ))}
+                </ol>
+                {pipeline && (
+                  <ol aria-label={t.architecture.operatorLabel}>
+                    {t.architecture.operator.map((stage, index) => (
+                      <li>
+                        {index > 0 && (
+                          <ArrowRight size={15} aria-hidden="true" />
+                        )}
+                        <span>{stage}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            )}
+            {modeling ? (
+              <figure class="class-figure">
+                <div class="class-model" aria-hidden="true">
+                  <span>{t.architecture.classes[0]}</span>
+                  <span class="class-relation">
+                    * <span></span> *
+                  </span>
+                  <span>{t.architecture.classes[1]}</span>
+                </div>
+                <figcaption>
+                  {t.architecture.classCaption}{' '}
+                  <a class="text-link" href={classSource}>
+                    {t.originalDiagram}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </figcaption>
+              </figure>
+            ) : (
+              project.evidence && (
+                <ProjectEvidence
+                  evidence={project.evidence}
+                  locale={locale}
+                  preview
+                />
+              )
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  {games.length > 0 && (
+    <section class="games-section" aria-labelledby="games-title">
+      <h3 id="games-title">{t.games}</h3>
+      <div class="games-selection">
+        {games.map((project) => {
+          const entry = project.content[locale];
+          const capture = screenshots.get(project.slug);
+          return (
+            <article class="game-project" data-project={project.slug}>
+              <h4>
+                <a href={projectPath(project.slug, locale)}>{entry.title}</a>
+              </h4>
+              <p>{entry.summary}</p>
+              <ul
+                class="editorial-technologies"
+                aria-label={common.technologies}
+              >
+                {project.technologies.slice(0, 3).map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+              <p class="editorial-context">{entry.context.split(' · ')[0]}</p>
+              {capture ? (
+                <figure class="game-capture">
+                  <Image
+                    src={capture.image}
+                    alt={capture.alt}
+                    widths={[420, 620, 900]}
+                    sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1350px) 46vw, 615px"
+                    format="webp"
+                    loading="lazy"
+                  />
+                  <figcaption>{capture.caption}</figcaption>
+                </figure>
+              ) : (
+                project.evidence && (
+                  <ProjectEvidence
+                    evidence={project.evidence}
+                    locale={locale}
+                    preview
+                  />
+                )
+              )}
+              <a
+                class="text-link"
+                href={projectPath(project.slug, locale)}
+                aria-label={`${common.read}: ${entry.title}`}
+              >
+                {common.read}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
+  <a
+    class="button secondary all-projects"
+    href={identityPath('projects', locale)}
+  >
+    {identity[locale].allProjects}
+    <ArrowDownRight size={17} aria-hidden="true" />
+  </a>
+</section>
