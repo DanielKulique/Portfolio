@@ -10,6 +10,14 @@ import { labCopy } from '../../i18n/lab';
 import type { Locale } from '../../i18n';
 const { locale } = defineProps<{ locale: Locale }>();
 const t = labCopy[locale];
+const marks = {
+  start: t.start[0],
+  goal: t.goal[0],
+  wall: '×',
+  visited: '◇',
+  path: '•',
+  free: '',
+};
 const cols = 12,
   rows = 10;
 const walls = ref(
@@ -178,14 +186,7 @@ onUnmounted(stop);
               @focus="focused = y * cols + x"
               @click="edit(x, y)"
             >
-              <span v-if="state(x, y) === 'start'">{{ t.start[0] }}</span><span
-                v-else-if="state(x, y) === 'goal'"
-                >{{ t.goal[0] }}</span
-              ><span v-else-if="state(x, y) === 'wall'" aria-hidden="true"
-                >×</span
-              ><span v-else-if="state(x, y) === 'path'" aria-hidden="true"
-                >•</span
-              >
+              <span aria-hidden="true">{{ marks[state(x, y)] }}</span>
             </button>
           </div>
         </div>
@@ -194,8 +195,9 @@ onUnmounted(stop);
             v-for="key in ['start', 'goal', 'wall', 'visited', 'path'] as const"
             :key="key"
           >
-            <span :class="['legend-swatch', key]" aria-hidden="true"></span
-            >{{ t[key] }}
+            <span :class="['legend-swatch', key]" aria-hidden="true">{{
+              marks[key]
+            }}</span>{{ t[key] }}
           </li>
         </ul>
       </div>

@@ -1,14 +1,15 @@
 /** Recruiting journeys, actual production CSP, translations and all six width/theme accessibility combinations. */
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const slugs = [
-  'sistemas-distribuidos',
-  'pipeline-ans',
-  'modelagem-sistema-educacional',
+const selected = [
+  'plataforma-cursos',
+  'jogo-cores',
   'otimizacao-colonia-formigas',
+  'modelagem-sistema-educacional',
+  'sistemas-distribuidos',
   'space-arena',
-  'masmorra-2d',
 ];
+const slugs = [...selected, 'pipeline-ans', 'masmorra-2d'];
 const internalText =
   /aguarda (?:verificação|confirmação)|aguardam confirmação|contexto informado para este portfólio|nenhum resultado científico é apresentado nesta versão|conteúdo em construção|materiais serão adicionados|awaiting (?:verification|confirmation)/;
 async function ready(page: Page) {
@@ -26,14 +27,30 @@ test('professional identity and earlier project discovery', async ({
 }) => {
   await page.goto('/');
   await ready(page);
-  await expect(page.locator('h1')).toHaveText('Daniel Kulique.');
+  await expect(page.locator('h1')).toHaveText('Daniel Kulique');
+  await expect(page.locator('.cursor')).toBeVisible();
+  await expect(page.locator('.hero-description')).toContainText(
+    'Ciência da Computação na UTFPR',
+  );
+  await expect(page.locator('#about')).toContainText('engenharia de software');
   await expect(page.locator('.availability')).toContainText('estágio');
   await expect(page.locator('.hero-specialty')).toContainText(
-    'Engenharia de software',
+    'Back-end, sistemas e IA aplicada.',
   );
   const hero = await page.locator('.hero').boundingBox();
   expect(hero!.height).toBeLessThan(720);
   await expect(page.locator('.project-card')).toHaveCount(6);
+  const links = page.locator('.project-card .study-link');
+  expect(
+    await links.evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
+  ).toEqual(selected.map((slug) => `/projects/${slug}/`));
+  await expect(page.locator('.project-grid .featured-project')).toHaveCount(2);
+  await expect(
+    page.locator(
+      '.project-grid :is(pre,img,.project-contribution,.project-subtitle)',
+    ),
+  ).toHaveCount(0);
+  await expect(page.locator('.card-bottom .project-repo')).toHaveCount(6);
 });
 test('every published category filters correctly and code links are public', async ({
   page,
@@ -152,15 +169,33 @@ test('original layer diagram remains keyboard-accessible below projects', async 
 test('case studies expose engineering evidence and run instructions', async ({
   page,
 }) => {
-  for (const prefix of ['/', '/en/'])
+  for (const prefix of ['/', '/en/']) {
+    await page.goto(prefix);
+    const labels = await page
+      .locator('.project-body .project-context:has(+ h3)')
+      .allTextContents();
+    expect(labels).toHaveLength(selected.length);
+    const summaries = await page.locator('.project-body > p').allTextContents();
+    expect(summaries).toHaveLength(selected.length);
+    for (const summary of summaries) {
+      const words = summary.trim().split(/\s+/).length;
+      expect(words).toBeGreaterThanOrEqual(35);
+      expect(words).toBeLessThanOrEqual(50);
+    }
     for (const slug of slugs) {
       const response = await page.goto(`${prefix}projects/${slug}/`);
       expect(response?.status()).toBe(200);
+      if (selected.includes(slug)) {
+        const label = page.locator('.case-study > .project-context:has(+ h1)');
+        await expect(label).toBeVisible();
+        await expect(label).toHaveText(labels[selected.indexOf(slug)]);
+      }
       await expect(page.locator('#evidence')).toBeVisible();
       await expect(page.locator('#execution pre')).not.toBeEmpty();
       await expect(page.locator('#limitations')).not.toBeEmpty();
       expect(await page.locator('main').innerText()).not.toMatch(internalText);
     }
+  }
 });
 test('local A* supports steps, animation, reset and keyboard grid editing', async ({
   page,
@@ -251,7 +286,9 @@ test('all public routes have no runtime errors, private drafts or editorial plac
   for (const route of [
     '/missing/',
     '/en/missing/',
-    '/projects/plataforma-cursos/',
+    '/projects/extensao-plagio/',
+    '/projects/mips-imagens/',
+    '/en/projects/similaridade-textual/',
   ]) {
     const res = await page.goto(route);
     expect(res?.status()).toBe(404);
@@ -327,7 +364,7 @@ test('screenshots, printing, metadata and no-JavaScript content', async ({
         theme,
       );
       await page.screenshot({
-        path: `artifacts/goal02/after/${info.project.name}-${prefix === '/' ? 'pt' : 'en'}-${theme}.png`,
+        path: `artifacts/screenshots/${info.project.name}-${prefix === '/' ? 'pt' : 'en'}-${theme}.png`,
         fullPage: true,
         animations: 'disabled',
       });
@@ -346,7 +383,7 @@ test('screenshots, printing, metadata and no-JavaScript content', async ({
   await expect(page.locator('.skip-link')).toBeHidden();
   await expect(page.locator('.site-header')).toBeHidden();
   await page.pdf({
-    path: `artifacts/goal02/after/${info.project.name}-print.pdf`,
+    path: `artifacts/screenshots/${info.project.name}-print.pdf`,
     format: 'A4',
     printBackground: true,
   });
@@ -355,6 +392,12 @@ test('screenshots, printing, metadata and no-JavaScript content', async ({
   await staticPage.goto('http://127.0.0.1:4325/');
   await expect(staticPage.locator('.project-card')).toHaveCount(6);
   await expect(staticPage.locator('.filter-bar')).toBeHidden();
+  await expect(
+    staticPage.locator(
+      '.project-card .demo-stage[role="img"][aria-label] svg.demo-art:visible',
+    ),
+  ).toHaveCount(6);
+  await expect(staticPage.locator('.demo-tools:visible')).toHaveCount(0);
   await staticPage.locator('.project-card h3 a').first().click();
   await expect(staticPage.locator('#execution')).not.toBeEmpty();
   await context.close();

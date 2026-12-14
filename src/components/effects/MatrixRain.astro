@@ -1,0 +1,26 @@
+---
+import { Pause, Play } from '@lucide/astro';
+import { matrix } from '../../i18n/matrix';
+import type { Locale } from '../../i18n';
+const { locale } = Astro.props as { locale: Locale };
+const t = matrix[locale];
+---
+
+<canvas class="rain" aria-hidden="true"></canvas>
+<button
+  type="button"
+  class="motion-switch icon-button"
+  data-pause={t.pause}
+  data-play={t.play}
+  aria-label={t.pause}
+  title={t.pause}
+>
+  <Pause size={16} class="pause" aria-hidden="true" />
+  <Play size={16} class="play" aria-hidden="true" />
+</button>
+<script>
+  import { mountRain } from '../../lib/effects/matrixRain';
+  document
+    .querySelectorAll<HTMLCanvasElement>('canvas.rain')
+    .forEach(mountRain);
+</script>

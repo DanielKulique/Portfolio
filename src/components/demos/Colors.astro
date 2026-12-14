@@ -1,0 +1,148 @@
+---
+import type { Locale } from '../../i18n';
+const { locale } = Astro.props as { locale: Locale };
+const items = [
+  {
+    x: 66,
+    color: '#ff6969',
+    pattern: 'stripes',
+    shape: 'M0-20 21 16H-21Z',
+    target: 101,
+  },
+  {
+    x: 182,
+    color: '#acb4b6',
+    pattern: 'lines',
+    shape: 'M-13-13 13 13M-13 13 13-13',
+    target: 0,
+  },
+  {
+    x: 298,
+    color: '#ffda55',
+    pattern: 'dots',
+    shape: 'M-16-16H16V16H-16Z',
+    target: 240,
+  },
+  {
+    x: 414,
+    color: '#66afff',
+    pattern: 'checker',
+    shape: 'M0-22 22 0 0 22-22 0Z',
+    target: 379,
+  },
+];
+---
+
+<svg
+  class="demo-art"
+  viewBox="0 0 480 244"
+  fill="none"
+  aria-hidden="true"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+>
+  <title>{locale === 'en' ? 'Match primary colors by symbol' : 'Associe as cores primárias pelos símbolos'}</title>
+  <defs>
+    <pattern
+      id="colors-stripes"
+      patternUnits="userSpaceOnUse"
+      width="8"
+      height="8"
+    >
+      <path d="M-1 1 1-1M-1 9 9-1M7 9 9 7" stroke="#10131c" stroke-width="2" />
+    </pattern>
+    <pattern
+      id="colors-lines"
+      patternUnits="userSpaceOnUse"
+      width="7"
+      height="7"
+    >
+      <path d="M0 1H7" stroke="#10131c" stroke-width="2" />
+    </pattern>
+    <pattern
+      id="colors-dots"
+      patternUnits="userSpaceOnUse"
+      width="9"
+      height="9"
+    >
+      <circle cx="4.5" cy="4.5" r="2" fill="#10131c" />
+    </pattern>
+    <pattern
+      id="colors-checker"
+      patternUnits="userSpaceOnUse"
+      width="14"
+      height="14"
+    >
+      <path d="M0 0H7V7H0ZM7 7H14V14H7Z" fill="#10131c" />
+    </pattern>
+  </defs>
+  {items.map(({ x, pattern, shape, color, target }) => (
+    <>
+      <g transform={`translate(${x} 57)`}>
+        <circle
+          r="46"
+          stroke="var(--text-secondary)"
+          opacity=".36"
+          stroke-dasharray="2 5"
+        />
+        <circle
+          r="40"
+          fill={color}
+          stroke="var(--text-primary)"
+          stroke-opacity=".44"
+        />
+        <circle r="39" fill={`url(#colors-${pattern})`} opacity=".47" />
+        <circle r="27" fill={color} />
+        <path d={shape} stroke="#10131c" stroke-width="4.5" />
+        <circle
+          data-pick
+          r="45"
+          stroke="currentColor"
+          stroke-width="2.5"
+          opacity={target ? 1 : 0}
+        />
+      </g>
+      {target && (
+        <g>
+          <path
+            d={`M${x} 107C${x} 136 ${target} 122 ${target} 153`}
+            stroke="currentColor"
+            opacity=".5"
+            stroke-dasharray="3 4"
+          />
+          <path
+            data-match
+            d={`M${x} 107C${x} 136 ${target} 122 ${target} 153`}
+            pathLength="1"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-dasharray="1"
+          />
+          <g transform={`translate(${target} 192)`}>
+            <circle
+              r="34"
+              fill="var(--surface)"
+              stroke="var(--border-active)"
+              stroke-width="1.5"
+            />
+            <path
+              d={shape}
+              stroke="var(--text-primary)"
+              stroke-width="2.7"
+              transform="scale(.75)"
+            />
+            <g data-solved>
+              <circle r="34" stroke="currentColor" stroke-width="2" />
+              <circle cx="27" cy="-21" r="11" fill="currentColor" />
+              <path
+                d="M22-21l4 4 7-8"
+                stroke="var(--accent-ink)"
+                stroke-width="2.5"
+              />
+            </g>
+          </g>
+        </g>
+      )}
+    </>
+  ))}
+</svg>

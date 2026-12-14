@@ -1,9 +1,13 @@
 ---
 /** Collection-driven project grid; filters progressively enhance the complete static listing. */
 import { getCollection } from 'astro:content';
+import '../../styles/projects.css';
 import ProjectCard from '../ProjectCard.astro';
 import { copy, categories, type Locale } from '../../i18n';
 import { identity, identityPath } from '../../i18n/identity';
+import SectionLabel from '../ui/SectionLabel.astro';
+import { matrix } from '../../i18n/matrix';
+import SystemDiagram from '../interactive/SystemDiagram.vue';
 interface Props {
   locale: Locale;
   withCatalogLink?: boolean;
@@ -11,7 +15,10 @@ interface Props {
 const { locale, withCatalogLink = false } = Astro.props;
 const t = copy[locale];
 const projects = (
-  await getCollection('projects', ({ data }) => !data.draft)
+  await getCollection(
+    'projects',
+    ({ data }) => !data.draft && !!data.illustration,
+  )
 ).sort((a, b) => a.data.order - b.data.order);
 const publishedCategories = categories.filter((category) =>
   projects.some((project) => project.data.categories.includes(category)),
@@ -21,10 +28,9 @@ const publishedCategories = categories.filter((category) =>
 <section class="section shell" id="projects" aria-labelledby="projects-title">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">{t.selected}</p>
-      <h2 id="projects-title">{t.selectedTitle}</h2>
+      <SectionLabel section="projects" />
+      <h2 id="projects-title">{matrix[locale].selection}</h2>
     </div>
-    <p class="section-description">{t.selectedIntro}</p>
   </div>
   <div class="filter-bar" hidden>
     <div class="filters" role="group" aria-label={t.filters}>
@@ -38,8 +44,14 @@ const publishedCategories = categories.filter((category) =>
         </button>
       ))}
     </div>
-    <p class="filter-count mono" role="status" aria-live="polite">
-      <span id="result-count">{projects.length}</span> {t.results}
+    <p
+      class="filter-count mono"
+      role="status"
+      aria-live="polite"
+      data-one={locale === 'en' ? 'project' : 'projeto'}
+      data-many={t.results}
+    >
+      {projects.length} {t.results}
     </p>
   </div>
   <div class="project-grid">
@@ -50,10 +62,15 @@ const publishedCategories = categories.filter((category) =>
   <p class="filter-empty" hidden>
     {t.empty}
   </p>
+  <details class="architecture-details">
+    <summary>{t.diagramSubtitle}</summary>
+    <p>{t.diagramNote}</p>
+    <SystemDiagram locale={locale} client:visible />
+  </details>
   {withCatalogLink && (
     <a
       class="button secondary directory-action"
-      href={identityPath('projects', locale)}
+      href={identityPath('projects', locale) + '#catalogo'}
     >
       {identity[locale].allProjects}
     </a>
@@ -61,6 +78,7 @@ const publishedCategories = categories.filter((category) =>
 </section>
 <script>
   const bar = document.querySelector<HTMLElement>('.filter-bar');
+  const grid = document.querySelector('.project-grid');
   const cards = Array.from(
     document.querySelectorAll<HTMLElement>('.project-card'),
   );
@@ -80,8 +98,10 @@ const publishedCategories = categories.filter((category) =>
         card.hidden = !visible;
         if (visible) count++;
       });
-      const status = document.querySelector('#result-count');
-      if (status) status.textContent = String(count);
+      grid?.classList.toggle('single-result', count === 1);
+      const status = document.querySelector<HTMLElement>('.filter-count');
+      if (status)
+        status.textContent = `${count} ${count === 1 ? status.dataset.one : status.dataset.many}`;
       const empty = document.querySelector<HTMLElement>('.filter-empty');
       if (empty) empty.hidden = count !== 0;
     }),

@@ -1,45 +1,78 @@
 {
   "slug": "plataforma-cursos",
-  "draft": true,
-  "order": 99,
-  "categories": ["backend", "ai"],
+  "draft": false,
+  "order": 0,
+  "categories": ["backend", "automation"],
   "technologies": ["Node.js", "Express", "MySQL"],
-  "visual": "research",
-  "sources": [],
+  "visual": "network",
+  "sources": [
+    {
+      "label": "business-rules.md",
+      "url": "https://github.com/DanielKulique/plataforma_cursos/blob/c78e61076942a37053edbfb4e45760163fed8219/docs/product/business-rules.md"
+    },
+    {
+      "label": "certificates.md",
+      "url": "https://github.com/DanielKulique/plataforma_cursos/blob/c78e61076942a37053edbfb4e45760163fed8219/docs/product/certificates.md"
+    }
+  ],
   "content": {
     "pt-BR": {
-      "title": "Plataforma de cursos",
-      "summary": "Sistema educacional e motor de IA privados; autorização de divulgação pendente.",
-      "context": "Pendente de confirmação.",
-      "status": "Rascunho — não publicar",
-      "problem": "Pendente de confirmação.",
-      "objective": "Pendente de confirmação.",
-      "contribution": "Pendente de confirmação.",
-      "solution": "Pendente de confirmação.",
-      "architecture": "Pendente de confirmação.",
-      "decisions": "Pendente de confirmação.",
-      "challenges": "Pendente de confirmação.",
-      "tests": "Pendente de confirmação.",
-      "results": "Pendente de confirmação.",
-      "limitations": "Pendente de confirmação.",
-      "learnings": "Pendente de confirmação."
+      "title": "Plataforma de Cursos Online",
+      "contextLabel": "Extensão universitária · UTFPR",
+      "summary": "A cada nova turma do projeto de extensão “Plágio: Não Copie Essa Ideia”, da UTFPR, a equipe precisava acompanhar matrículas, progresso e aprovações. Desenvolvi uma API que separa os registros por turma e emite certificados para quem passa na prova final.",
+      "context": "Gestão de turmas de um curso sobre integridade acadêmica",
+      "status": "Matrícula, avaliação e certificação implementadas",
+      "problem": "Fechar as inscrições e encerrar uma turma são decisões diferentes. Quem já se matriculou precisa continuar estudando depois que as inscrições fecham. A equipe também precisa saber quem pode fazer a prova e quem já tem direito ao certificado.",
+      "objective": "Dar à equipe controle sobre as etapas de cada turma e mostrar ao aluno quanto falta para liberar a prova. Manter um histórico que permita conferir o resultado mesmo após uma rematrícula.",
+      "contribution": "Trabalhei nas rotas de turmas e matrículas e no cálculo do progresso. Integrei a correção da prova final à atualização da matrícula e à emissão automática do certificado.",
+      "solution": "A turma aberta aceita matrículas. A fechada mantém o acesso de quem já entrou, e a encerrada bloqueia o estudo. Para liberar a prova, a API exige a conclusão de pelo menos 80% dos conteúdos. Exercícios opcionais ficam fora da conta. Na prova, uma nota de 75% ou mais dá início à certificação.",
+      "architecture": "As páginas em HTML e JavaScript consultam uma API Express em Node.js. O servidor verifica as permissões e calcula o progresso com os registros do MySQL. Um serviço separado gera o PDF e guarda os dados usados em cada emissão.",
+      "decisions": "O servidor compara as quantidades exatas de conteúdos concluídos e disponíveis. Assim, o arredondamento da porcentagem na tela não antecipa a liberação. A API repete a verificação ao entregar as questões e ao receber as respostas.",
+      "challenges": "Se a conexão cair depois do envio, o aluno pode reenviar as respostas com o mesmo identificador e recuperar a nota registrada. Se a geração do PDF falhar, o professor pode retomar a emissão sem pedir outra prova.",
+      "tests": "As regras documentam os casos de fronteira. Com 79 de 100 conteúdos, a prova permanece bloqueada. Com 80, fica disponível. Na correção, 74,99% fica abaixo do mínimo. A documentação separa os testes da API com Jest e Supertest das integrações com um MySQL descartável.",
+      "results": "A equipe pode consultar a versão do certificado vinculada à aprovação. Quem recebe o documento pode conferir sua validade pelo código público, enquanto o acesso ao PDF continua restrito aos usuários autorizados.",
+      "limitations": "Cada aluno tem uma única tentativa final por turma. Mesmo após uma rematrícula, o resultado anterior continua valendo. A demonstração mostra o percurso de um aluno aprovado.",
+      "learnings": "Aprendi a separar decisões que parecem uma só na interface. O progresso libera a prova, a nota determina a aprovação e a geração do arquivo pode ser repetida sem alterar o histórico escolar.",
+      "overview": "Cada nova turma precisa dos materiais do curso e de uma lista própria de alunos. Na plataforma, a administração pode copiar a estrutura de uma oferta sem levar junto as matrículas, respostas ou notas da anterior. O professor acompanha a turma pela qual é responsável.",
+      "execution": {
+        "requirements": "Node.js 20, Docker com Compose v2 e MySQL 8.4 em contêiner. Prepare a configuração local conforme o guia de instalação do repositório antes de subir o banco.",
+        "commands": "npm ci\ndocker compose --env-file .env -f compose.yaml -f compose.local-db.yaml up -d db\nnpm run db:dev:setup\nnpm run db:dev:seed\nnpm start",
+        "note": "Use um ambiente local de desenvolvimento com dados de exemplo. O README detalha a configuração inicial e os testes."
+      }
     },
     "en": {
-      "title": "Pending confirmation.",
-      "summary": "Pending confirmation.",
-      "context": "Pending confirmation.",
-      "status": "Pending confirmation.",
-      "problem": "Pending confirmation.",
-      "objective": "Pending confirmation.",
-      "contribution": "Pending confirmation.",
-      "solution": "Pending confirmation.",
-      "architecture": "Pending confirmation.",
-      "decisions": "Pending confirmation.",
-      "challenges": "Pending confirmation.",
-      "tests": "Pending confirmation.",
-      "results": "Pending confirmation.",
-      "limitations": "Pending confirmation.",
-      "learnings": "Pending confirmation."
+      "title": "Online Course Platform",
+      "contextLabel": "University outreach · UTFPR",
+      "summary": "For each new cohort of “Plágio: Não Copie Essa Ideia”, a UTFPR outreach project, the team needed to track enrollment, progress and exam results. I built an API that keeps cohort records separate and issues certificates to students who pass the final exam.",
+      "context": "Managing cohorts in an academic integrity course",
+      "status": "Enrollment, assessment and certification implemented",
+      "problem": "Closing enrollment and ending a course have different consequences. Enrolled students still need access after registration closes. The team also needs to know who can take the exam and who has earned a certificate.",
+      "objective": "Give staff control over each cohort’s schedule and show students how much work remains before the exam unlocks. Keep results available for review even after a student enrolls again.",
+      "contribution": "I worked on the cohort and enrollment endpoints and the progress calculation. I connected final exam grading to enrollment status updates and automatic certificate issuance.",
+      "solution": "An open cohort accepts new students. A closed cohort keeps materials available to enrolled students until the course ends. The API unlocks the exam once a student completes at least 80% of the content, excluding optional exercises. A score of 75% or higher triggers certification.",
+      "architecture": "HTML and JavaScript pages call an Express API running on Node.js. The server checks permissions and calculates progress from MySQL records. A separate service generates each PDF and stores the information used to issue it.",
+      "decisions": "The server compares exact counts of completed and available items so rounding the percentage on screen cannot unlock the exam early. The API checks eligibility both when serving the questions and when accepting answers.",
+      "challenges": "If the connection drops after submission, sending the same submission ID again retrieves the recorded grade. If PDF generation fails, the instructor can retry issuance without asking the student to retake the exam.",
+      "tests": "The documented boundary cases include a student who has completed 79 of 100 items. The exam stays locked until the 80th item is complete. A score of 74.99% falls short of a pass. The test guide separates Jest and Supertest API checks from integration tests with a disposable MySQL instance.",
+      "results": "Staff can look up the certificate version associated with a passing grade. Recipients can verify the certificate using a public code, while only authorized users can download the PDF.",
+      "limitations": "Each student gets one final exam attempt per cohort. The result stands even after re-enrollment. The demo follows a student who passes.",
+      "learnings": "I learned to separate decisions that appear together on screen. Progress unlocks the exam, the score determines whether a student passes, and file generation can be retried without changing the academic record.",
+      "overview": "Each cohort needs the course materials and its own roster. Administrators can copy the structure of a previous offering without carrying over enrollments, answers or grades. Instructors can then follow the progress of their own students.",
+      "execution": {
+        "requirements": "Node.js 20, Docker with Compose v2 and a MySQL 8.4 container. Follow the repository’s installation guide to configure the local environment before starting the database.",
+        "commands": "npm ci\ndocker compose --env-file .env -f compose.yaml -f compose.local-db.yaml up -d db\nnpm run db:dev:setup\nnpm run db:dev:seed\nnpm start",
+        "note": "Use a local development environment with sample data. The README covers initial setup and testing."
+      }
+    }
+  },
+  "illustration": "courses",
+  "repository": "https://github.com/DanielKulique/plataforma_cursos/blob/c78e61076942a37053edbfb4e45760163fed8219/README.md",
+  "evidence": {
+    "kind": "diagram",
+    "source": "https://github.com/DanielKulique/plataforma_cursos/blob/c78e61076942a37053edbfb4e45760163fed8219/docs/product/business-rules.md",
+    "caption": {
+      "pt-BR": "Exemplo de uma matrícula que atinge o progresso mínimo e recebe o certificado após a aprovação.",
+      "en": "An example of a student reaching the progress threshold, passing the exam and receiving a certificate."
     }
   }
 }

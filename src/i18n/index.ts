@@ -34,8 +34,6 @@ export const copy = {
     focus: 'Desenvolvimento back-end · Engenharia de software · IA aplicada',
     selected: 'CÓDIGO, CONTEXTO E DECISÕES',
     selectedTitle: 'Projetos em perspectiva.',
-    selectedIntro:
-      'Da comunicação entre sistemas à exploração de algoritmos. Conheça o problema, a implementação e os limites de cada projeto.',
     all: 'Todos',
     filters: 'Filtrar projetos por área',
     results: 'projetos',
@@ -43,7 +41,6 @@ export const copy = {
       'Ainda não há estudos publicados nesta área. Explore os outros filtros.',
     read: 'Ler estudo de caso',
     verified: 'Código público',
-    sketch: 'Esquema conceitual',
     aboutTitle: 'Curiosidade para investigar.\nEngenharia para construir.',
     aboutText:
       'Sou Daniel Ricardo Kulique dos Passos, estudante de Ciência da Computação na UTFPR, campus Ponta Grossa. Meu interesse está na conexão entre fundamentos da computação e sistemas que resolvem problemas concretos.',
@@ -129,15 +126,12 @@ export const copy = {
     focus: 'Back-end Development · Software Engineering · Applied AI',
     selected: 'CODE, CONTEXT AND DECISIONS',
     selectedTitle: 'Projects in perspective.',
-    selectedIntro:
-      'From communication between systems to algorithm exploration. Discover the problem, implementation and limits of each project.',
     all: 'All',
     filters: 'Filter projects by area',
     results: 'projects',
     empty: 'No published studies in this area yet. Explore the other filters.',
     read: 'Read case study',
     verified: 'Public code',
-    sketch: 'Conceptual sketch',
     aboutTitle: 'Curiosity to investigate.\nEngineering to build.',
     aboutText:
       'I’m Daniel Ricardo Kulique dos Passos, a Computer Science student at UTFPR, Ponta Grossa campus. I’m interested in connecting computing fundamentals with systems that solve concrete problems.',

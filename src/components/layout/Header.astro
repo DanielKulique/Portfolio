@@ -1,8 +1,9 @@
 ---
 /** Shared accessible navigation, language pairing and persisted theme control. */
-import { Menu, Sun, Moon, CodeXml } from '@lucide/astro';
+import { Menu, Sun, Moon, SquareTerminal, ArrowUpRight } from '@lucide/astro';
 import { copy, home, type Locale } from '../../i18n';
 import { identity, identityPath, type IdentityPage } from '../../i18n/identity';
+import { matrix } from '../../i18n/matrix';
 interface Props {
   locale: Locale;
   alternate: string;
@@ -18,13 +19,12 @@ const pathname = Astro.url.pathname;
     <a
       class="brand"
       href={home(locale)}
-      aria-label={`danielkulique. — ${locale === 'en' ? 'Home' : 'Início'}`}
+      aria-label={`danielkulique — ${locale === 'en' ? 'Home' : 'Início'}`}
     >
-      <CodeXml size={24} aria-hidden="true" />
-      <span>
-        daniel<span class="brand-muted">kulique</span>
-        <span class="accent">.</span>
+      <span class="prompt-mark" aria-hidden="true">
+        &gt;_
       </span>
+      danielkulique
     </a>
     <nav
       id="navigation"
@@ -33,16 +33,28 @@ const pathname = Astro.url.pathname;
       {links.map((page) => {
         const href = identityPath(page, locale);
         return (
-          <a href={href} aria-current={pathname === href ? 'page' : undefined}>
+          <a
+            href={href}
+            data-section={page}
+            aria-current={pathname === href ? 'page' : undefined}
+          >
             {identity[locale][page]}
           </a>
         );
       })}
-      <a href={`${home(locale)}lab/`}>
-        {locale === 'en' ? 'Lab' : 'Laboratório'}
+      <a
+        data-section="engineering"
+        href={`${home(locale)}lab/`}
+        aria-current={pathname === home(locale) + 'lab/' ? 'page' : undefined}
+      >
+        {matrix[locale].lab}
       </a>
-      <a class="nav-contact" href={`${home(locale)}#contact`}>
-        {t.contact}
+      <a
+        class="nav-contact"
+        data-section="contact"
+        href={`${home(locale)}#contact`}
+      >
+        {t.contact} <ArrowUpRight aria-hidden="true" size={17} />
       </a>
     </nav>
     <div class="header-actions">
@@ -62,6 +74,17 @@ const pathname = Astro.url.pathname;
       >
         <Sun class="sun" size={19} aria-hidden="true" />
         <Moon class="moon" size={19} aria-hidden="true" />
+      </button>
+      <button
+        class="icon-button console-trigger"
+        type="button"
+        data-terminal-open
+        aria-label={matrix[locale].terminal}
+        title={matrix[locale].terminal}
+        aria-haspopup="dialog"
+        aria-controls="terminal"
+      >
+        <SquareTerminal size={21} aria-hidden="true" />
       </button>
       <button
         class="icon-button mobile-toggle"
@@ -85,6 +108,7 @@ const pathname = Astro.url.pathname;
     const expanded = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!expanded));
     nav?.classList.toggle('open', !expanded);
+    if (!expanded) nav?.querySelector('a')?.focus();
   });
   nav
     ?.querySelectorAll('a')
@@ -108,6 +132,17 @@ const pathname = Astro.url.pathname;
       /* Storage may be disabled; the current page still works. */
     }
   });
+  document
+    .querySelector('.header-inner')
+    ?.addEventListener('focusout', (event) => {
+      if (
+        event instanceof FocusEvent &&
+        event.relatedTarget instanceof Node &&
+        !nav?.contains(event.relatedTarget) &&
+        event.relatedTarget !== toggle
+      )
+        closeMenu();
+    });
   const alternate = document.querySelector<HTMLAnchorElement>('.language');
   alternate?.addEventListener('click', () => {
     if (window.location.hash) alternate.hash = window.location.hash;

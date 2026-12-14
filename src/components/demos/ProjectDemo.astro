@@ -1,0 +1,100 @@
+---
+import { Contrast, Pause, Play, RotateCcw, StepForward } from '@lucide/astro';
+import type { Locale } from '../../i18n';
+import { demos } from '../../i18n/demos';
+import Courses from './Courses.astro';
+import Colors from './Colors.astro';
+import Colony from './Colony.astro';
+import Education from './Education.astro';
+import Reservations from './Reservations.astro';
+import Arena from './Arena.astro';
+import '../../styles/demos.css';
+
+const scenes = {
+  courses: Courses,
+  colors: Colors,
+  colony: Colony,
+  education: Education,
+  reservations: Reservations,
+  arena: Arena,
+};
+interface Props {
+  locale: Locale;
+  kind: keyof typeof scenes;
+  title: string;
+}
+const { locale, kind, title } = Astro.props;
+const Scene = scenes[kind];
+const t = demos[locale];
+const { alt, steps } = t[kind];
+---
+
+<figure class="project-demo" data-demo={kind}>
+  <div class="demo-stage" role="img" aria-label={alt}>
+    <Scene locale={locale} />
+  </div>
+  <figcaption>
+    <span class="demo-static mono">{t.example}</span>
+    <div
+      class="demo-tools"
+      hidden
+      role="group"
+      aria-label={`${t.example} · ${title}`}
+    >
+      <span class="demo-track" aria-hidden="true">
+        {steps.map(() => (
+          <i />
+        ))}
+      </span>
+      <span class="demo-info mono" aria-atomic="true">
+        <span class="demo-overview">{t.example}</span>
+        {steps.map((step) => (
+          <span data-step hidden>
+            {['colony', 'arena', 'reservations'].includes(kind) && (
+              <span class="illustration-label">
+                {locale === 'en' ? 'Simulation' : 'Simulação'}
+              </span>
+            )}
+            {step}
+          </span>
+        ))}
+      </span>
+      {kind === 'colors' && (
+        <button
+          type="button"
+          class="demo-gray"
+          aria-label={t.grayscale}
+          title={t.grayscale}
+          aria-pressed="false"
+        >
+          <Contrast size={17} aria-hidden="true" />
+          <span>{t.grayscale}</span>
+        </button>
+      )}
+      <button
+        type="button"
+        class="demo-motion"
+        data-play={t.play}
+        data-pause={t.pause}
+        data-next={t.next}
+        aria-label={t.pause}
+      >
+        <Pause size={16} class="pause-demo" aria-hidden="true" />
+        <Play size={16} class="play-demo" aria-hidden="true" />
+        <StepForward size={17} class="next-demo" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="demo-restart"
+        aria-label={t.restart}
+        title={t.restart}
+      >
+        <RotateCcw size={17} aria-hidden="true" />
+      </button>
+    </div>
+  </figcaption>
+</figure>
+<script>
+  import { mountDemos } from '../../lib/demos/player';
+  if (document.querySelector('[data-demo]')) mountDemos();
+</script>

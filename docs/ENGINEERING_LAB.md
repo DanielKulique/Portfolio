@@ -35,3 +35,9 @@ Próximos experimentos ficam apenas em ROADMAP.md: ACO com seed e parâmetros, s
 ## Integração com a pesquisa
 
 As rotas do laboratório e o acesso a elas seguem no menu dos dois idiomas. As páginas `/pesquisa/` e `/en/research/` descrevem a metodologia da iniciação científica com referência aos anais. Os resultados acadêmicos referem-se ao trabalho publicado. Os controles e métricas do laboratório referem-se ao A* em grade.
+
+## Apresentação Matrix
+
+A prévia na home calcula uma busca em grade fixa de 18 × 9 no build. O desenho e a legenda compartilham o resultado de `findPath`. A edição e o tempo de cálculo pertencem ao experimento de 12 × 10 em `/lab/` e `/en/lab/`. Os dois exemplos têm grades próprias e podem produzir custos diferentes.
+
+O monitor usa a inicial traduzida de origem e destino, × para parede, ◇ para visita e • para caminho. As mesmas marcas aparecem na legenda, além das cores e dos nomes acessíveis das células. A pausa decorativa não interfere na execução iniciada pelo visitante. A preferência por movimento reduzido mantém o resultado imediato e permite o avanço manual.

@@ -1,0 +1,58 @@
+---
+import type { Locale } from '../../i18n';
+import { matrix } from '../../i18n/matrix';
+const { locale } = Astro.props as { locale: Locale };
+// Fixed seed for identical illustrations across builds and languages.
+let seed = 2026;
+function sample() {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 2 ** 32;
+}
+const points = Array.from({ length: 68 }, (_, i) => {
+  const cluster = i % 4;
+  const theta = sample() * Math.PI * 2,
+    radius = Math.sqrt(sample());
+  return {
+    x: Math.round(84 + cluster * 142 + radius * 80 * Math.cos(theta)),
+    y: Math.round((cluster % 2 ? 98 : 178) + radius * 84 * Math.sin(theta)),
+    r: i % 9 === 0 ? 4 : sample() * 2 + 0.85,
+  };
+});
+const edges = points
+  .map((p, i) =>
+    points
+      .slice(i + 1)
+      .filter((q) => Math.hypot(q.x - p.x, q.y - p.y) < 63)
+      .map((q) => `M${p.x} ${p.y}L${q.x} ${q.y}`)
+      .join(''),
+  )
+  .join('');
+---
+
+<figure class="research-graph">
+  <svg viewBox="0 0 600 280" aria-hidden="true" fill="currentColor">
+    <path
+      d={edges}
+      stroke="currentColor"
+      stroke-width=".8"
+      opacity=".48"
+      fill="none"
+    />
+    {points.map(({ x, y, r }) => (
+      <g>
+        {r === 4 && (
+          <circle
+            cx={x}
+            cy={y}
+            r={11}
+            fill="none"
+            stroke="currentColor"
+            opacity=".45"
+          />
+        )}
+        <circle cx={x} cy={y} r={r.toFixed(1)} />
+      </g>
+    ))}
+  </svg>
+  <figcaption class="mono">{matrix[locale].illustrative}</figcaption>
+</figure>

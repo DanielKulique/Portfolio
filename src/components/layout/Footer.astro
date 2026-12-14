@@ -1,5 +1,4 @@
 ---
-import { CodeXml } from '@lucide/astro';
 import { home, type Locale } from '../../i18n';
 import { identity, identityPath } from '../../i18n/identity';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
@@ -11,10 +10,12 @@ const { locale } = Astro.props as { locale: Locale };
   <a
     href={home(locale)}
     class="brand"
-    aria-label={`DK. — ${identity[locale].home}`}
+    aria-label={`danielkulique — ${identity[locale].home}`}
   >
-    <CodeXml size={20} aria-hidden="true" />
-    DK<span class="accent">.</span>
+    <span class="prompt-mark" aria-hidden="true">
+      &gt;_
+    </span>
+    danielkulique
   </a>
   <ProfessionalLinks locale={locale} variant="footer" />
   <a class="footer-source" href={identityPath('links', locale)}>

@@ -31,6 +31,14 @@ test('identity routes are paired and project discovery preserves the selected st
   await page.getByRole('link', { name: 'Ver estudos e catálogo' }).click();
   await expect(page.locator('.project-card')).toHaveCount(6);
   await expect(page.locator('.repository-list')).toHaveCount(6);
+  for (const slug of ['pipeline-ans', 'masmorra-2d']) {
+    await expect(
+      page.locator(`.other-studies a[href="/projects/${slug}/"]`),
+    ).toBeVisible();
+    await expect(
+      page.locator(`.project-card a[href="/projects/${slug}/"]`),
+    ).toHaveCount(0);
+  }
   const repositories = await page
     .locator('.repository-list a')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')));

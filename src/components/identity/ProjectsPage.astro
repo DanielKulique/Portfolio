@@ -1,5 +1,7 @@
 ---
-import { FolderGit2 } from '@lucide/astro';
+import { getCollection } from 'astro:content';
+import { projectPath } from '../../i18n';
+import { ArrowUpRight, FolderGit2 } from '@lucide/astro';
 import IdentityLayout from './IdentityLayout.astro';
 import Projects from '../sections/Projects.astro';
 import { repositoryCatalog, repositoryCategory } from '../../data/repositories';
@@ -8,6 +10,12 @@ import { identity } from '../../i18n/identity';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = identity[locale];
+const studies = (
+  await getCollection(
+    'projects',
+    ({ data }) => !data.draft && !data.illustration,
+  )
+).sort((a, b) => a.data.order - b.data.order);
 const groups = repositoryCategory.options
   .map((category) => ({
     category,
@@ -24,14 +32,25 @@ const groups = repositoryCategory.options
   title={t.projects}
   description={t.projectsIntro}
 >
-  <a
-    slot="intro-action"
-    class="text-link directory-action"
-    href="#repositorios"
-  >
+  <a slot="intro-action" class="text-link directory-action" href="#catalogo">
     {t.toCatalog}
   </a>
   <Projects locale={locale} />
+  <section
+    class="shell other-studies"
+    id="catalogo"
+    aria-labelledby="other-title"
+  >
+    <h2 id="other-title">
+      {locale === 'en' ? 'More case studies' : 'Outros estudos de caso'}
+    </h2>
+    {studies.map(({ data }) => (
+      <a class="text-link" href={projectPath(data.slug, locale)}>
+        {data.content[locale].title}
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    ))}
+  </section>
   <section
     class="section shell"
     id="repositorios"

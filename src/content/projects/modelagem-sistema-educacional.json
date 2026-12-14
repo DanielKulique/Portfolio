@@ -1,64 +1,74 @@
 {
   "slug": "modelagem-sistema-educacional",
   "draft": false,
-  "order": 2,
+  "order": 3,
   "categories": ["systems"],
   "technologies": ["UML", "PlantUML"],
   "visual": "network",
   "repository": "https://github.com/DanielKulique/trabalhoApoo",
   "sources": [
     {
-      "label": "Modelos UML e decisões de domínio",
+      "label": "trabalhoApoo",
       "url": "https://github.com/DanielKulique/trabalhoApoo/tree/e323109589b3e90928e94923fce95f9a6b210e73"
+    },
+    {
+      "label": "Turma ↔ Atividade",
+      "url": "https://github.com/DanielKulique/trabalhoApoo/blob/e323109589b3e90928e94923fce95f9a6b210e73/diagramas/decisoes_modelagem_turma_atividade.md"
+    },
+    {
+      "label": "PlantUML · diagrama_de_classes.md",
+      "url": "https://github.com/DanielKulique/trabalhoApoo/blob/e323109589b3e90928e94923fce95f9a6b210e73/diagramas/Visao_de_Projeto/Classe/diagrama_de_classes.md"
     }
   ],
   "content": {
     "pt-BR": {
       "title": "Modelagem de Sistema Educacional",
-      "subtitle": "Do domínio às responsabilidades.",
-      "summary": "Modelagem UML em camadas, casos de uso e protótipos para um sistema gamificado de atividades educacionais.",
-      "overview": "Projeto de análise e projeto orientados a objetos. Os artefatos representam regras, papéis e interações antes da implementação de um produto.",
-      "context": "Projeto acadêmico · Análise e Projeto Orientados a Objetos",
-      "status": "Modelos e protótipos públicos",
-      "problem": "Distinguir grupos de alunos, atividades e avaliações, mantendo coerência entre regras de negócio, casos de uso e interfaces.",
-      "objective": "Explicitar responsabilidades e relações do domínio para orientar uma implementação futura.",
-      "contribution": "Trabalho acadêmico de modelagem de sistemas. Os artefatos públicos apresentados incluem diagramas UML, decisões de domínio e protótipos; não é atribuída autoria exclusiva dos materiais.",
-      "solution": "Diagramas de classes, sequência, estados, atividades e casos de uso descrevem os fluxos de professores, alunos, responsáveis e pedagogos.",
-      "architecture": "Separação de modelos de negócio e apresentação, com controladores para coordenar os casos de uso. Turma e Atividade são entidades diferentes com relação muitos-para-muitos.",
-      "decisions": "Separar Turma de Atividade evita vincular a identidade do grupo a uma tarefa específica. Turno, ano letivo e capacidade pertencem à turma; uma atividade pode envolver várias turmas.",
-      "challenges": "Manter as multiplicidades, as regras de capacidade e os protótipos alinhados ao mesmo modelo de domínio.",
-      "tests": "A evidência disponível é documental: revisão de coerência entre diagramas, casos de uso e telas. Não há aplicação executável ou suíte de integração comprovada neste estudo.",
-      "results": "Repositório com modelos PlantUML, justificativa da relação Turma–Atividade e protótipos por perfil. A imagem exibida é um protótipo original, não uma tela de sistema implementado.",
-      "limitations": "Os modelos não comprovam a implementação de autenticação, IA, envio de e-mail ou persistência. Essas responsabilidades são representadas no projeto, sem operação em produção demonstrada.",
-      "learnings": "Uma decisão de domínio precisa se refletir nas relações entre entidades, nos casos de uso e nas telas para evitar contratos contraditórios.",
+      "contextLabel": "Disciplina · APOO",
+      "subtitle": "Como representar uma oficina oferecida em dois turnos?",
+      "summary": "Uma atividade de Artes pode reunir turmas da manhã e da tarde. Na disciplina de Análise e Projeto Orientado a Objetos, usei esse requisito para modelar em UML a relação entre turmas e atividades e definir como o professor registra cada avaliação.",
+      "overview": "O exercício de APOO era projetar um sistema educacional com atividades, níveis de conquista e um diário do aluno. O professor propõe tarefas e avalia o progresso. O pedagogo organiza os grupos de alunos.",
+      "context": "Análise de requisitos e modelagem orientada a objetos",
+      "status": "Diagramas UML e protótipos de interface",
+      "problem": "O nome “Turma de Artes” mistura o grupo de alunos com a tarefa que ele realiza. Se o mesmo grupo fizer uma oficina de pintura amanhã, o que deve permanecer no cadastro da turma? E como oferecer a mesma oficina a outro grupo?",
+      "objective": "Aprender a analisar requisitos e distribuir responsabilidades entre objetos. Para isso, identifiquei nos casos de uso quem realiza cada ação e verifiquei nos diagramas UML quais dados e operações ela exige.",
+      "contribution": "Organizei os diagramas em PlantUML e revisei os modelos e protótipos. No fluxo de criação de atividades, documentei por que o professor precisa escolher as turmas participantes e como representar essa escolha no diagrama de classes.",
+      "solution": "Turma reúne alunos e guarda código, turno, ano letivo e capacidade. Atividade descreve a tarefa e seu período. Uma associação muitos-para-muitos permite compartilhar atividades entre turmas. Cada Avaliação se refere a uma atividade e registra o nível de conquista no diário do aluno.",
+      "architecture": "O modelo separa apresentação, negócio e persistência. As telas recebem as escolhas do usuário. Um controlador coordena o registro da avaliação, as classes de negócio descrevem as regras e os objetos de acesso a dados representam as operações de armazenamento.",
+      "decisions": "O limite de dez alunos pertence à turma. Vincular duas turmas à mesma oficina preserva a composição e o limite de cada grupo. O professor pode reutilizar a descrição da oficina sem duplicar os cadastros.",
+      "challenges": "A multiplicidade no diagrama permite várias turmas, mas essa possibilidade também precisa aparecer na interação. O caso de uso de criação inclui a seleção dos grupos, e o protótipo exibido abaixo mostra somente os dados da atividade.",
+      "tests": "Para revisar a coerência do modelo, acompanhe uma oficina oferecida em dois turnos. Confira a associação no diagrama, a seleção de turmas no caso de uso e a identificação de cada grupo por código, turno e ano letivo.",
+      "results": "O trabalho reúne os modelos em PlantUML, os protótipos por perfil e uma decisão de modelagem que acompanha a mudança de Turma e Atividade até os casos de uso e as telas previstas.",
+      "limitations": "A entrega cobre análise e projeto. Os diagramas descrevem como salvar uma avaliação, mas a persistência e o comportamento da interface ainda dependem de uma aplicação executável.",
+      "learnings": "O exemplo da oficina me deu uma forma de revisar o modelo. Ao trocar a atividade de uma turma, o turno e a lista de alunos permanecem. Esse raciocínio me ajudou a decidir a qual classe cada atributo pertence.",
       "execution": {
-        "requirements": "Editor Markdown e renderizador PlantUML; Java para renderização local.",
+        "requirements": "Editor Markdown com suporte a PlantUML e Java para a renderização local.",
         "commands": "git clone https://github.com/DanielKulique/trabalhoApoo.git\ncd trabalhoApoo\n# Abrir diagramas/Visao_de_Projeto/Classe/diagrama_de_classes.md\n# Renderizar os blocos com um plugin PlantUML local.",
-        "note": "Este repositório contém modelos e protótipos. Não inicia um serviço web ou backend."
+        "note": "Abra a prévia do PlantUML para visualizar cada camada do modelo."
       }
     },
     "en": {
       "title": "Educational System Modeling",
-      "subtitle": "From domain to responsibilities.",
-      "summary": "Layered UML models, use cases and prototypes for a gamified educational activity system.",
-      "overview": "An object-oriented analysis and design project. Artifacts represent rules, roles and interactions before a product implementation.",
-      "context": "Academic project · Object-Oriented Analysis and Design",
-      "status": "Public models and prototypes",
-      "problem": "Distinguish student groups, activities and assessments while keeping domain rules, use cases and interfaces consistent.",
-      "objective": "Make responsibilities and domain relationships explicit to guide a future implementation.",
-      "contribution": "Academic system-modeling work. The public artifacts shown include UML diagrams, domain decisions and prototypes; no exclusive authorship is claimed.",
-      "solution": "Class, sequence, state, activity and use-case diagrams describe interactions among teachers, students, guardians and pedagogues.",
-      "architecture": "Business and presentation models have separate responsibilities, with controllers coordinating use cases. ClassGroup and Activity are distinct entities in a many-to-many relationship.",
-      "decisions": "Separating ClassGroup from Activity avoids tying group identity to a specific task. Shift, academic year and capacity belong to a group; one activity can involve multiple groups.",
-      "challenges": "Keep multiplicities, capacity rules and prototypes aligned with the same domain model.",
-      "tests": "Available evidence is documentary: consistency review across diagrams, use cases and screens. This study demonstrates no executable product or integration suite.",
-      "results": "A repository of PlantUML models, the ClassGroup–Activity decision rationale and role-specific prototypes. The displayed image is an original prototype, not a running application screenshot.",
-      "limitations": "Models do not establish implemented authentication, AI, email delivery or persistence. Those responsibilities are modeled without demonstrated production operation.",
-      "learnings": "A domain decision must be reflected in entity relationships, use cases and interfaces to avoid contradictory contracts.",
+      "contextLabel": "Course · OOAD",
+      "subtitle": "How should the model represent a workshop offered in two shifts?",
+      "summary": "A single art activity can involve both morning and afternoon classes. In my Object-Oriented Analysis and Design course, I used this requirement to model the relationship between classes and activities in UML and specify how teachers record each assessment.",
+      "overview": "The assignment in Object-Oriented Analysis and Design (APOO in Portuguese) was to design a school system with activities, achievement levels and a student journal. Teachers assign tasks and assess progress. An education specialist organizes students into groups.",
+      "context": "Requirements analysis and object-oriented modeling",
+      "status": "UML diagrams and interface prototypes",
+      "problem": "Calling a group an “art class” combines the students with the activity they do. If that group attends a painting workshop tomorrow, which details should stay in its record? How could another group attend the same workshop?",
+      "objective": "Learn to analyze requirements and assign responsibilities to objects. I identified who performs each action in the use cases, then checked the UML diagrams for the data and operations each action requires.",
+      "contribution": "I organized the diagrams in PlantUML and revised the models and prototypes. For activity creation, I documented why teachers need to select participating groups and how to represent that choice in the class diagram.",
+      "solution": "Turma groups students and holds a code, shift, school year and capacity. Atividade describes the task and its dates. A many-to-many association lets groups share activities. Each Avaliação refers to an activity and records an achievement level in the student’s journal.",
+      "architecture": "The model separates presentation, business logic and persistence. Screens capture user choices. A controller coordinates assessment recording, domain classes describe the rules and data access objects represent storage operations.",
+      "decisions": "The ten-student limit applies to each group. Linking two groups to a workshop preserves each roster and its capacity. Teachers can reuse the workshop description without duplicating records.",
+      "challenges": "The class diagram allows an activity to involve several groups. The interface also needs to support that choice. The use case includes group selection, while the prototype below shows only the activity details.",
+      "tests": "To check the model for consistency, follow a workshop offered in two shifts. Check the association in the diagram, the group selection step in the use case and the code, shift and school year used to distinguish the groups.",
+      "results": "The deliverables include PlantUML models, role-specific prototypes and a design note tracing the changes to Turma and Atividade through the use cases and proposed screens.",
+      "limitations": "The work covers analysis and design. The diagrams describe how to save an assessment. Verifying storage and interface behavior would require a running application.",
+      "learnings": "The workshop gave me a concrete way to review the model. When a group changes activities, its shift and roster stay the same. That reasoning helped me decide which class each attribute belongs to.",
       "execution": {
-        "requirements": "Markdown editor and PlantUML renderer; Java for local rendering.",
+        "requirements": "A Markdown editor with PlantUML support and Java for local rendering.",
         "commands": "git clone https://github.com/DanielKulique/trabalhoApoo.git\ncd trabalhoApoo\n# Open diagramas/Visao_de_Projeto/Classe/diagrama_de_classes.md\n# Render blocks with a local PlantUML plugin.",
-        "note": "This repository contains models and prototypes. It does not start a web service or backend."
+        "note": "Open the PlantUML preview to view each layer of the model."
       }
     }
   },
@@ -67,8 +77,9 @@
     "source": "https://github.com/DanielKulique/trabalhoApoo/blob/e323109589b3e90928e94923fce95f9a6b210e73/diagramas/telas/novas_telas/telas_professor/08_professor_cadastrar_atividade.png",
     "image": "apoo",
     "caption": {
-      "pt-BR": "Protótipo original público · cadastro de atividade; não é aplicação executável",
-      "en": "Original public prototype · activity registration; not an executable application"
+      "pt-BR": "Protótipo da tela do professor para cadastrar o nome, o tipo e o ícone de uma atividade.",
+      "en": "Teacher interface prototype for entering an activity’s name, type and icon."
     }
-  }
+  },
+  "illustration": "education"
 }

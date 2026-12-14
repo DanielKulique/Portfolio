@@ -2,12 +2,10 @@
 document.documentElement.dataset.js = '';
 try {
   const saved = localStorage.getItem('theme');
+  if (localStorage.getItem('motion') === 'paused')
+    document.documentElement.dataset.motion = 'paused';
   document.documentElement.dataset.theme =
-    saved === 'light' || saved === 'dark'
-      ? saved
-      : matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark';
+    saved === 'light' || saved === 'dark' ? saved : 'dark';
 } catch {
   document.documentElement.dataset.theme = 'dark';
 }

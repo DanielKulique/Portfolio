@@ -1,7 +1,7 @@
 {
   "slug": "otimizacao-colonia-formigas",
   "draft": false,
-  "order": 3,
+  "order": 2,
   "categories": ["ai", "systems"],
   "technologies": ["C++", "raylib", "ACO"],
   "visual": "graph",
@@ -9,55 +9,69 @@
     {
       "label": "ACO-PROJECT",
       "url": "https://github.com/DanielKulique/ACO-PROJECT/tree/4cbe32826318d27734695d7631cab99cf614470c"
+    },
+    {
+      "label": "ACO.cpp · TSP",
+      "url": "https://github.com/DanielKulique/ACO-PROJECT/blob/2ea9f2ea44bd58fa994010635135c4477a337c53/ACO.cpp"
+    },
+    {
+      "label": "ACO.cpp · 5 × 5",
+      "url": "https://github.com/DanielKulique/ACO-PROJECT/blob/4cbe32826318d27734695d7631cab99cf614470c/ACO.cpp"
+    },
+    {
+      "label": "main.cpp · 5 × 5",
+      "url": "https://github.com/DanielKulique/ACO-PROJECT/blob/4cbe32826318d27734695d7631cab99cf614470c/main.cpp"
     }
   ],
   "content": {
     "pt-BR": {
       "title": "Otimização por Colônia de Formigas — TSP",
-      "summary": "Otimização por colônia de formigas para o caixeiro viajante, com visualização interativa em raylib.",
-      "context": "Projeto acadêmico · Algoritmos de otimização",
-      "status": "Implementação pública",
-      "problem": "Explorar a construção de rotas em um grafo ponderado por meio de uma meta-heurística inspirada em formigas.",
-      "objective": "Visualizar escolhas probabilísticas, atualização de feromônios e evolução das rotas.",
-      "contribution": "Trabalho de desenvolvimento e estudo no contexto acadêmico deste projeto. As responsabilidades técnicas apresentadas correspondem ao código do repositório; materiais didáticos e recursos de terceiros mantêm suas atribuições originais.",
-      "solution": "Graph representa pesos, Ant acompanha visitas, ACO calcula escolhas e atualizações e Visualizer exibe as etapas em raylib.",
-      "architecture": "Grafo ponderado → colônia de agentes → escolha probabilística → evaporação e depósito → melhor rota observada → visualização.",
-      "decisions": "Classes distintas separam o estado do grafo, o agente, a otimização e a apresentação. Os controles permitem pausar e avançar por etapas.",
-      "challenges": "Combinar heurística de distância e feromônio, tratar transições inválidas e tornar o estado do algoritmo visível.",
-      "tests": "Não foi identificada uma suíte automatizada na árvore pública inspecionada. A documentação fornece instruções de compilação e controles para exploração manual.",
-      "results": "ACO.cpp contém cálculo heurístico e probabilístico; README e screenshot público demonstram a proposta de visualização. O algoritmo não garante uma solução ótima.",
-      "limitations": "A meta-heurística não garante o ótimo global. Sem avaliação comparativa com solvers exatos ou benchmark independente, a visualização serve à exploração do algoritmo.",
-      "learnings": "Uma visualização por etapas ajuda a investigar o comportamento de uma meta-heurística sem transformar uma solução observada em garantia de ótimo.",
-      "subtitle": "Caminhos que emergem.",
-      "overview": "Otimização por colônia de formigas para o caixeiro viajante, com visualização interativa em raylib. Visualizar escolhas probabilísticas, atualização de feromônios e evolução das rotas.",
+      "contextLabel": "Estudo · Algoritmos bioinspirados",
+      "summary": "Para investigar a otimização combinatória, simulei formigas que escolhem rotas com base na distância e no feromônio. No problema do caixeiro-viajante (TSP), elas visitam todas as cidades e voltam à origem. Na grade animada, a busca termina no destino.",
+      "context": "Otimização combinatória em grafos ponderados",
+      "status": "Simulação interativa em C++",
+      "problem": "Escolher sempre o trecho mais barato pode levar a um desvio caro adiante. Como aproveitar o que a colônia descobriu sobre trajetos completos quando cada formiga precisa decidir apenas o próximo passo?",
+      "objective": "Observar como a distância até o próximo vértice e o feromônio deixado por outras formigas influenciam a escolha. Acompanhar também quando uma iteração melhora a rota encontrada até então.",
+      "contribution": "Implementei o cálculo das probabilidades e a escolha do próximo vértice em C++. Criei a visualização passo a passo com raylib e adaptei a condição de término para a busca entre dois pontos da grade.",
+      "solution": "A cada passo, a formiga sorteia um vizinho ainda não visitado. Trechos mais curtos ou com mais feromônio têm maior chance de entrar na rota. No fim da iteração, parte do feromônio evapora e cada caminho completo recebe um reforço inversamente proporcional ao seu custo.",
+      "architecture": "Graph guarda os custos das ligações. Cada Ant registra as visitas e o custo acumulado. A classe ACO coordena os movimentos e atualiza o feromônio. O Visualizer lê essas decisões para exibir as alternativas e a probabilidade de cada uma.",
+      "decisions": "O sorteio dá às alternativas menos prováveis uma chance de exploração. A evaporação reduz a influência de decisões antigas, enquanto o registro separado da melhor rota preserva o menor custo observado.",
+      "challenges": "Na grade, uma formiga pode ficar cercada por vértices que já visitou. A construção termina quando todas chegam ou nenhuma consegue avançar. Apenas rotas completas participam do depósito de feromônio.",
+      "tests": "Na aplicação em raylib, a barra de espaço pausa a busca e a tecla N avança um passo. As setas laterais permitem escolher uma formiga e comparar as probabilidades exibidas com o movimento sorteado.",
+      "results": "A captura mostra um circuito de cinco cidades que começa e termina em 0. Já na grade de 5 × 5, a execução compara o menor custo da iteração com o melhor acumulado entre os vértices 20 e 14.",
+      "limitations": "A busca na grade termina ao alcançar o destino, sem exigir a visita a todos os vértices. Em ambos os experimentos, a melhor rota observada pode ficar acima do custo ótimo.",
+      "learnings": "Ao mudar a regra de chegada, precisei rever quais caminhos podiam receber feromônio. Uma rota válida entre dois pontos ainda pode estar incompleta para o TSP. Essa diferença muda o que a colônia aprende na iteração seguinte.",
+      "subtitle": "Do circuito entre cinco cidades à busca em uma grade.",
+      "overview": "Apliquei o algoritmo de otimização por colônia de formigas (ACO) primeiro a cinco cidades ligadas entre si. Depois, organizei 25 vértices em uma grade com custos diferentes entre vizinhos. A mudança permite observar a mesma estratégia de busca sob duas regras de chegada.",
       "execution": {
         "requirements": "C++17, Make, raylib 6.x e bibliotecas gráficas locais.",
         "commands": "make\n./main",
-        "note": "Execute os comandos em uma cópia do repositório, após instalar os pré-requisitos. Consulte o README fixado nas fontes para configuração de dados, sistema operacional e dependências. Nunca publique suas credenciais locais."
+        "note": "Os comandos abrem a versão em grade. Para estudar o circuito de cinco cidades, consulte a versão de ACO.cpp identificada como TSP nas fontes."
       }
     },
     "en": {
       "title": "Ant Colony Optimization — TSP",
-      "summary": "Ant colony optimization for the traveling salesman problem, with an interactive raylib visualization.",
-      "context": "Academic project · Optimization algorithms",
-      "status": "Public implementation",
-      "problem": "Explore route construction in a weighted graph using an ant-inspired metaheuristic.",
-      "objective": "Visualize probabilistic choices, pheromone updates and route evolution.",
-      "contribution": "Development and study within this academic project. The technical responsibilities described correspond to the repository code; teaching material and third-party assets retain their original attribution.",
-      "solution": "Graph represents weights, Ant tracks visits, ACO computes choices and updates, and Visualizer displays the stages with raylib.",
-      "architecture": "Weighted graph → agent colony → probabilistic selection → evaporation and deposit → best observed route → visualization.",
-      "decisions": "Separate classes model graph state, agents, optimization and presentation. Controls support pausing and stepping through the algorithm.",
-      "challenges": "Combining distance heuristics and pheromones, handling invalid transitions and making algorithm state visible.",
-      "tests": "No automated test suite was identified in the inspected public tree. Documentation provides build instructions and controls for manual exploration.",
-      "results": "ACO.cpp implements heuristic and probability calculations; the README and public screenshot demonstrate the visualization concept. The algorithm does not guarantee an optimal solution.",
-      "limitations": "The metaheuristic does not guarantee a global optimum. Without comparison to exact solvers or an independent benchmark, the visualization supports algorithm exploration.",
-      "learnings": "Step-by-step visualization supports metaheuristic investigation without turning an observed solution into an optimality guarantee.",
-      "subtitle": "Paths that emerge.",
-      "overview": "Ant colony optimization for the traveling salesman problem, with an interactive raylib visualization. Visualize probabilistic choices, pheromone updates and route evolution.",
+      "contextLabel": "Study · Bio-inspired algorithms",
+      "summary": "To study combinatorial optimization, I simulated ants choosing routes based on distance and pheromone trails. In the traveling salesman problem (TSP), they visit every city and return to the start. On the animated grid, the search ends at the destination.",
+      "context": "Combinatorial optimization on weighted graphs",
+      "status": "Interactive C++ simulation",
+      "problem": "Always picking the cheapest edge can lead to an expensive detour later. How can an ant use what the colony has learned about entire routes when it only needs to choose its next move?",
+      "objective": "Observe how the distance to the next vertex and the pheromones left by other ants influence each choice. Track when an iteration improves on the best route found so far.",
+      "contribution": "I implemented the probability calculation and next-vertex selection in C++. I built the step-by-step raylib visualization and adapted the stopping condition to search between two points on the grid.",
+      "solution": "At each step, an ant randomly selects an unvisited neighbor. Shorter edges and stronger trails increase the odds of selection. At the end of each iteration, some pheromone evaporates and each completed route receives a deposit inversely proportional to its cost.",
+      "architecture": "Graph stores edge costs. Each Ant tracks visited vertices and running cost. The ACO class coordinates movement and updates pheromones. Visualizer reads each decision to display the alternatives and their probabilities.",
+      "decisions": "Random selection gives unlikely alternatives a chance. Evaporation reduces the influence of earlier choices, while a separate record of the best route preserves the lowest cost observed.",
+      "challenges": "An ant on the grid can end up surrounded by vertices it has already visited. Route construction stops when every ant has arrived or none can move. Only completed routes receive pheromone deposits.",
+      "tests": "In the raylib application, press Space to pause and N to advance one step. Use the left and right arrows to select an ant and compare the displayed probabilities with its next move.",
+      "results": "The screenshot shows a five-city tour that starts and ends at vertex 0. On the 5 × 5 grid, the simulation compares the lowest cost in each iteration with the best cost so far between vertices 20 and 14.",
+      "limitations": "The grid search ends when an ant reaches the destination, even if some vertices remain unvisited. In either experiment, the best route observed may cost more than the optimum.",
+      "learnings": "Changing the stopping rule meant revisiting which paths could earn pheromone deposits. A valid path between two points can still be an incomplete TSP tour. That distinction changes what the colony learns in the next iteration.",
+      "subtitle": "From a five-city tour to a route across a grid.",
+      "overview": "I first applied ant colony optimization (ACO) to five cities, each connected to every other city. I then arranged 25 vertices in a grid with different costs between neighbors. The two versions show how the same search strategy behaves under different stopping rules.",
       "execution": {
         "requirements": "C++17, Make, raylib 6.x and local graphics libraries.",
         "commands": "make\n./main",
-        "note": "Run these commands in a repository checkout after installing prerequisites. Consult the pinned README for data setup, operating-system details and dependencies. Never publish local credentials."
+        "note": "These commands run the grid version. To examine the five-city tour, see the version of ACO.cpp labeled TSP in the sources."
       }
     }
   },
@@ -67,8 +81,9 @@
     "source": "https://github.com/DanielKulique/ACO-PROJECT/blob/4cbe32826318d27734695d7631cab99cf614470c/screenshot000.png",
     "image": "aco",
     "caption": {
-      "pt-BR": "Captura original do repositório · aplicação raylib",
-      "en": "Original repository screenshot · raylib application"
+      "pt-BR": "Circuito do TSP entre cinco cidades. A linha vermelha indica o melhor percurso acumulado e a laranja, o melhor da iteração.",
+      "en": "Five-city TSP tour. Red marks the best route so far and orange marks the best route in the current iteration."
     }
-  }
+  },
+  "illustration": "colony"
 }

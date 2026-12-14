@@ -1,85 +1,37 @@
 # Inventário e verificação editorial
 
-Revisão inicial em 21/11/2026, atualizada pelo GOAL 02. Fontes: briefing fornecido, metadados de visibilidade do GitHub, README, árvore de arquivos e trechos de implementação dos repositórios públicos. Apenas o repositório Portfolio foi clonado; os demais foram consultados em modo de leitura. Repositórios privados tiveram somente sua visibilidade identificada; seu código não foi consultado.
+Os oito estudos publicados têm versões em português e inglês. Cada JSON em `src/content/projects/` reúne as fontes, a revisão examinada e as instruções de execução. Os rascunhos ficam fora das rotas e das demonstrações.
 
-## Estudos publicados
+## Seleção interativa · 13/12/2026
 
-| Projeto                                                                                      | Revisão inspecionada                     | Evidência                                                                                        | Estado e limites                                                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Reservas / sistemasDistribuidos](https://github.com/DanielKulique/sistemasDistribuidos)     | cadcc334cb68d90efecc75ce554e18b73009d749 | README, ServidorTcp.java, RepositorioMySql.java, schema SQL e árvore de testes                   | Java, TCP/JSON, Swing, JDBC, MySQL/MariaDB confirmados. Testes de arquivo e EP1 reexecutados isoladamente; ver limites da bateria adicional na seção GOAL 02. Divisão individual detalhada pendente. |
-| [Pipeline ANS / teste_nivelamento](https://github.com/DanielKulique/teste_nivelamento)       | 7a5ea092025eebff367c199f7f0f0be7ac7ceb7d | README, api/main.py, data_processing/transf_dados.py, database/teste_3.sql, árvore Vue e Postman | Extração, CSV, SQL, FastAPI/Vue confirmados. API consulta CSV em memória; não afirmar integração direta com MySQL. Sem dados originais copiados.                                                     |
-| [Space Arena / ProjetoJogoFinal](https://github.com/DanielKulique/ProjetoJogoFinal)          | 67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3 | README, source/Game.hpp, docs e árvore de testes                                                 | C++17, SFML, CMake, regras, persistência e simulador documentados. Sem métricas científicas ou alegação de Flow.                                                                                     |
-| [Masmorra / DesenvolvimentoDeJogos](https://github.com/DanielKulique/DesenvolvimentoDeJogos) | 5715de37b7649dfaa61de62dde0522e167b08630 | README detalhado, classes e testes listados na árvore                                            | C++/SFML, passo fixo, colisões e NPCs. A* existe em módulo/testes, mas perseguidor usa direção direta. Material do professor explicitamente reconhecido.                                             |
-| [ACO-PROJECT](https://github.com/DanielKulique/ACO-PROJECT)                                  | 4cbe32826318d27734695d7631cab99cf614470c | README, ACO.cpp, classes e screenshot000.png                                                     | C++/raylib e otimização por colônia de formigas. Não é MIPS. Sem benchmark independente ou garantia de ótimo. Screenshot público original copiado e otimizado pelo Astro.                            |
+Há seis demonstrações e oito estudos publicados em português e inglês. Pipeline ANS e Dungeon 2D continuam no catálogo e nas rotas originais. O Hero usa a derivada local `daniel-foto3.webp` da terceira fotografia. A máscara de transparência atua nas bordas e nos ombros. A chuva e a luz ficam atrás da imagem.
 
-Cada estudo informa problema, objetivo, solução, arquitetura, decisões, desafios, testes existentes, resultados verificáveis, limites e aprendizados nas duas línguas. A seção de contribuição explica a ausência de uma divisão individual comprovada; não reivindica autoria exclusiva. Fontes no site apontam para as revisões acima, não para HEAD mutável.
+1. **Plataforma de Cursos Online**. A revisão pública [c78e610](https://github.com/DanielKulique/plataforma_cursos/blob/c78e61076942a37053edbfb4e45760163fed8219/README.md) documenta a pilha, a instalação e os testes. As [regras da matrícula e do teste](https://github.com/DanielKulique/plataforma_cursos/blob/c78e61076942a37053edbfb4e45760163fed8219/docs/product/business-rules.md) e o [fluxo de emissão](https://github.com/DanielKulique/plataforma_cursos/blob/c78e61076942a37053edbfb4e45760163fed8219/docs/product/certificates.md) distinguem progresso mínimo de 80% e aprovação a partir de 75% no teste. Essas porcentagens são regras do produto. A cena acompanha o caso de aprovação. O verificador de publicação permite apenas os três links documentais dessa revisão para a plataforma.
+2. **Jogo de Cores**. A revisão pública [b5b78cc](https://github.com/DanielKulique/jogo_cores/blob/b5b78cc7f02619a7812fb3cbc7d9c5d8edb24b60/game_logic.py) implementa sorteio, duas fases, ajudas, contagem de dificuldades por cor e registro das tentativas. Os [objetos do jogo](https://github.com/DanielKulique/jogo_cores/blob/b5b78cc7f02619a7812fb3cbc7d9c5d8edb24b60/game_objects.py) incluem o marcador de erro. As formas geométricas dentro dos círculos, as texturas, os alvos e o controle de tons de cinza são adaptações autorais para a demonstração. A revisão não utiliza recursos de mídia ou registros de partidas.
+3. **Colônia de Formigas**. Na revisão [4cbe328](https://github.com/DanielKulique/ACO-PROJECT/blob/4cbe32826318d27734695d7631cab99cf614470c/ACO.cpp), a rota termina ao chegar ao destino. O título mantém a referência a TSP e o estudo esclarece a diferença em relação ao circuito clássico. A ilustração usa uma malha 5 × 5, pesos sintéticos e semente fixa. A largura e a luminosidade mostram a concentração de feromônio. A rota exibida é a melhor observada na simulação local.
+4. **Modelagem de Sistema Educacional**. O [diagrama de classes](https://github.com/DanielKulique/trabalhoApoo/blob/e323109589b3e90928e94923fce95f9a6b210e73/diagramas/Visao_de_Projeto/Classe/diagrama_de_classes.md) fundamenta as multiplicidades de Professor, Turma, Atividade e Avaliação. As operações foram abreviadas para caber na figura.
+5. **Reservas de Salas**. A cena acompanha a [revisão do estudo](https://github.com/DanielKulique/sistemasDistribuidos/tree/cadcc334cb68d90efecc75ce554e18b73009d749), com clientes TCP, bloqueio transacional e gravação no banco. A e B representam dois pedidos sobrepostos. A ordem de aquisição do bloqueio é ilustrativa.
+6. **Jogo 2D com Geração Procedural**. [Dungeon2D.cpp](https://github.com/DanielKulique/ProjetoJogoFinal/blob/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3/source/Dungeon2D.cpp) e [Game.cpp](https://github.com/DanielKulique/ProjetoJogoFinal/blob/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3/source/Game.cpp) fundamentam o recorte do modo procedural. A miniatura usa um mapa próprio com semente fixa e movimento coreografado até a abertura do portal.
 
-## Rascunhos excluídos do site
+A revisão atual conferiu os repositórios e a documentação disponível. A validação automatizada cobre o portfólio. As suítes dos projetos externos não foram executadas nesta etapa.
 
-| Projeto                                                      | Origem                                                | Evidência disponível                                                        | Pendente                                                                                                                                 |
-| ------------------------------------------------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Detector de similaridade textual                             | Briefing do usuário                                   | Descrição de NLP, embeddings, FAISS, Python e APIs                          | Fonte pública/autorizada, metodologia, arquitetura, contribuição, testes e limitações. Não publicar corpus, código ou métricas privados. |
-| Plataforma de cursos / motor IA                              | Briefing; visibilidade GitHub confirmada como privada | Sinopse autorizada: Node.js, Express, MySQL e IA                            | Descrição editorial autorizada, contribuição e resultados. Nenhum arquivo privado inspecionado ou incorporado.                           |
-| [Jogo de Cores](https://github.com/DanielKulique/jogo_cores) | Árvore pública e game_objects.py                      | Python, Pygame, estado de jogador e fases; arquivos de áudio/vídeo listados | README, autoria dos assets, avaliação educacional e acessibilidade. Logs/resultados pessoais não foram lidos nem copiados.               |
-| Plágio: Não Copie Essa Ideia                                 | Briefing; repositório de extensão privado             | Nome e contexto informados                                                  | Atividades, ferramentas, datas, contribuição e impacto com evidências autorizadas.                                                       |
-| Arquitetura / imagens MIPS                                   | Briefing                                              | Fonte indicada contradiz a descrição                                        | Identificar fonte correta. ACO é publicado com sua implementação real.                                                                   |
+## Revisão dos seis projetos · 14/12/2026
 
-Os rascunhos contêm somente sinopses fornecidas e campos pendentes. Não geram páginas e não são enviados como props de componentes Vue. As verificações de links e Playwright confirmam que as rotas de rascunho retornam 404 e não há marcadores de repositórios privados no HTML público.
+O proprietário informou a motivação de cada projeto e o vínculo com a extensão ou a disciplina. Para os textos em primeira pessoa, a revisão cruzou os arquivos e a documentação das versões citadas com os commits atribuídos a `DanielKulique` no GitHub. As contribuições descrevem tarefas específicas, sem atribuir autoria exclusiva de materiais, recursos gráficos ou projetos.
 
-## Perfil e contatos
+1. **Plataforma de Cursos Online**. O vínculo com “Plágio: Não Copie Essa Ideia” vem do proprietário. Os commits `978628d`, `cf66814` e `aacb054` cobrem turmas, matrículas, cálculo de progresso, prova e certificação. As regras da versão `c78e610` distinguem fechamento de inscrições e encerramento da turma. Os links publicados continuam restritos aos três documentos já revisados.
+2. **Jogo de Cores**. Os commits `0345e15`, `4c1e063` e `b5b78cc` registram as fases, a pontuação e a integração do som e dos vídeos. Na ausência de um README nessa revisão, a verificação usou a lógica das fases e os objetos do jogo. Nenhum registro de jogador foi utilizado.
+3. **Colônia de Formigas**. Os commits `bf131e4` e `2ea9f2e` registram o cálculo de probabilidades e a visualização por etapas. A versão [com circuito](https://github.com/DanielKulique/ACO-PROJECT/blob/2ea9f2ea44bd58fa994010635135c4477a337c53/ACO.cpp) exige o retorno à origem após visitar os cinco vértices. A versão [em grade](https://github.com/DanielKulique/ACO-PROJECT/blob/4cbe32826318d27734695d7631cab99cf614470c/main.cpp) usa origem 20 e destino 14. A captura mostra o TSP e a animação da seleção ilustra o segundo problema.
+4. **Sistema Educacional**. Os commits `30aef25` e `e323109` registram a migração para PlantUML e a revisão de diagramas e telas. A [decisão de modelagem](https://github.com/DanielKulique/trabalhoApoo/blob/e323109589b3e90928e94923fce95f9a6b210e73/diagramas/decisoes_modelagem_turma_atividade.md) prevê a seleção de várias turmas. O protótipo publicado mostra os campos da atividade.
+5. **Reservas de Salas**. Os commits `31b8c85`, `fdb1e11` e `0663cc4` documentam TCP, Swing e a integração da EP-2 com MySQL. O estudo mantém o recorte da EP-2. Os códigos 201 e 409 constam em [ReservaService.java](https://github.com/DanielKulique/sistemasDistribuidos/blob/cadcc334cb68d90efecc75ce554e18b73009d749/src/main/java/br/edu/utfpr/sd/ep1/ReservaService.java). Os resultados de execução vêm dos registros locais da revisão de novembro.
+6. **Jogo 2D com Geração Procedural**. Os commits `eec6714` e `67b25ca` registram as mecânicas e a integração de cenários, menus e salvamento. A comparação dos 120 passos após a restauração vem da seção de cenários do [relatório de validação](https://github.com/DanielKulique/ProjetoJogoFinal/blob/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3/doc/VALIDATION.md). O teste usa parâmetros próprios e avalia a integração.
 
-- Nome, formação UTFPR/Ponta Grossa, interesses e tecnologias informadas: briefing do usuário.
-- [Perfil GitHub](https://github.com/DanielKulique) e README público do perfil inspecionados. GitHub e LinkedIn confirmados pelo proprietário no GOAL 02; e-mail não informado.
-- Neste inventário inicial, currículo, fotografia, datas acadêmicas, experiência profissional, certificações e publicações estavam pendentes de fonte ou autorização. Nenhuma informação foi inventada.
-- Competências verificadas por código possuem links para projetos; C, Node.js, Express, FAISS, embeddings, NLP e Pygame aparecem como conhecimento acadêmico/prático informado, sem porcentagem ou nível atribuído.
+## Outros estudos de caso
 
-## Procedimento editorial
+- [Pipeline ANS](https://github.com/DanielKulique/teste_nivelamento/tree/7a5ea092025eebff367c199f7f0f0be7ac7ceb7d). A API consulta o CSV em memória. Os scripts SQL representam uma etapa separada.
+- [Dungeon 2D](https://github.com/DanielKulique/DesenvolvimentoDeJogos/tree/5715de37b7649dfaa61de62dde0522e167b08630). A suíte isolada de A* passou nas 539 verificações, incluindo a comparação com BFS. O perseguidor usa direção direta. A demonstração do laboratório é independente do jogo.
 
-Antes de remover `draft`, preencher as duas traduções, registrar fonte pública/autorizada, confirmar contribuição, preservar atribuições e executar validação. Não usar uma pontuação de teste do portfólio como evidência de qualidade dos sistemas apresentados.
-
-## Evolução editorial — GOAL 02
-
-A nova curadoria mantém as cinco revisões públicas acima e acrescenta um projeto de engenharia de software. Os títulos criativos foram preservados como subtítulos e substituídos no destaque por nomes descritivos.
-
-| Ordem | Título atual                             | Evidência usada no card/estudo                                       |
-| ----- | ---------------------------------------- | -------------------------------------------------------------------- |
-| 1     | Sistema Distribuído de Reservas          | Trecho real de RepositorioMySql; testes isolados de arquivo e regras |
-| 2     | Pipeline de Dados e API — ANS            | Endpoint real GET /buscar; API README e requirements verificados     |
-| 3     | Modelagem de Sistema Educacional         | Artefatos UML e protótipo original de cadastro de atividade          |
-| 4     | Otimização por Colônia de Formigas — TSP | Screenshot público original da aplicação raylib                      |
-| 5     | Jogo 2D com Geração Procedural           | Contrato real de atualização/estado em Game.hpp                      |
-| 6     | Dungeon 2D — Sistemas e Mecânicas        | Saída real da suíte A* executada em isolamento                       |
-
-### Projeto de modelagem acrescentado
-
-Fonte: [trabalhoApoo, commit e323109589b3e90928e94923fce95f9a6b210e73](https://github.com/DanielKulique/trabalhoApoo/tree/e323109589b3e90928e94923fce95f9a6b210e73).
-
-Inspecionados: README, decisão Turma–Atividade, diagrama de classes em camadas, sequência de avaliação e protótipo público `diagramas/telas/novas_telas/telas_professor/08_professor_cadastrar_atividade.png`. A separação de Turma e Atividade, a multiplicidade muitos-para-muitos e as responsabilidades de apresentação/domínio estão documentadas. A imagem é um protótipo, não prova um produto executável, autenticação, persistência, IA ou envio de e-mail implementados. Não se atribui autoria exclusiva.
-
-Também foram avaliados PROTOTIPO-IHC (README mínimo, sem substância adicional para esta curadoria) e Jogo de Cores (game_logic.py e game_objects.py públicos). O último confirma Python/Pygame, fases e estado, mas não comprova eficácia pedagógica, conformidade de acessibilidade ou autoria/licença dos recursos. Permanece em rascunho.
-
-### Projetos locais e execução isolada
-
-As cópias locais de `sistemasDistribuidos`, `DesenvolvimentoDeJogos` e `ProjetoJogoFinal` foram identificadas. Os dois primeiros HEADs coincidem com as revisões públicas fixadas. Foi usado `git archive HEAD` para cópias descartáveis em `artifacts/goal02/scratch/`; os repositórios originais não foram modificados. Não houve leitura de código privado de pesquisa, cursos ou extensão.
-
-Os processos públicos de validação foram executados com bwrap em namespaces isolados (sem rede externa), ambiente vazio com allowlist, fonte/toolchain somente leitura e áreas temporárias de 128MiB (trabalho) e 16MiB (tmp). Limites: 60/90s de parede, 45/75s CPU, 2/3GiB de endereço, 2048 processos/threads por UID e 16MiB por arquivo. O limite por UID considera os processos já existentes do usuário; não representa a quantidade de processos criada pelo teste. HOME e TMPDIR eram locais ao namespace, sem acesso à home real ou credenciais.
-
-- **Dungeon/A***: `make test-astar` em cópia isolada. **539/539 verificações aprovadas**, incluindo comparação com BFS. O trecho no site é abreviado e está identificado assim. Não é screenshot de partida.
-- **Java/arquivo**: TesteArquivo, **11 verificações aprovadas**.
-- **Java/regras EP1**: TesteEp1, **214 verificações aprovadas**, com 63 respostas sintéticas registradas dentro da área temporária.
-- **Java/comunicação adicional**: 42 cenários e 536 verificações, com **uma falha** na comparação da saída do subprocesso Windows/println porque o aviso `Picked up JAVA_TOOL_OPTIONS` apareceu antes do status 201. Não é reportada como suíte integralmente aprovada; não comprova falha funcional do protocolo ou uma vulnerabilidade. Essa condição está visível no estudo.
-
-O ambiente não dispõe de display virtual para gerar capturas gráficas isoladas de Swing/SFML/raylib. As dependências Python da API/Jogo de Cores não estavam disponíveis. Foram usados os artefatos públicos originais, fontes fixadas e as validações executáveis possíveis; não se fabricou GIF de jogo, screenshot da API ou benchmark. Os logs locais estão em `artifacts/goal02/evidence/`, sem incorporar dados reais de usuários no site.
-
-### Confirmação de contatos
-
-O proprietário confirmou nesta conversa GitHub e `https://www.linkedin.com/in/daniel-kulique-dos-passos-36a80425a/`. Ambos estão em `src/data/profile.ts`, na hero e no contato. E-mail não foi informado. Nenhum currículo foi autorizado. O PDF encontrado na raiz foi identificado como impressão do site e preservado fora do Git/build.
-
-### Projetos estratégicos sem código público
-
-A iniciação científica, a plataforma de cursos e a extensão continuam consideradas; não foram descartadas por privacidade. As sinopses autorizadas informam interesses/tecnologias, mas faltam detalhes verificáveis de contribuição, metodologia, resultados e limites para os estudos completos exigidos. Essas pendências ficam no roadmap, sem avisos de construção na interface pública. A seção de pesquisa usa apenas o contexto de formação/interesses fornecido pelo proprietário. Não há timeline porque faltam datas suficientes.
-
-## Integração profissional e acadêmica — GOAL 03
+## Pesquisa e extensão
 
 Revisão em 07/12/2026. As páginas dos anais confirmam modalidade, ano, evento e área temática. Os PDFs dos trabalhos confirmam a grafia e a ordem dos autores, Daniel Ricardo Kulique dos Passos e João Paulo Aires. Nenhum dos dois registros apresenta DOI atribuído.
 
@@ -90,6 +42,6 @@ Revisão em 07/12/2026. As páginas dos anais confirmam modalidade, ano, evento 
 
 As atividades públicas resumem a metodologia dos anais e remetem aos registros originais. Datas de início e fim, contribuições individuais e materiais necessários aos estudos de caso seguem pendentes. A área pública de pesquisa usa somente os anais como evidência dessas atividades.
 
-O catálogo usa 16 repositórios públicos em seis áreas, fixados pelos SHAs de `src/data/repository-review.json`. A revisão usou os metadados e árvores de arquivos públicos, junto das evidências prévias dos seis estudos. Listagens de código existente foram usadas para classificação, sem reivindicar autoria. A listagem da API também apresenta o README do perfil, dois repositórios de cursos e o Jogo de Cores. O README já tem acesso pelo perfil, os cursos ficam fora do escopo público autorizado e o Jogo de Cores segue em revisão de proveniência e dos arquivos de uso. Nenhum conteúdo dos cursos ou dos logs foi baixado.
+## Contatos e catálogo
 
-GitHub, LinkedIn, Lattes e código do portfólio foram autorizados neste objetivo. Os perfis são exibidos conforme os endereços fornecidos pelo proprietário. E-mail e currículo em PDF continuam pendentes de autorização. A produção pública do site ainda precisa de confirmação para ativar os QR codes.
+Os perfis autorizados ficam em `src/data/profile.ts`. As revisões dos repositórios do catálogo ficam em `src/data/repository-review.json`. O [README](../README.md) descreve como atualizar o catálogo e verificar as produções.

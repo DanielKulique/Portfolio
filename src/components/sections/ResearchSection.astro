@@ -1,0 +1,31 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { Locale } from '../../i18n';
+import { identity, identityPath } from '../../i18n/identity';
+import { matrix } from '../../i18n/matrix';
+import ResearchGraph from '../effects/ResearchGraph.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+const { locale } = Astro.props as { locale: Locale };
+const t = matrix[locale];
+---
+
+<section
+  class="section shell research-panel"
+  id="research"
+  aria-labelledby="research-title"
+>
+  <div>
+    <SectionLabel section="research" />
+    <h2 id="research-title">{t.research}</h2>
+    <p class="section-copy">{t.researchBody}</p>
+    <p class="research-methods mono">Embeddings / FAISS / NLP</p>
+    <a
+      class="text-link directory-action"
+      href={identityPath('research', locale)}
+    >
+      {identity[locale].researchLink}
+      <ArrowUpRight aria-hidden="true" size={19} />
+    </a>
+  </div>
+  <ResearchGraph locale={locale} />
+</section>

@@ -1,43 +1,92 @@
 ---
-/** Links to a complete experiment and preserves the reservation layer explorer below project discovery. */
-import SystemDiagram from '../interactive/SystemDiagram.vue';
-import { home, copy, type Locale } from '../../i18n';
+import { ArrowUpRight } from '@lucide/astro';
+import { home, type Locale } from '../../i18n';
+import { matrix } from '../../i18n/matrix';
+import { labCopy } from '../../i18n/lab';
+import { findPath } from '../../lib/algorithms/astar';
+import SectionLabel from '../ui/SectionLabel.astro';
 const { locale } = Astro.props as { locale: Locale };
-const en = locale === 'en';
+const t = matrix[locale];
+const lab = labCopy[locale];
+// Actual independent example calculated at build time, including for readers without JS.
+const board = Array.from({ length: 9 }, (_, y) =>
+  Array.from(
+    { length: 18 },
+    (_, x) => (x === 5 && y < 7) || (x === 10 && y > 2) || (x === 13 && y < 6),
+  ),
+);
+const result = findPath(board, { x: 1, y: 2 }, { x: 16, y: 5 });
+const walls = board
+  .map((row, y) =>
+    row
+      .map((wall, x) =>
+        wall ? 'M' + (24 * x + 1) + ' ' + (24 * y + 1) + 'h22v22h-22Z' : '',
+      )
+      .join(''),
+  )
+  .join('');
+const dots = result.visited
+  .map(({ x, y }) => 'M' + (24 * x + 12) + ' ' + (24 * y + 12) + 'h.1')
+  .join('');
+const route = result.path
+  .map(({ x, y }) => `${x * 24 + 12},${y * 24 + 12}`)
+  .join(' ');
 ---
 
 <section
-  class="section shell engineering-section"
+  class="section shell engineering-grid"
   id="engineering"
   aria-labelledby="engineering-title"
 >
-  <div class="engineering-grid">
-    <div>
-      <p class="eyebrow">
-        {en ? 'ENGINEERING LAB' : 'LABORATÓRIO DE ENGENHARIA'}
-      </p>
-      <h2 id="engineering-title">
-        {en
-          ? 'Explore the decisions. Change the result.'
-          : 'Explore as decisões. Mude o resultado.'}
-      </h2>
-      <p>
-        {en
-          ? 'Build obstacles, choose endpoints and follow A* finding a shortest path. An independent local experiment, with visible search steps and real calculation metrics.'
-          : 'Crie obstáculos, escolha os pontos e acompanhe o A* encontrando um caminho mínimo. Um experimento local independente, com passos de busca visíveis e métricas reais do cálculo.'}
-      </p>
-      <a class="button primary" href={`${home(locale)}lab/`}>
-        {en ? 'Open A* laboratory' : 'Abrir laboratório A*'}
-      </a>
-    </div>
-    <details class="architecture-details">
-      <summary>
-        {en
-          ? 'Explore the reservation architecture'
-          : 'Explorar a arquitetura de reservas'}
-      </summary>
-      <p>{copy[locale].diagramNote}</p>
-      <SystemDiagram locale={locale} client:visible />
-    </details>
+  <div>
+    <SectionLabel section="lab" />
+    <h2 id="engineering-title">{t.experiment}</h2>
+    <p class="section-copy">{t.explanation}</p>
+    <a class="button primary directory-action" href={`${home(locale)}lab/`}>
+      {t.run}
+      <ArrowUpRight size={19} aria-hidden="true" />
+    </a>
   </div>
+  <figure class="lab-preview">
+    <svg viewBox="0 0 432 216" aria-hidden="true">
+      <defs>
+        <pattern
+          id="lab-grid"
+          patternUnits="userSpaceOnUse"
+          width="24"
+          height="24"
+        >
+          <rect
+            x="1"
+            y="1"
+            width="22"
+            height="22"
+            rx="2"
+            fill="var(--surface-hover)"
+          />
+        </pattern>
+      </defs>
+      <rect width="432" height="216" fill="url(#lab-grid)" />
+      <path d={walls} fill="var(--text-muted)" />
+      <path
+        d={dots}
+        stroke="var(--border-active)"
+        stroke-linecap="round"
+        stroke-width="5"
+      />
+      <polyline
+        points={route}
+        fill="none"
+        stroke="var(--accent)"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+      <circle cx="36" cy="60" r="8" fill="var(--accent)" />
+      <rect x="389" y="125" width="14" height="14" fill="var(--accent)" />
+    </svg>
+    <figcaption class="mono">
+      {lab.nodes} <strong>{result.visited.length}</strong> · {lab.cost}{' '}
+      <strong>{result.cost}</strong>
+    </figcaption>
+  </figure>
 </section>

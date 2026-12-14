@@ -21,7 +21,7 @@ export const technologyGroups: TechnologyGroup[] = [
       en: 'Programming languages',
     },
     items: [
-      demonstrated('Python', 'pipeline-ans'),
+      demonstrated('Python', 'jogo-cores', 'pipeline-ans'),
       demonstrated('Java', 'sistemas-distribuidos'),
       demonstrated('C++', 'space-arena', 'otimizacao-colonia-formigas'),
       demonstrated('SQL', 'pipeline-ans'),
@@ -33,7 +33,7 @@ export const technologyGroups: TechnologyGroup[] = [
     items: [
       demonstrated('FastAPI', 'pipeline-ans'),
       demonstrated('TCP/IP · JSON · JDBC', 'sistemas-distribuidos'),
-      { name: 'Node.js · Express', level: 'reported', projects: [] },
+      demonstrated('Node.js · Express', 'plataforma-cursos'),
     ],
   },
   {

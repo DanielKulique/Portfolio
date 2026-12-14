@@ -1,7 +1,7 @@
 {
   "slug": "space-arena",
   "draft": false,
-  "order": 4,
+  "order": 5,
   "categories": ["games", "systems", "research"],
   "technologies": ["C++", "SFML", "CMake"],
   "visual": "arena",
@@ -9,55 +9,69 @@
     {
       "label": "ProjetoJogoFinal",
       "url": "https://github.com/DanielKulique/ProjetoJogoFinal/tree/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3"
+    },
+    {
+      "label": "Dungeon2D.cpp",
+      "url": "https://github.com/DanielKulique/ProjetoJogoFinal/blob/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3/source/Dungeon2D.cpp"
+    },
+    {
+      "label": "Game.cpp",
+      "url": "https://github.com/DanielKulique/ProjetoJogoFinal/blob/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3/source/Game.cpp"
+    },
+    {
+      "label": "VALIDATION.md",
+      "url": "https://github.com/DanielKulique/ProjetoJogoFinal/blob/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3/doc/VALIDATION.md"
     }
   ],
   "content": {
     "pt-BR": {
       "title": "Jogo 2D com Geração Procedural",
-      "summary": "Arena 2D com combate, progressão procedural, persistência e simulação para explorar balanceamento.",
-      "context": "Projeto acadêmico · Desenvolvimento de Jogos",
-      "status": "Implementação pública",
-      "problem": "Coordenar movimento, combate, progressão e persistência sem acoplar todas as regras à janela gráfica.",
-      "objective": "Construir uma arena espacial e permitir a investigação reproduzível de configurações do jogo.",
-      "contribution": "Trabalho de desenvolvimento e estudo no contexto acadêmico deste projeto. As responsabilidades técnicas apresentadas correspondem ao código do repositório; materiais didáticos e recursos de terceiros mantêm suas atribuições originais.",
-      "solution": "Game concentra as regras, Player compõe Weapon e DungeonVisualizer mantém apresentação e loop. O projeto inclui cenários, melhorias, salvamento e simulador sem interface.",
-      "architecture": "Entrada → loop de atualização → Game → entidades e regras → apresentação SFML. Configurações e sementes alimentam o simulador separado.",
-      "decisions": "Regras e renderização têm responsabilidades distintas; sementes e parâmetros explícitos apoiam reprodução de experimentos.",
-      "challenges": "Preservar o estado de uma partida, coordenar colisões e progressão e comparar configurações sem confundir indicadores de agentes com experiência humana.",
-      "tests": "CMake/CTest, testes de regras e smoke tests gráficos são documentados no repositório. Esta revisão inspecionou código e documentação, sem reexecutar essas suítes.",
-      "results": "Game.hpp expõe estado, atualização e métricas da partida. O repositório inclui cenários configuráveis, persistência versionada e um protocolo de simulação com sementes explícitas.",
-      "limitations": "Os resultados do simulador não comprovam Flow nem substituem testes com pessoas. A apresentação usa formas simples e não inclui rede nesta etapa.",
-      "learnings": "Separar simulação e apresentação permite testar regras e discutir os limites de avaliações automatizadas.",
-      "subtitle": "Regras que criam um universo.",
-      "overview": "Arena 2D com combate, progressão procedural, persistência e simulação para explorar balanceamento. Construir uma arena espacial e permitir a investigação reproduzível de configurações do jogo.",
+      "contextLabel": "Projeto final · Desenvolvimento de Jogos",
+      "summary": "Em Space Arena, a nave precisa alcançar o portal mesmo quando o mapa muda de uma partida para outra. Integrei o gerador de caminhos conectados às regras de movimento e colisão em C++, separando a simulação do desenho da cena em SFML.",
+      "context": "Desenvolvimento de Jogos na UTFPR",
+      "status": "Jogo em C++17 com três modos de mapa",
+      "problem": "Uma posição livre no mapa pode estar cercada por paredes. Se um inimigo aparecer ali, o jogador pode ficar sem acesso ao portal da próxima rodada. O desafio era conciliar a variação dos cenários com as regras de progressão.",
+      "objective": "Usar as mesmas regras de movimento, colisão e progressão nos três cenários. Permitir que o jogador interrompa uma partida e volte ao mesmo mapa, com os mesmos eventos em andamento.",
+      "contribution": "Implementei as rodadas, o movimento da nave e a interação com os asteroides. Integrei o gerador de mapas ao menu de nova partida e adaptei o salvamento para restaurar o cenário escolhido junto com o estado do jogo.",
+      "solution": "O gerador abre uma sala central e sorteia paredes vizinhas para expandir a área livre. Cada novo piso toca um piso já aberto. O jogo usa as células alcançáveis para posicionar inimigos e, em mapas com paredes, usa A* para calcular caminhos.",
+      "architecture": "DungeonVisualizer recebe os comandos e desenha a cena com SFML. A classe Game atualiza as entidades e controla as transições entre rodadas. Scenario prepara o mapa, que TileMap representa como uma grade de pisos e paredes. O simulador pode executar as regras sem abrir uma janela.",
+      "decisions": "A geração do mapa e os eventos da partida usam sementes distintas. O salvamento guarda a matriz e o estado dos geradores aleatórios. Assim, o jogador pode retomar a partida mesmo que o arquivo CSV original tenha sido movido.",
+      "challenges": "O portal só aparece quando não há mais alienígenas em cena ou por chegar. Se o centro estiver bloqueado, o jogo procura o piso acessível mais próximo. Até a nave cruzar o portal, os asteroides e a gravidade continuam ativos.",
+      "tests": "O relatório de validação registra um teste de integração nos três modos. Um controlador atravessou dois portais e chegou à terceira rodada em cada cenário. No modo procedural, o teste comparou a grade com a saída do gerador para a semente 77.",
+      "results": "A partida avança sem recriar o mapa a cada rodada. Segundo o relatório, após salvar e restaurar cada cenário, os 120 passos seguintes produziram os mesmos estados da simulação original.",
+      "limitations": "O teste acelera a entrada de inimigos e ajusta parâmetros para concluir a sequência de forma previsível. Ele verifica a integração entre as mecânicas. Avaliar a dificuldade para jogadores exige partidas com pessoas.",
+      "learnings": "Para reproduzir o mapa inicial, basta conhecer a semente e a configuração do gerador. Ao trabalhar no salvamento, aprendi a preservar também o que já havia acontecido na partida, das posições das entidades ao estado de cada gerador aleatório.",
+      "subtitle": "Space Arena e a geração de caminhos a partir do centro.",
+      "overview": "Space Arena nasceu como uma arena espacial aberta. No projeto final, integrei a esse cenário duas alternativas com paredes, uma gerada a partir de uma semente e outra carregada de um arquivo CSV. A nave enfrenta ondas de alienígenas e desvia de asteroides nos três modos.",
       "execution": {
         "requirements": "C++17, CMake ≥ 3.16 e SFML 2.6.1 exata.",
         "commands": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON\ncmake --build build --parallel 2\nctest --test-dir build --output-on-failure\n./build/space_arena",
-        "note": "Execute os comandos em uma cópia do repositório, após instalar os pré-requisitos. Consulte o README fixado nas fontes para configuração de dados, sistema operacional e dependências. Nunca publique suas credenciais locais."
+        "note": "No menu Novo jogo, escolha Masmorra procedural. Para verificar o mapa inicial com uma semente fixa, execute ./build/space_arena --procedural --seed 77 --smoke-test."
       }
     },
     "en": {
       "title": "2D Game with Procedural Generation",
-      "summary": "A 2D arena with combat, procedural progression, persistence and simulation for balancing exploration.",
-      "context": "Academic project · Game development",
-      "status": "Public implementation",
-      "problem": "Coordinate movement, combat, progression and persistence without coupling every rule to the graphical window.",
-      "objective": "Build a space arena and support reproducible investigation of game configurations.",
-      "contribution": "Development and study within this academic project. The technical responsibilities described correspond to the repository code; teaching material and third-party assets retain their original attribution.",
-      "solution": "Game centralizes rules, Player composes Weapon and DungeonVisualizer owns presentation and the loop. The project includes scenarios, upgrades, saving and a headless simulator.",
-      "architecture": "Input → update loop → Game → entities and rules → SFML presentation. Explicit settings and seeds feed a separate simulator.",
-      "decisions": "Rules and rendering have distinct responsibilities; explicit seeds and parameters support experiment reproduction.",
-      "challenges": "Preserving game state, coordinating collisions and progression, and comparing configurations without equating agent indicators with human experience.",
-      "tests": "CMake/CTest, rule tests and graphical smoke tests are documented. This review inspected code and documentation without rerunning those suites.",
-      "results": "Game.hpp exposes game state, updates and metrics. The repository includes configurable scenarios, versioned persistence and a simulation protocol with explicit seeds.",
-      "limitations": "Simulator outcomes do not demonstrate Flow or replace human testing. Presentation uses simple shapes and does not include networking at this stage.",
-      "learnings": "Separating simulation and presentation supports rule testing and makes the limits of automated evaluation explicit.",
-      "subtitle": "Rules that create a universe.",
-      "overview": "A 2D arena with combat, procedural progression, persistence and simulation for balancing exploration. Build a space arena and support reproducible investigation of game configurations.",
+      "contextLabel": "Final project · Game Development",
+      "summary": "In Space Arena, the ship needs a path to the portal even as the map changes between games. I connected the procedural map generator to the movement and collision systems in C++ and kept the simulation separate from rendering in SFML.",
+      "context": "Game Development at UTFPR",
+      "status": "C++17 game with three map modes",
+      "problem": "An empty tile can be surrounded by walls. An enemy stranded there could prevent the player from reaching the next round. The challenge was to vary the layout while keeping the progression rules intact.",
+      "objective": "Use the same movement, collision and progression rules across all three scenarios. Let players interrupt a session and return to the same map with the same events in progress.",
+      "contribution": "I implemented the rounds, ship movement and asteroid interactions. I integrated the map generator into the new game menu and extended the save system to restore the chosen scenario along with the game state.",
+      "solution": "The generator opens a central room and randomly selects neighboring walls to expand the open area. Each new floor tile touches an existing one. The game places enemies on reachable tiles and uses A* to find paths on maps with walls.",
+      "architecture": "DungeonVisualizer receives input and draws the scene with SFML. Game updates entities and manages round transitions. Scenario prepares the map, which TileMap represents as a grid of floors and walls. The simulator can run the rules without opening a window.",
+      "decisions": "Map generation and gameplay events use separate seeds. A save includes the tile grid and the state of the random number generators. Players can resume a game even if the original CSV file has been moved.",
+      "challenges": "The portal appears only once all aliens have spawned and none remain. If the center is blocked, the game finds the nearest reachable floor tile. Asteroids and gravity stay active until the ship crosses the portal.",
+      "tests": "The validation report documents an integration test in all three modes. A controller crossed two portals and reached the third round in each scenario. In procedural mode, the test compared the grid with the generator’s output for seed 77.",
+      "results": "Rounds advance without regenerating the map. The report records that after saving and restoring each scenario, the next 120 steps produced the same states as the original simulation.",
+      "limitations": "The test speeds up enemy spawning and adjusts parameters to make the sequence predictable. It checks how the mechanics work together. Assessing difficulty for players requires human playtesting.",
+      "learnings": "A seed and the generator settings can reproduce the initial map. Working on saved games taught me to preserve what had happened since then, from entity positions to the state of each random number generator.",
+      "subtitle": "How Space Arena builds paths from the center out.",
+      "overview": "Space Arena began as an open arena. For the final project I integrated two alternatives with walls, one generated from a seed and one loaded from a CSV file. The ship faces waves of aliens and dodges asteroids in all three modes.",
       "execution": {
         "requirements": "C++17, CMake ≥ 3.16 and exact SFML 2.6.1.",
         "commands": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON\ncmake --build build --parallel 2\nctest --test-dir build --output-on-failure\n./build/space_arena",
-        "note": "Run these commands in a repository checkout after installing prerequisites. Consult the pinned README for data setup, operating-system details and dependencies. Never publish local credentials."
+        "note": "Choose the procedural dungeon in the new game menu. To check the initial map with a fixed seed, run ./build/space_arena --procedural --seed 77 --smoke-test."
       }
     }
   },
@@ -67,8 +81,9 @@
     "source": "https://github.com/DanielKulique/ProjetoJogoFinal/blob/67b25ca69bcff95e5f8b2a7d81bf7c5b7ecb23f3/source/Game.hpp",
     "snippet": "void update(float dt, const GameInput& input);\nGameState state() const noexcept;\nvoid restart();\nconst GameStats& stats() const noexcept;",
     "caption": {
-      "pt-BR": "Evidência de código · contrato real de simulação C++",
-      "en": "Code evidence · actual C++ simulation contract"
+      "pt-BR": "A classe Game recebe comandos e tempo decorrido a cada atualização e expõe o estado da partida.",
+      "en": "Game takes input and elapsed time on each update and exposes the current game state."
     }
-  }
+  },
+  "illustration": "arena"
 }

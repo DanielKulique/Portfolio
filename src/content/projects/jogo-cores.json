@@ -1,45 +1,78 @@
 {
   "slug": "jogo-cores",
-  "draft": true,
-  "order": 99,
-  "categories": ["games"],
+  "draft": false,
+  "order": 1,
+  "categories": ["games", "data"],
   "technologies": ["Python", "Pygame"],
-  "visual": "research",
-  "sources": [],
+  "visual": "colors",
+  "sources": [
+    {
+      "label": "game_logic.py",
+      "url": "https://github.com/DanielKulique/jogo_cores/blob/b5b78cc7f02619a7812fb3cbc7d9c5d8edb24b60/game_logic.py"
+    },
+    {
+      "label": "game_objects.py",
+      "url": "https://github.com/DanielKulique/jogo_cores/blob/b5b78cc7f02619a7812fb3cbc7d9c5d8edb24b60/game_objects.py"
+    }
+  ],
   "content": {
     "pt-BR": {
       "title": "Jogo de Cores",
-      "summary": "Python/Pygame verificados; acessibilidade, contribuição e validação educacional pendentes.",
-      "context": "Pendente de confirmação.",
-      "status": "Rascunho — não publicar",
-      "problem": "Pendente de confirmação.",
-      "objective": "Pendente de confirmação.",
-      "contribution": "Pendente de confirmação.",
-      "solution": "Pendente de confirmação.",
-      "architecture": "Pendente de confirmação.",
-      "decisions": "Pendente de confirmação.",
-      "challenges": "Pendente de confirmação.",
-      "tests": "Pendente de confirmação.",
-      "results": "Pendente de confirmação.",
-      "limitations": "Pendente de confirmação.",
-      "learnings": "Pendente de confirmação."
+      "contextLabel": "Estudo · Acessibilidade digital",
+      "summary": "Como indicar um erro sem recorrer apenas à cor? No jogo educativo que desenvolvi em Pygame, um X e um aviso sonoro sinalizam a escolha incorreta. Um vídeo de ajuda retoma as cores primárias ou secundárias, conforme a rodada.",
+      "context": "Reconhecimento de cores primárias e secundárias",
+      "status": "Duas fases jogáveis em Pygame",
+      "problem": "Em uma tarefa que exige distinguir cores, usar apenas uma mudança de tom para sinalizar um erro cria uma segunda dificuldade. O jogador precisa perceber qual opção selecionou, entender o resultado e saber como tentar de novo.",
+      "objective": "Explorar o papel de cada recurso audiovisual ao longo da interação, desde o destaque da opção sob o ponteiro até a explicação que o jogador recebe depois de errar.",
+      "contribution": "Programei a seleção dos círculos e dos objetos, o avanço entre níveis e a contagem de tentativas. Também integrei os sons e os vídeos de ajuda aos eventos de cada fase.",
+      "solution": "Um contorno destaca o círculo sob o ponteiro. Ao escolher a cor que está fora do grupo, o jogador vê um X sobre o círculo e ouve o aviso. O vídeo de ajuda corresponde ao nível em andamento, de cores primárias ou secundárias.",
+      "architecture": "O Pygame recebe eventos do mouse. Cada objeto verifica se o ponteiro está sobre ele e desenha o destaque. A lógica da fase decide o que acontece com a escolha, enquanto o objeto Jogador mantém as tentativas e as fases concluídas.",
+      "decisions": "O jogo sorteia a posição da cor que fica fora do grupo e distribui as outras três sem repetição. Assim, memorizar a posição de um círculo dá pouca informação sobre a próxima rodada.",
+      "challenges": "O som informa que houve um erro, mas localizar as alternativas ainda exige distinguir as cores. Na adaptação para o portfólio, associei cada cor primária a uma forma e a uma textura para explorar essa diferença.",
+      "tests": "Na demonstração, ative os tons de cinza e acompanhe o triângulo listrado, o quadrado pontilhado e o losango quadriculado. Depois, restaure as cores e compare as pistas disponíveis em cada etapa.",
+      "results": "O jogo registra tentativas por fase e nível. Quando há um erro, a lógica também considera as opções que restaram na tela. Isso permite identificar quais cores aparecem com frequência nesses registros.",
+      "limitations": "As formas, as texturas e o controle de tons de cinza são exclusivos desta demonstração. Os registros do jogo, por si só, não permitem avaliar a aprendizagem nem certificar a acessibilidade da interface.",
+      "learnings": "Ao adaptar a fase, percebi a diferença entre explicar o erro e orientar a escolha. O aviso sonoro chega depois do clique. Uma textura pode ajudar a distinguir as alternativas antes dele.",
+      "overview": "Na primeira fase, o jogador procura três cores de um mesmo grupo entre quatro círculos. Na segunda, aplica a mesma regra a objetos. Uma bola azul vai para a caixa das cores primárias, enquanto uma estrela roxa vai para a das secundárias.",
+      "execution": {
+        "requirements": "Python com Pygame, NumPy e uma versão de MoviePy com moviepy.editor. O jogo usa janela gráfica, áudio e arquivos de mídia locais.",
+        "commands": "python main.py",
+        "note": "Execute a partir da raiz do projeto em uma cópia isolada com os recursos necessários e dados fictícios. A demonstração desta página é independente do jogo."
+      }
     },
     "en": {
-      "title": "Pending confirmation.",
-      "summary": "Pending confirmation.",
-      "context": "Pending confirmation.",
-      "status": "Pending confirmation.",
-      "problem": "Pending confirmation.",
-      "objective": "Pending confirmation.",
-      "contribution": "Pending confirmation.",
-      "solution": "Pending confirmation.",
-      "architecture": "Pending confirmation.",
-      "decisions": "Pending confirmation.",
-      "challenges": "Pending confirmation.",
-      "tests": "Pending confirmation.",
-      "results": "Pending confirmation.",
-      "limitations": "Pending confirmation.",
-      "learnings": "Pending confirmation."
+      "title": "Color Game",
+      "contextLabel": "Study · Digital accessibility",
+      "summary": "How can a game signal a mistake without relying on color alone? In this educational game I built with Pygame, an X and a sound cue flag the incorrect choice. A help video reviews primary or secondary colors depending on the round.",
+      "context": "Recognizing primary and secondary colors",
+      "status": "Two playable stages in Pygame",
+      "problem": "When the task itself requires telling colors apart, a change in hue alone can make the feedback just as hard to interpret. Players need to see what they selected, understand the outcome and know how to try again.",
+      "objective": "Explore the role of each audiovisual cue throughout the interaction, from highlighting the option under the pointer to explaining a mistake after a click.",
+      "contribution": "I programmed circle and object selection, level progression and attempt tracking. I also connected the sound cues and help videos to events in each stage.",
+      "solution": "An outline highlights the circle under the pointer. When a player picks the color outside the group, an X appears on that circle and a sound plays. The help video covers primary or secondary colors depending on the current level.",
+      "architecture": "Pygame receives mouse events. Each object checks whether the pointer is over it and draws its own highlight. The stage logic handles the choice, while the player object tracks attempts and completed stages.",
+      "decisions": "The extra color appears in a randomly chosen position. The game draws the other three colors without replacement, so remembering where a circle appeared in the previous round is unreliable.",
+      "challenges": "A sound can signal a mistake, but players still have to tell the options apart. To explore that distinction in the portfolio demo, I paired each primary color with a shape and a texture.",
+      "tests": "Turn on grayscale in the demo and follow the striped triangle, dotted square and checked diamond. Then restore color and compare which cues are available at each step.",
+      "results": "The game records attempts by stage and level. After an incorrect choice, it also tracks the options left on screen. These records show which colors come up repeatedly after mistakes.",
+      "limitations": "The shapes, textures and grayscale control are specific to this demo. Gameplay records alone cannot establish learning outcomes or accessibility compliance.",
+      "learnings": "Adapting the first stage showed me the difference between explaining a mistake and guiding a choice. The sound plays after the click. A texture can help distinguish options beforehand.",
+      "overview": "In the first stage, players find three colors in the same group among four circles. In the second, they apply the same rule to objects. A blue ball goes in the primary color box and a purple star in the secondary color box.",
+      "execution": {
+        "requirements": "Python with Pygame, NumPy and a MoviePy version with moviepy.editor. The game uses a graphical window, audio and local media files.",
+        "commands": "python main.py",
+        "note": "Run from the project root in an isolated copy with the required assets and fictional player data. This page’s demonstration runs independently."
+      }
+    }
+  },
+  "illustration": "colors",
+  "repository": "https://github.com/DanielKulique/jogo_cores/blob/b5b78cc7f02619a7812fb3cbc7d9c5d8edb24b60/game_logic.py",
+  "evidence": {
+    "kind": "diagram",
+    "source": "https://github.com/DanielKulique/jogo_cores/blob/b5b78cc7f02619a7812fb3cbc7d9c5d8edb24b60/game_logic.py",
+    "caption": {
+      "pt-BR": "Adaptação da primeira fase com padrões e símbolos criados para este portfólio.",
+      "en": "First stage adapted with patterns and symbols created for this portfolio."
     }
   }
 }

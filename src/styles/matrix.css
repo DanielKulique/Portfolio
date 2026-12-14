@@ -1,0 +1,443 @@
+@media screen {
+  .brand {
+    font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .prompt-mark {
+    font: 800 1.16em/1 var(--font-mono);
+    color: var(--accent);
+    letter-spacing: -0.1em;
+    margin-right: 0.14em;
+  }
+  #navigation {
+    font-size: clamp(0.94rem, 1.17vw, 1.05rem);
+    font-weight: 650;
+    color: var(--text-primary);
+  }
+  .nav-contact {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  #navigation a[aria-current],
+  .language:hover {
+    color: var(--accent);
+  }
+  #navigation [aria-current='location'] {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
+  .header-actions {
+    gap: 0.25rem;
+  }
+  .language,
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .mobile-toggle {
+    display: none;
+  }
+  .console-trigger {
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  :root:not([data-js])
+    :is(.theme-toggle, .console-trigger, .motion-switch, .action-divider) {
+    display: none;
+  }
+  .hero {
+    isolation: isolate;
+    overflow: clip;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 52% 48%;
+    align-items: center;
+    min-height: clamp(590px, 78svh, 710px);
+  }
+  .hero-intro {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(3rem, 6vw, 5rem);
+    min-width: 0;
+  }
+  .hero-path {
+    font-size: clamp(0.94rem, 1.45vw, 1.25rem);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-size: clamp(3.1rem, 6.55vw, 6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.058em;
+    word-spacing: 0.02em;
+    margin-block: 1rem;
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.174em;
+    height: 0.76em;
+    background: var(--accent);
+    margin-left: 0.12em;
+    vertical-align: baseline;
+  }
+  .hero-specialty {
+    font-size: clamp(1.3rem, 2.37vw, 2.125rem);
+    color: var(--accent);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+  }
+  .hero-description {
+    max-width: 51ch;
+    font-size: clamp(1rem, 1.44vw, 1.25rem);
+    line-height: 1.65;
+    margin-top: 1.4rem;
+    color: color-mix(in srgb, var(--text-primary) 70%, var(--text-secondary));
+    text-wrap: pretty;
+  }
+  .availability {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: clamp(0.875rem, 1.15vw, 1rem);
+    margin-top: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 550;
+  }
+  .availability::before {
+    content: '';
+    width: 8px;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+    margin-left: 4px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+  .hero-actions .button {
+    min-height: 56px;
+    font-size: clamp(1rem, 1.34vw, 1.2rem);
+    font-weight: 800;
+    padding-inline: clamp(1.2rem, 2.2vw, 2rem);
+    gap: 0.8rem;
+    /* Switch foreground and background together when changing themes. */
+    transition: transform var(--speed);
+  }
+  .hero-actions .secondary {
+    background: var(--background);
+    border-color: var(--border-active);
+  }
+  .hero .professional-links {
+    margin-top: 1rem;
+    gap: 0 clamp(1.1rem, 1.75vw, 1.8rem);
+    color: color-mix(in srgb, var(--text-primary) 75%, var(--text-secondary));
+  }
+  .hero .professional-links svg {
+    color: var(--secondary);
+  }
+  .hero .text-link {
+    gap: 0.4rem;
+    font-size: clamp(0.9375rem, 1.12vw, 1rem);
+    font-weight: 650;
+  }
+  .hero .text-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .button.primary:hover {
+    background: var(--accent-hover);
+  }
+  .button.secondary:hover,
+  .console-trigger:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .button svg,
+  .nav-contact svg {
+    transition: transform var(--speed);
+  }
+  :is(.button, .nav-contact):hover svg {
+    transform: translate(2px, -2px);
+  }
+  .portrait-scene {
+    position: absolute;
+    inset: 0 0 0 52%;
+    background: radial-gradient(
+      ellipse 50% 49% at 50% 51%,
+      color-mix(in srgb, var(--rain) 37%, transparent),
+      color-mix(in srgb, var(--rain) 21%, transparent) 54%,
+      color-mix(in srgb, var(--rain) 6%, transparent) 78%,
+      transparent
+    );
+  }
+  .portrait-scene::before,
+  .rain {
+    position: absolute;
+    /* Keep glyphs clear of the copy and bound canvas size on wide screens. */
+    inset: 0 auto 0 0;
+    width: min(150%, calc(100% + (100vw - min(90vw, 1360px)) / 2));
+    height: 100%;
+    pointer-events: none;
+  }
+  .portrait-scene::before {
+    content: '';
+    background: repeating-linear-gradient(
+      transparent 0 3px,
+      var(--background) 4px
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 20%,
+      #000 72%,
+      transparent
+    );
+  }
+  .rain {
+    mask-image:
+      linear-gradient(to right, transparent, #000 14% 82%, transparent),
+      linear-gradient(#000 58%, transparent 88%);
+    mask-composite: intersect;
+  }
+  .portrait {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    width: auto;
+    max-width: none;
+    /* 95% of the 93%-high preview, anchored at the bottom. */
+    height: 88.35%;
+    max-height: 60vw;
+    /* Hair and face fit the opaque center. Fade along the curve of the shoulders. */
+    mask-image: radial-gradient(
+      ellipse 75% 60% at 50% 40%,
+      #000 74%,
+      #000e 81%,
+      #0008 88%,
+      #0002 95%,
+      transparent
+    );
+  }
+  .motion-switch {
+    position: absolute;
+    bottom: 1.45rem;
+    right: 0;
+    border: 1px solid var(--border-active);
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--accent);
+    z-index: 2;
+  }
+  :root:not([data-motion='paused']) .play,
+  [data-motion='paused'] .pause {
+    display: none;
+  }
+  [data-theme='light'] .rain {
+    opacity: 0.66;
+  }
+  @media (max-width: 1100px) {
+    .hero-inner {
+      min-height: 550px;
+    }
+    .hero h1 {
+      font-size: 6.65vw;
+    }
+    .hero .professional-links {
+      gap: 0 1rem;
+    }
+    .hero .text-link {
+      font-size: 0.875rem;
+    }
+    .brand {
+      font-size: 1.1rem;
+    }
+    .header-actions {
+      gap: 0;
+    }
+  }
+  @media (max-width: 960px) {
+    .mobile-toggle {
+      display: grid;
+    }
+    .header-inner {
+      height: 70px;
+    }
+    .header-actions {
+      margin-left: auto;
+    }
+    #navigation {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100dvh - 70px);
+      overflow: auto;
+      gap: 0;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 1rem var(--gutter);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    #navigation a {
+      padding: 0.8rem 0.3rem;
+    }
+    #navigation.open {
+      display: flex;
+    }
+    .hero h1 {
+      font-size: 6.45vw;
+    }
+    .hero-intro {
+      padding-block: 2.75rem 2rem;
+    }
+    .hero .professional-links {
+      gap: 0 0.85rem;
+    }
+    .hero .professional-links svg {
+      display: none;
+    }
+    .hero-description {
+      font-size: 1rem;
+    }
+    .hero-actions {
+      gap: 0.75rem;
+      margin-top: 1.4rem;
+    }
+    .hero-actions .button {
+      min-height: 48px;
+      padding: 0.7rem 1rem;
+      gap: 0.5rem;
+    }
+  }
+  @media (max-width: 700px) {
+    .hero-inner {
+      display: flex;
+      align-items: stretch;
+      flex-direction: column;
+    }
+    .hero-intro {
+      padding: 1.9rem 0 0;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 12.4vw, 4.5rem);
+      margin-block: 0.6rem;
+    }
+    .hero-specialty {
+      font-size: clamp(1.15rem, 5.1vw, 1.6rem);
+    }
+    .hero-description {
+      margin-top: 0.85rem;
+      line-height: 1.52;
+    }
+    .availability {
+      margin-top: 0.8rem;
+      font-size: clamp(0.8125rem, 3.55vw, 0.95rem);
+      gap: 0.55rem;
+    }
+    .hero-actions {
+      margin-top: 1.15rem;
+    }
+    .hero .professional-links {
+      margin-top: 0.3rem;
+      gap: 0 1rem;
+    }
+    .portrait-scene {
+      position: relative;
+      inset: auto;
+      height: clamp(280px, 76vw, 320px);
+      margin-top: -0.4rem;
+    }
+    .portrait {
+      max-height: none;
+    }
+    .rain,
+    .portrait-scene::before {
+      inset: -12% auto 0 50%;
+      width: 115vw;
+      left: calc(50% - 57.5vw);
+      height: 112%;
+      opacity: 0.82;
+    }
+    .rain {
+      mask-image: linear-gradient(
+        transparent 10%,
+        #000 28%,
+        #000 66%,
+        transparent 91%
+      );
+    }
+    .motion-switch {
+      bottom: 1rem;
+    }
+  }
+  @media (max-width: 540px) {
+    .header-inner {
+      width: calc(100% - 24px);
+      gap: 0;
+    }
+    .header-inner .brand {
+      font-size: clamp(0.925rem, 4.1vw, 1.1rem);
+    }
+    .action-divider {
+      display: none;
+    }
+    .console-trigger {
+      border: 0;
+    }
+    .header-actions > * {
+      width: clamp(36px, 11.5vw, 44px);
+    }
+    .hero-actions .button {
+      font-size: 0.975rem;
+    }
+  }
+  @media (max-width: 370px) {
+    .hero .professional-links {
+      gap: 0 0.7rem;
+    }
+    .hero-actions .button {
+      padding-inline: 0.8rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-switch {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-js]:not([data-motion='paused'])
+      .hero:has([data-running='true'])
+      .cursor {
+      animation: blink var(--blink) steps(1, end) infinite;
+    }
+  }
+}
+@keyframes blink {
+  65% {
+    opacity: 0.12;
+  }
+}
+@media print {
+  .cursor,
+  .hero-path,
+  dialog {
+    display: none !important;
+  }
+}

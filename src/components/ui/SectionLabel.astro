@@ -1,0 +1,14 @@
+---
+const sections = {
+  projects: '01 / PROJECTS',
+  research: '02 / RESEARCH',
+  lab: '03 / ENGINEERING LAB',
+  contact: '04 / CONTACT',
+};
+const { section } = Astro.props as { section: keyof typeof sections };
+---
+
+<p class="section-label mono">
+  <span lang="en">{sections[section]}</span>
+  <span>~/daniel/{section}</span>
+</p>

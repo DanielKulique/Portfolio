@@ -5,6 +5,7 @@ import { glob } from 'astro/loaders';
 const text = z.string().min(1);
 const caseStudy = z.object({
   title: text,
+  contextLabel: text.optional(),
   summary: text,
   subtitle: text.optional(),
   overview: text.optional(),
@@ -35,7 +36,13 @@ const projects = defineCollection({
       repository: z.url().startsWith('https://github.com/').optional(),
       evidence: z
         .object({
-          kind: z.enum(['source', 'screenshot', 'test-output', 'prototype']),
+          kind: z.enum([
+            'source',
+            'screenshot',
+            'test-output',
+            'prototype',
+            'diagram',
+          ]),
           source: z.url().startsWith('https://github.com/'),
           snippet: text.optional(),
           image: z.enum(['aco', 'apoo']).optional(),
@@ -76,12 +83,28 @@ const projects = defineCollection({
           z.object({ src: text, alt: z.object({ 'pt-BR': text, en: text }) }),
         )
         .default([]),
+      illustration: z
+        .enum([
+          'courses',
+          'colors',
+          'colony',
+          'education',
+          'reservations',
+          'arena',
+        ])
+        .optional(),
       demo: z.url().optional(),
       content: z.object({ 'pt-BR': caseStudy, en: caseStudy }),
     })
     .superRefine((entry, ctx) => {
       if (entry.draft) return;
       for (const locale of ['pt-BR', 'en'] as const) {
+        if (entry.illustration && !entry.content[locale].contextLabel)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['content', locale, 'contextLabel'],
+            message: 'Selected projects require a short context label.',
+          });
         for (const field of ['overview', 'execution'] as const) {
           if (!entry.content[locale][field])
             ctx.addIssue({
@@ -92,7 +115,12 @@ const projects = defineCollection({
             });
         }
       }
-      if (!entry.evidence || (!entry.evidence.image && !entry.evidence.snippet))
+      if (
+        !entry.evidence ||
+        (entry.evidence.kind === 'diagram'
+          ? !entry.illustration
+          : !entry.evidence.image && !entry.evidence.snippet)
+      )
         ctx.addIssue({
           code: 'custom',
           path: ['evidence'],

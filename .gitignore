@@ -11,3 +11,9 @@ artifacts/
 
 # Local printouts and personal PDFs are never included by broad staging.
 /*.pdf
+
+# Local portrait source and composition reference. Only the cutout ships.
+/foto.jpg
+/foto2.jpeg
+/foto3.jpeg
+/previa.png

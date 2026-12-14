@@ -1,8 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { FolderGit2, FileCode } from '@lucide/astro';
-import ProjectVisual from './ui/ProjectVisual.astro';
-import ProjectEvidence from './ui/ProjectEvidence.astro';
+import { ArrowUpRight, GitFork } from '@lucide/astro';
+import ProjectDemo from './demos/ProjectDemo.astro';
 import { copy, projectPath, type Locale } from '../i18n';
 
 interface Props {
@@ -11,62 +10,50 @@ interface Props {
 }
 const { project: p, locale } = Astro.props;
 const t = copy[locale];
+const { title, contextLabel, summary } = p.content[locale];
+const href = projectPath(p.slug, locale);
 ---
 
 <article
-  class:list={['project-card', { 'featured-project': p.order === 0 }]}
+  class:list={['project-card', { 'featured-project': p.order < 2 }]}
   data-categories={p.categories.join(' ')}
 >
-  {p.evidence ? (
-    <ProjectEvidence evidence={p.evidence} locale={locale} preview />
-  ) : (
-    <ProjectVisual kind={p.visual} label={t.sketch} />
-  )}
   <div class="project-body">
-    <div class="project-meta mono">
-      <span>
-        <FolderGit2 size={14} aria-hidden="true" />
-        {t.category[p.categories[0]!]}
-      </span>
-      <span>{p.content[locale].status}</span>
-    </div>
+    <span class="eyebrow project-context">{contextLabel}</span>
     <h3>
-      <a href={projectPath(p.slug, locale)}>{p.content[locale].title}</a>
+      <span class="project-index mono" aria-hidden="true">
+        {String(p.order + 1).padStart(2, '0')}
+      </span>
+      <a href={href}>{title}</a>
     </h3>
-    {p.content[locale].subtitle && (
-      <p class="project-subtitle">{p.content[locale].subtitle}</p>
-    )}
-    <p>{p.content[locale].summary}</p>
-    <p class="project-contribution">
-      <strong>{locale === 'en' ? 'Contribution: ' : 'Atuação: '}</strong>
-      {p.content[locale].contribution.split('. ')[0]}.
-    </p>
+    <p>{summary}</p>
+  </div>
+  {p.illustration && (
+    <ProjectDemo kind={p.illustration} locale={locale} title={title} />
+  )}
+  <div class="card-bottom">
     <ul class="tags" aria-label={t.technologies}>
-      {p.technologies.slice(0, 4).map((tech) => (
+      {p.technologies.slice(0, 3).map((tech) => (
         <li>{tech}</li>
       ))}
     </ul>
-    <div class="card-bottom">
-      <span class="mono">{p.content[locale].context.split(' · ')[0]}</span>
-      <a
-        href={projectPath(p.slug, locale)}
-        class="study-link"
-        aria-label={`${t.read}: ${p.content[locale].title}`}
-      >
-        <FileCode size={16} aria-hidden="true" />
-        {t.read}
-      </a>
+    <div class="project-actions">
       {p.repository && (
-        <a class="study-link" href={p.repository}>
-          {t.repo}
-          <span class="sr-only">: {p.content[locale].title}</span>
+        <a
+          class="project-repo"
+          href={p.repository}
+          aria-label={`GitHub · ${title}`}
+          title="GitHub"
+        >
+          <GitFork size={18} aria-hidden="true" />
+          <span>GitHub</span>
         </a>
       )}
-      {p.slug === 'masmorra-2d' && (
-        <a class="study-link" href={`${locale === 'en' ? '/en/' : '/'}lab/`}>
-          {locale === 'en' ? 'Try A*' : 'Experimentar A*'}
-        </a>
-      )}
+      <a href={href} class="study-link">
+        {t.evidence}
+        <span class="sr-only"> · {title}</span>
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
     </div>
   </div>
 </article>

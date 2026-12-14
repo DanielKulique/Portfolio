@@ -1,7 +1,7 @@
 {
   "slug": "pipeline-ans",
   "draft": false,
-  "order": 1,
+  "order": 6,
   "categories": ["backend", "data", "automation"],
   "technologies": ["Python", "FastAPI", "Pandas", "MySQL", "Vue.js"],
   "visual": "pipeline",

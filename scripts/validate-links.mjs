@@ -42,6 +42,9 @@ for (const page of pages) {
     checked++;
   }
 }
+// Only the reviewed public course documentation may reference this repository.
+const courseDocs =
+  /href="https:\/\/github\.com\/DanielKulique\/plataforma_cursos\/blob\/c78e61076942a37053edbfb4e45760163fed8219\/(?:README|docs\/product\/(?:business-rules|certificates))\.md"/g;
 // A draft title or private repository path in the public artifact is a publication failure.
 for (const page of pages) {
   const html = await readFile(page, 'utf8');
@@ -51,7 +54,7 @@ for (const page of pages) {
     'projeto_extensao',
     'Rascunho — não publicar',
   ])
-    if (html.includes(token))
+    if (html.replace(courseDocs, '').includes(token))
       errors.push(`Draft/private marker in ${page}: ${token}`);
 }
 

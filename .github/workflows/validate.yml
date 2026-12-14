@@ -35,6 +35,6 @@ jobs:
         with:
           name: interface-validation
           path: |
-            artifacts/goal02/after/
+            artifacts/screenshots/
             playwright-report/
           retention-days: 14

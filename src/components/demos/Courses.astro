@@ -1,0 +1,155 @@
+---
+import type { Locale } from '../../i18n';
+const { locale } = Astro.props as { locale: Locale };
+const en = locale === 'en';
+const nodes = [
+  { x: 40, y: 108, label: en ? 'Student' : 'Aluno', icon: 'learner' },
+  { x: 144, y: 108, label: 'Interface', icon: 'browser' },
+  { x: 256, y: 108, label: 'API', icon: 'api' },
+  { x: 407, y: 32, label: 'MySQL', icon: 'database' },
+  { x: 407, y: 111, label: en ? 'Final test' : 'Teste final', icon: 'test' },
+  {
+    x: 407,
+    y: 191,
+    label: en ? 'Certificate' : 'Certificado',
+    icon: 'certificate',
+  },
+];
+const links = [
+  'M68 108H112',
+  'M176 108H221',
+  'M291 108H319Q331 108 331 96V44Q331 32 343 32H378',
+  'M291 108H331L378 111',
+  'M291 108H319Q331 108 331 120V179Q331 191 343 191H378',
+];
+---
+
+<svg
+  class="demo-art"
+  viewBox="0 0 480 244"
+  fill="none"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <defs>
+    <g id="course-learner">
+      <path
+        d="M-15 13v-3q1-7 9-7l6 6 6-6q8 0 9 7v3Z"
+        fill="var(--surface-hover)"
+      />
+      <circle cy="-5" r="6" />
+      <path d="M-15-12 0-18 15-12 0-7Z" fill="var(--surface)" />
+      <path d="M13-11v8" />
+    </g>
+    <g id="course-browser">
+      <rect
+        x="-24"
+        y="-17"
+        width="48"
+        height="34"
+        rx="4"
+        fill="var(--surface)"
+      />
+      <path d="M-24-8H24M-18-12.5h.5m4 0h.5m4 0h.5M5-1h12M5 5h8M5 11h10" />
+      <path
+        d="M-17-2H-2V11H-17Z"
+        fill="var(--surface-hover)"
+        stroke-width="1"
+      />
+      <path d="M-12 1l5 3-5 4z" fill="currentColor" stroke="none" />
+    </g>
+    <g id="course-api">
+      <path d="M0-33 29-16V16L0 33-29 16V-16Z" fill="var(--surface-hover)" />
+      <path d="M-9-7-17 0-9 7M9-7 17 0 9 7M4-12-4 12" stroke-width="2.7" />
+    </g>
+    <g id="course-database">
+      <path d="M-18-12v24a18 6 0 0 0 36 0v-24" fill="var(--surface)" />
+      <ellipse cy="-12" rx="18" ry="6" fill="var(--surface-hover)" />
+      <path d="M-18-4a18 6 0 0 0 36 0M-18 4a18 6 0 0 0 36 0" />
+    </g>
+    <g id="course-test">
+      <rect
+        x="-13"
+        y="-16"
+        width="26"
+        height="33"
+        rx="3"
+        fill="var(--surface)"
+      />
+      <rect
+        x="-6"
+        y="-19"
+        width="12"
+        height="6"
+        rx="2"
+        fill="var(--surface-hover)"
+      />
+      <path d="M-8-4l2 2 4-5m-6 13 2 2 4-5M2-4h6M2 6h6" />
+    </g>
+    <g id="course-certificate">
+      <rect
+        x="-21"
+        y="-15"
+        width="42"
+        height="28"
+        rx="2"
+        fill="var(--surface)"
+      />
+      <path
+        d="M-14-8H14M-14-2H0M-14 5h6M5 8l-1 11 6-4 6 4-1-11"
+        fill="var(--surface)"
+      />
+      <circle cx="10" cy="5" r="6" fill="var(--accent)" />
+    </g>
+    <radialGradient id="course-light">
+      <stop stop-color="var(--accent)" stop-opacity=".28" />
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g stroke="currentColor">
+    {links.map((d) => (
+      <path d={d} opacity=".58" stroke-width="1.15" />
+    ))}
+    {links.map((d) => (
+      <path
+        data-wire
+        d={d}
+        pathLength="1"
+        stroke="var(--text-primary)"
+        stroke-width="4"
+        stroke-dasharray=".08 1"
+        stroke-dashoffset="-.56"
+      />
+    ))}
+    <path
+      d="M104 103l7 5-7 5m109-10 7 5-7 5M369 27l8 5-8 5m0 69 8 5-8 5m0 70 8 5-8 5"
+      stroke-width="1.5"
+    />
+    <circle cx="331" cy="108" r="3" fill="var(--background)" />
+  </g>
+  {nodes.map(({ x, y, label, icon }, index) => (
+    <g transform={`translate(${x} ${y})`}>
+      <circle data-halo r={index === 2 ? 60 : 40} fill="url(#course-light)" />
+      {index === 0 && <circle r="26" stroke="currentColor" opacity=".56" />}
+      {index === 2 && (
+        <path
+          d="M0-40 35-20V20L0 40-35 20V-20Z"
+          stroke="currentColor"
+          stroke-dasharray="3 4"
+          opacity=".6"
+        />
+      )}
+      <use href={`#course-${icon}`} stroke="currentColor" stroke-width="1.7" />
+      <text
+        y={index === 2 ? 58 : index < 3 ? 49 : 38}
+        text-anchor="middle"
+        fill="var(--text-primary)"
+        font-size="15"
+        font-weight="600"
+      >
+        {label}
+      </text>
+    </g>
+  ))}
+</svg>

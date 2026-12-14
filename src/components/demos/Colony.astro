@@ -1,0 +1,100 @@
+---
+import type { Locale } from '../../i18n';
+import { cities, forage, goal, start, traveler } from '../../lib/demos/trails';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props as Props;
+const { roads, routes, best } = forage();
+const d = 'M' + best.map((id) => cities[id].join(' ')).join('L');
+const position = traveler(best);
+---
+
+<svg
+  class="demo-art"
+  viewBox="0 0 480 244"
+  aria-hidden="true"
+  fill="var(--accent)"
+  data-routes={JSON.stringify(routes)}
+>
+  <defs>
+    <radialGradient id="colony-glow">
+      <stop stop-color="var(--accent)" stop-opacity=".46" />
+      <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+    </radialGradient>
+    <g id="colony-ant" fill="var(--text-primary)">
+      <ellipse rx="9" ry="5.5" fill="var(--background)" opacity=".86" />
+      <path
+        d="M1 0L-2 -4L-6 -6M1 0V-5M1 0L4 -4L7 -5M1 0L-2 4L-6 6M1 0V5M1 0L4 4L7 5M5 0L9 -3M5 0L9 3"
+        fill="none"
+        stroke="var(--text-primary)"
+        stroke-width="1.1"
+        stroke-linecap="round"
+      />
+      <ellipse cx="-4.2" rx="3.4" ry="2.5" />
+      <circle cx=".6" r="1.9" />
+      <circle cx="4.7" r="1.8" />
+    </g>
+  </defs>
+  <g fill="none" stroke="var(--accent)" stroke-linejoin="round">
+    {roads.map(({ d, early, late }) => (
+      <path
+        d={d}
+        data-scent={`${early} ${late}`}
+        stroke-width={1.1 + late * 2.2}
+        opacity={0.41 + late * 0.27}
+      />
+    ))}
+    <g data-route-best stroke-dasharray="1">
+      <path d={d} pathLength="1" stroke-width="10" opacity=".11" />
+      <path d={d} pathLength="1" stroke-width="3.5" />
+    </g>
+  </g>
+  {cities.map(
+    ([x, y], i) =>
+      i !== start &&
+      i !== goal && (
+        <g transform={`translate(${x} ${y})`}>
+          <circle fill="url(#colony-glow)" r="12" />
+          <circle
+            r="4.6"
+            fill="var(--background)"
+            stroke="var(--accent)"
+            stroke-width="1.2"
+          />
+          <circle r="2.1" />
+        </g>
+      ),
+  )}
+  {routes[0].map((_, i) => (
+    <use
+      href="#colony-ant"
+      data-ant
+      transform={position(0.25 + 0.15 * i)}
+      opacity={i % 2 ? 0 : 1}
+    />
+  ))}
+  {[start, goal].map((id) => (
+    <g transform={`translate(${cities[id]})`}>
+      <title>{id === start ? (locale === "en" ? "Start" : "Origem") : (locale === "en" ? "Destination" : "Destino")}</title>
+      <circle fill="url(#colony-glow)" r="32" />
+      <circle fill="none" stroke="var(--accent)" r="19" opacity=".54" />
+      <circle
+        r="14"
+        fill={id === start ? 'var(--background)' : 'var(--accent)'}
+        stroke="var(--accent)"
+        stroke-width="1.6"
+      />
+      <text
+        text-anchor="middle"
+        y="5.5"
+        font-family="var(--font-mono)"
+        font-size="16"
+        font-weight="700"
+        fill={id === start ? 'var(--accent)' : 'var(--accent-ink)'}
+      >
+        {id === start ? 'A' : 'B'}
+      </text>
+    </g>
+  ))}
+</svg>

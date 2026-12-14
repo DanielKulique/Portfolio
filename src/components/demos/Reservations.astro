@@ -1,0 +1,118 @@
+---
+import type { Locale } from '../../i18n';
+import { Laptop, Server, Database } from '@lucide/astro';
+const { locale } = Astro.props as { locale: Locale };
+const en = locale === 'en';
+const actors = [
+  { x: 44, icon: Laptop, title: en ? 'Client A' : 'Cliente A' },
+  { x: 155, icon: Laptop, title: en ? 'Client B' : 'Cliente B' },
+  { x: 291, icon: Server, title: en ? 'Server' : 'Servidor' },
+  { x: 430, icon: Database, title: 'MySQL' },
+];
+const messages = [
+  { from: 44, to: 291, y: 78, text: en ? 'Room 1' : 'Sala 1' },
+  { from: 155, to: 291, y: 105, text: en ? 'Room 1' : 'Sala 1' },
+  { from: 291, to: 430, y: 132, text: en ? 'Lock' : 'Bloquear' },
+  { from: 291, to: 430, y: 159, text: en ? 'Save A' : 'Gravar A' },
+  { from: 291, to: 44, y: 194, text: en ? 'Confirmed' : 'Confirmada' },
+  { from: 291, to: 155, y: 226, text: en ? 'Declined' : 'Recusada' },
+];
+---
+
+<svg
+  class="demo-art"
+  viewBox="0 0 480 244"
+  fill="none"
+  text-anchor="middle"
+  aria-hidden="true"
+>
+  {actors.map(({ x, title, icon: Icon }) => (
+    <g transform={`translate(${x} 0)`}>
+      <Icon x={-12} y={1} size={24} stroke-width="1.65" />
+      <text y="44" font-size="16" fill="var(--text-primary)" font-weight="650">
+        {title}
+      </text>
+      <path
+        d="M0 53V237"
+        stroke="currentColor"
+        stroke-opacity=".42"
+        stroke-dasharray="4 4"
+      />
+    </g>
+  ))}
+  <rect
+    x="286"
+    y="72"
+    width="10"
+    height="160"
+    fill="var(--surface-hover)"
+    stroke="var(--border-active)"
+    rx="2"
+  />
+  <rect
+    x="425"
+    y="126"
+    width="10"
+    height="39"
+    fill="var(--surface-hover)"
+    stroke="var(--border-active)"
+    rx="2"
+  />
+  <g
+    data-wait
+    opacity="0"
+    transform="translate(155 135)"
+    stroke="var(--secondary)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  >
+    <circle r="11" fill="var(--surface)" />
+    <path d="M0-7V0L5 3" />
+  </g>
+  {messages.map(({ from, to, y, text }, i) => (
+    <g
+      data-message
+      transform={`translate(0 ${y})`}
+      color={i === 5 ? 'var(--text-secondary)' : 'var(--accent)'}
+    >
+      <path
+        d={`M${from} 0H${to}`}
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-dasharray={i > 3 ? '5 3' : undefined}
+      />
+      <path d={`M${to} 0l${to > from ? -10 : 10} -5v10Z`} fill="currentColor" />
+      <circle cx={from} r="3.5" fill="currentColor" />
+      <circle
+        data-request
+        cx={from}
+        data-to={to}
+        r="4"
+        fill="var(--text-primary)"
+        opacity="0"
+      />
+      <g transform={`translate(${(from + to) / 2} -7)`}>
+        <text
+          x={i > 3 ? 10 : 0}
+          font-size="15"
+          font-weight="600"
+          fill={i > 3 ? 'currentColor' : 'var(--text-primary)'}
+          stroke="var(--background)"
+          stroke-width="5"
+          paint-order="stroke"
+        >
+          {text}
+        </text>
+        {i > 3 && (
+          <path
+            d={i === 4 ? 'M-54-6l5 5 10-11' : 'M-44-11l10 10m0-10-10 10'}
+            stroke="currentColor"
+            stroke-width="2.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        )}
+      </g>
+    </g>
+  ))}
+</svg>

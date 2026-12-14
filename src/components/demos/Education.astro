@@ -1,0 +1,135 @@
+---
+import type { Locale } from '../../i18n';
+const { locale } = Astro.props as { locale: Locale };
+const en = locale === 'en';
+const boxes = [
+  {
+    x: 16,
+    y: 12,
+    title: en ? 'Teacher' : 'Professor',
+    method: en ? 'manageClass' : 'gerenciarTurma',
+  },
+  {
+    x: 290,
+    y: 12,
+    title: en ? 'Class' : 'Turma',
+    method: en ? 'addStudent' : 'adicionarAluno',
+  },
+  {
+    x: 290,
+    y: 159,
+    title: en ? 'Activity' : 'Atividade',
+    method: en ? 'linkClass' : 'vincularTurma',
+  },
+  {
+    x: 16,
+    y: 159,
+    title: en ? 'Assessment' : 'Avaliação',
+    method: en ? 'record' : 'registrar',
+  },
+];
+const links = [
+  {
+    d: 'M190 49H290',
+    ends: [
+      [201, 39, '1'],
+      [265, 39, '0..*'],
+    ],
+  },
+  {
+    d: 'M377 85V159',
+    ends: [
+      [405, 103, '0..*'],
+      [405, 150, '0..*'],
+    ],
+  },
+  {
+    d: 'M290 196H190',
+    ends: [
+      [202, 186, '1'],
+      [278, 186, '1'],
+    ],
+  },
+  {
+    d: 'M103 85V159',
+    ends: [
+      [116, 103, '1'],
+      [131, 150, '0..*'],
+    ],
+  },
+] as const;
+---
+
+<svg
+  class="demo-art"
+  viewBox="0 0 480 244"
+  fill="none"
+  text-anchor="middle"
+  aria-hidden="true"
+>
+  {links.map(({ d, ends }) => (
+    <g>
+      <path d={d} stroke="currentColor" opacity=".67" stroke-width="1.5" />
+      <path
+        data-relation
+        d={d}
+        stroke="currentColor"
+        stroke-width="3"
+        pathLength="1"
+        stroke-dasharray=".13 1"
+        stroke-dashoffset="-.44"
+        stroke-linecap="round"
+      />
+      {ends.map(([x, y, s]) => (
+        <text
+          x={x}
+          y={y}
+          font-size="15"
+          font-family="var(--font-mono)"
+          fill="var(--secondary)"
+        >
+          {s}
+        </text>
+      ))}
+    </g>
+  ))}
+  {boxes.map(({ x, y, title, method }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        width="174"
+        height="73"
+        rx="5"
+        fill="var(--surface)"
+        stroke="var(--border-active)"
+      />
+      <rect
+        data-entity
+        width="174"
+        height="73"
+        rx="5"
+        stroke="currentColor"
+        fill="currentColor"
+        fill-opacity=".07"
+        stroke-width="1.6"
+        opacity=".65"
+      />
+      <path d="M0 36H174" stroke="var(--border-active)" />
+      <text
+        x="87"
+        y="24"
+        font-size="18"
+        font-weight="700"
+        fill="var(--text-primary)"
+      >
+        {title}
+      </text>
+      <text
+        x="87"
+        y="60"
+        fill="var(--secondary)"
+        font-family="var(--font-mono)"
+        font-size="15"
+      >{`+ ${method}()`}</text>
+    </g>
+  ))}
+</svg>

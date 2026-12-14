@@ -1,5 +1,5 @@
 ---
-/** Factual background, seven evidence-linked capability areas, research training and authorized contact actions. */
+/** Factual background, seven evidence-linked capability areas and authorized contact actions. */
 import {
   GraduationCap,
   FlaskConical,
@@ -13,7 +13,8 @@ import {
 } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import { copy, projectPath, type Locale } from '../../i18n';
-import { identity, identityPath } from '../../i18n/identity';
+import { matrix } from '../../i18n/matrix';
+import SectionLabel from '../ui/SectionLabel.astro';
 import { profile } from '../../data/profile';
 import { technologyGroups } from '../../data/technologies';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
@@ -114,45 +115,20 @@ const levels = {
     })}
   </div>
 </section>
-<section class="section shell" id="research" aria-labelledby="research-title">
-  <div class="research-panel">
-    <div class="research-symbol" aria-hidden="true">
-      <FlaskConical size={48} />
-      <span class="mono">
-        NLP · EMBEDDINGS
-        <br />
-        {en ? 'VECTOR SEARCH' : 'BUSCA VETORIAL'}
-      </span>
-    </div>
-    <div>
-      <p class="eyebrow">
-        {en ? 'UNDERGRADUATE RESEARCH' : 'INICIAÇÃO CIENTÍFICA'} · UTFPR
-      </p>
-      <h2 id="research-title">{t.researchTitle}</h2>
-      <p>{identity[locale].researchIntro}</p>
-      <a
-        class="text-link directory-action"
-        href={identityPath('research', locale)}
-      >
-        {identity[locale].researchLink}
-      </a>
-    </div>
-  </div>
-</section>
+
 <section class="section shell" id="contact" aria-labelledby="contact-title">
   <div class="contact-panel">
     <div>
-      <p class="eyebrow">{t.contact.toUpperCase()}</p>
+      <SectionLabel section="contact" />
+      <p class="mono command-line">
+        <span>daniel@portfolio</span>:~$ contact
+      </p>
       <h2 id="contact-title" class="multiline">
-        {t.contactTitle}
+        {matrix[locale].contact}
       </h2>
     </div>
     <div>
-      <p>
-        {en
-          ? 'Open to internships and junior roles in back-end development, software engineering and applied AI. Let’s talk about systems, data and research.'
-          : 'Disponível para estágio e posições júnior em desenvolvimento back-end, engenharia de software e IA aplicada. Vamos conversar sobre sistemas, dados e pesquisa.'}
-      </p>
+      <p class="section-copy">{t.contactText}</p>
       <ProfessionalLinks locale={locale} />
     </div>
   </div>

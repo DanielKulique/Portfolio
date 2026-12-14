@@ -13,7 +13,7 @@ import { identity } from '../../i18n/identity';
 
 interface Props {
   locale: Locale;
-  variant?: 'default' | 'footer' | 'hub';
+  variant?: 'default' | 'footer' | 'hub' | 'hero';
 }
 const { locale, variant = 'default' } = Astro.props;
 const t = identity[locale];
@@ -34,7 +34,10 @@ const icons = {
     </a>
   )}
   {profile.links
-    .filter((link) => link.authorized)
+    .filter(
+      (link) =>
+        link.authorized && (variant !== 'hero' || link.kind !== 'github'),
+    )
     .map((link) => {
       const Icon = icons[link.kind];
       return (

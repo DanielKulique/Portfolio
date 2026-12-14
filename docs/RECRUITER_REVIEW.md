@@ -1,31 +1,11 @@
-# Avaliação heurística para recrutamento — GOAL 02
+# Avaliação heurística para recrutamento
 
-Avaliação técnica/editorial realizada pelo agente, sem participantes, entrevistas, teste com recrutadores reais ou alegação de melhora de conversão.
+O nome e a especialidade aparecem antes da formação, do tema de pesquisa e da disponibilidade. O botão principal chega à seleção de projetos. O segundo leva ao perfil do GitHub. LinkedIn, Lattes e o código do portfólio continuam acessíveis na apresentação e em Contato.
 
-| Janela      | Problema anterior                                                                          | Implementação                                                                                                                             | Evidência de aceitação                                                      |
-| ----------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| 5 segundos  | Slogan dominava o h1; nome pequeno, especialidades em inglês e disponibilidade ausente     | Nome como h1, especialidades localizadas, formação e disponibilidade explícitas; LinkedIn e GitHub autorizados próximos da ação principal | Screenshots antes/depois e teste de hierarquia/hero                         |
-| 30 segundos | Hero e diagrama atrasavam projetos; títulos criativos; jogos ocupavam boa parte da seleção | Hero compacta; quatro estudos de sistemas/dados/engenharia/otimização antes dos dois jogos; nomes descritivos e subtítulos criativos      | Métricas de posição, ordenação e filtros em seis larguras                   |
-| 2 minutos   | Esquemas predominantes, fontes discretas e pouca orientação para execução                  | Evidências com origem, ações de estudo/código, instruções de execução e laboratório A*; tecnologias ligadas a estudos específicos         | Navegação completa, testes de links e laboratório, evidências no inventário |
+O retrato ocupa parte do espaço que antes antecipava os filtros no desktop. A 1440 × 1000 a apresentação em português passou de 515,5 para 711 px. A 390 × 844 as ações primárias terminam em cerca de 442 px, antes da fotografia. O primeiro projeto ainda exige rolagem no celular. Os dois primeiros projetos apresentam a gestão de turmas e a acessibilidade em jogos educativos. O terminal é opcional e os destinos também têm links convencionais.
 
-## Decisões editoriais
+O grafo ilustrativo introduz a metodologia sem sugerir resultados. Os passos, custos e controles de A* podem ser verificados na experiência interativa. Estas observações são uma leitura da interface e dos fluxos automatizados. Não houve entrevistas, teste com recrutadores ou medição de conversão.
 
-- Nome e posicionamento profissional precedem a frase de efeito.
-- Disponibilidade indica busca por estágio/júnior, sem inventar experiência profissional.
-- Modelagem UML/protótipos é apresentada como projeto de engenharia, sem afirmar um backend implementado.
-- Captura da aplicação ACO é original; telas APOO são protótipos; trechos de código e saídas de teste são identificados como tais.
-- Contribuições não recebem rótulo de autoria exclusiva ou trabalho individual sem evidência.
-- Uso informado em projetos privados, conhecimento acadêmico e aprendizagem em NLP ficam distintos de tecnologias demonstradas por artefatos públicos; a falta de código público não é interpretada como falta de experiência.
-- Avisos de verificação futura saem da interface; limitações técnicas e de validação continuam visíveis nos estudos.
-- LinkedIn foi confirmado pelo proprietário nesta etapa. E-mail e currículo continuam ausentes, sem botões indisponíveis.
+Os estudos apresentam a contribuição pessoal, as decisões técnicas e as limitações de cada projeto. As demonstrações têm legendas e links para os estudos. O catálogo e as produções também estão disponíveis sem JavaScript.
 
-## Pendências que afetam contratação
-
-O contato profissional por e-mail e um currículo real podem reduzir atrito para recrutamento; precisam de dados/autorização do proprietário. Datas acadêmicas e contribuições individuais também devem ser confirmadas. Nenhuma dessas lacunas foi preenchida com informação fictícia.
-
-## Integração da identidade — GOAL 03
-
-- A apresentação conserva nome, formação, especialidade e disponibilidade. GitHub, LinkedIn, Lattes e código do portfólio dão acesso direto aos perfis e à implementação.
-- A home mantém os seis projetos selecionados. A página de projetos reúne a mesma seleção com instruções nos estudos e um catálogo de repositórios por área.
-- A navegação liga atividades de pesquisa e extensão aos anais. As modalidades ficam visíveis e a lista aceita busca, ano e tipo de publicação.
-- A análise segue heurística. As verificações de interface e acessibilidade estão em [VALIDATION.md](VALIDATION.md).
+Consulte as [fontes editoriais](CONTENT_INVENTORY.md) e o [escopo dos testes](VALIDATION.md).
