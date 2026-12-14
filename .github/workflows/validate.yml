@@ -28,6 +28,7 @@ jobs:
           # Reserved test origin exercises absolute metadata without claiming a deployment.
           SITE_URL: https://portfolio.test
       - run: npm run test:links
+      - run: npx wrangler deploy --dry-run
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

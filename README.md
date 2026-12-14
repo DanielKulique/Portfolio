@@ -97,11 +97,11 @@ GitHub, LinkedIn, Lattes e o repositório do portfólio foram fornecidos pelo pr
 
 A aprovação editorial cobre somente nomes, categoria, metadados de linguagem e revisão de repositórios inspecionados. Para publicar um estudo de caso, siga os requisitos de evidência e tradução de `src/content/projects`.
 
-## Cloudflare Pages
+## Cloudflare Workers com Static Assets
 
-Preservada a configuração estática: repositório **DanielKulique/Portfolio**, branch **main**, preset **Astro**, comando **npm run build**, saída **dist**, raiz do repositório e Node **24.20.0**. Não há adapter SSR, Functions, banco, secrets ou serviço pago obrigatório.
+O [Wrangler](wrangler.jsonc) publica somente `./dist`, com as páginas 404 por idioma e os headers de segurança gerados por `npm run build`. Para validar sem publicar, execute `npm ci`, `npm run build` e `npx wrangler deploy --dry-run`. Use `npx wrangler dev --local` para conferir o roteamento.
 
-Após confirmar a origem pública, configure `SITE_URL` com a origem HTTPS e reconstrua. A configuração ativa QR codes locais em SVG para início, pesquisa e central de links em ambos os idiomas. A central oferece cópia, compartilhamento e download em SVG ou PNG. `CF_PAGES_URL` serve de fallback de metadados. [Procedimento de publicação e conferência dos QR codes](docs/DEPLOYMENT.md).
+A [configuração de deploy](docs/DEPLOYMENT.md) explica como conectar `DanielKulique/Portfolio` ao Workers Builds, selecionar `main` e definir `SITE_URL` para o domínio confirmado.
 
 ## Documentação
 

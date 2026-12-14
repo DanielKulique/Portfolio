@@ -47,6 +47,7 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.73.0",
     "vue-eslint-parser": "10.4.2",
-    "vue-tsc": "3.3.14"
+    "vue-tsc": "3.3.14",
+    "wrangler": "4.173.1"
   }
 }

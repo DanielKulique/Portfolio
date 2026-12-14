@@ -2,7 +2,7 @@
 
 ## Geração estática e responsabilidades
 
-Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Content Collections e um snapshot local de metadados públicos do GitHub. A interface Matrix mantém o framework, as versões fixadas e a configuração Cloudflare.
+Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Content Collections e um snapshot local de metadados públicos do GitHub. O Wrangler serve o conteúdo de `dist/` via Cloudflare Workers Static Assets, sem script de aplicação.
 
 - `BaseLayout`: documento semântico, idioma, SEO, Person/WebSite em JSON-LD e shell compartilhado.
 - `Hero`: nome, especialidade, disponibilidade, formação, links confirmados e o recorte local responsivo.
@@ -42,11 +42,11 @@ O Astro produz as cenas acessíveis em SVG durante o build, incluindo os caminho
 
 Os pares novos são `/projetos/` e `/en/projects/`, `/pesquisa/` e `/en/research/`, `/producoes/` e `/en/publications/`, `/links/` e `/en/links/`. A home, o laboratório e as rotas históricas `/projects/<slug>/` e `/en/projects/<slug>/` continuam disponíveis. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
 
-Com SITE_URL/CF_PAGES_URL configurado, o build emite canonical/hreflang/x-default absolutos, Open Graph com cartão por idioma, sitemap e robots. JSON-LD Person contém somente nome, formação textual e perfis confirmados; WebSite é emitido com a origem configurada. A serialização escapa `<` antes da inserção no HTML.
+Com `SITE_URL` configurada (ou `CF_PAGES_URL` em builds legados do Pages), o build emite canonical/hreflang/x-default absolutos, Open Graph com cartão por idioma, sitemap e robots. JSON-LD Person contém somente nome, formação textual e perfis confirmados; WebSite é emitido com a origem configurada. A serialização escapa `<` antes da inserção no HTML.
 
 Sem origem, o build local não inventa domínio. O CI usa a origem reservada `https://portfolio.test` apenas para exercitar SEO. Não há métricas falsas, ratings, títulos profissionais ou credenciais inventadas no dado estruturado.
 
-O 404 padrão é pt-BR; `en/404.html` atende caminhos ingleses. Astro emite inicialmente `/en/404/index.html`; `security.mjs` move esse artefato para o nome esperado pelo Pages antes de gerar hashes. O sitemap exclui os dois fallbacks. Isso segue a busca pelo 404 mais próximo no diretório, documentada pelo [Cloudflare](https://developers.cloudflare.com/pages/configuration/serving-pages/#not-found-behavior), sem mudar configurações de hospedagem.
+O 404 padrão é pt-BR; `en/404.html` atende caminhos ingleses. Astro emite inicialmente `/en/404/index.html`; `security.mjs` move esse artefato para `en/404.html` antes de gerar hashes. O sitemap exclui os dois fallbacks. Com `not_found_handling` definido como `404-page`, o [Workers procura o 404 mais próximo](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
 
 ## Interações e acessibilidade
 
@@ -65,7 +65,7 @@ A fixture HTTP aplica os headers e o fallback por idioma. Playwright usa exclusi
 - https://docs.astro.build/en/guides/content-collections/
 - https://docs.astro.build/en/guides/integrations-guide/vue/
 - https://docs.astro.build/en/guides/styling/#tailwind
-- https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/
-- https://developers.cloudflare.com/pages/configuration/serving-pages/
+- https://developers.cloudflare.com/workers/static-assets/
+- https://developers.cloudflare.com/workers/ci-cd/builds/
 
 Detalhes do experimento: ENGINEERING_LAB.md. Resultados e limites reais: VALIDATION.md.

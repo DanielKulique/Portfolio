@@ -27,7 +27,7 @@ async function walk(dir) {
     }
   }
 }
-// Astro emits nested 404 routes as directories; Pages expects a sibling 404.html.
+// Workers Static Assets serves the nearest 404.html for missing routes.
 await rename('dist/en/404/index.html', 'dist/en/404.html');
 await rmdir('dist/en/404');
 await walk('dist');
