@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-const site = process.env.SITE_URL || process.env.CF_PAGES_URL;
+import { site } from './src/data/site.mjs';
 if (site && !/^https:\/\//.test(site))
   throw new Error('SITE_URL must be an HTTPS origin');
 export default defineConfig({

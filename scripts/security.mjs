@@ -1,6 +1,7 @@
 /** Hash only generated inline code; Cloudflare enforces the same policy exercised by browser tests. */
 import { readdir, readFile, writeFile, rename, rmdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { site } from '../src/data/site.mjs';
 import { join } from 'node:path';
 const scripts = new Set();
 const styles = new Set();
@@ -36,7 +37,6 @@ await writeFile(
   'dist/_headers',
   `/*\n  Content-Security-Policy: ${policy}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: DENY\n\n/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
 );
-const site = process.env.SITE_URL || process.env.CF_PAGES_URL;
 await writeFile(
   'dist/robots.txt',
   `User-agent: *\nAllow: /\n${site ? `Sitemap: ${new URL('/sitemap-index.xml', site).href}\n` : '# Sitemap origin is added automatically after a real hosting URL is available.\n'}`,

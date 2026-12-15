@@ -1,7 +1,7 @@
 import { home, type Locale } from '../i18n';
 import { identity, identityPath } from '../i18n/identity';
+import { publicSiteOrigin } from './site.mjs';
 
-/** SITE_URL is set after verifying the canonical deployment. Preview metadata may use CF_PAGES_URL. */
 export function publicShareOrigin(value: string | undefined) {
   if (!value) return;
   const url = URL.parse(value);
@@ -20,7 +20,7 @@ export function publicShareOrigin(value: string | undefined) {
 }
 
 export function shareTargets(locale: Locale) {
-  const origin = publicShareOrigin(process.env.SITE_URL);
+  const origin = publicShareOrigin(publicSiteOrigin(process.env));
   if (!origin) return [];
   const t = identity[locale];
   const routes = [

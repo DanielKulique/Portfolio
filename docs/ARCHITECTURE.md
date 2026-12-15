@@ -11,7 +11,7 @@ Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Conten
 - `Projects` e `ProjectCard`: seleção ordenada, filtros derivados dos projetos publicados e ações de estudo/código/demonstração.
 - `ProjectsPage`: reutiliza a seleção e apresenta o catálogo por categoria. A rotina `update:github` cruza a API pública com a lista editorial de revisões e atualiza o snapshot local atomicamente.
 - `ResearchPage` integra `Publications` e `PublicationCard` com links recíprocos por ID de atividade na mesma página. Busca por título e filtros combinados de ano e modalidade são aplicados em HTML pré-renderizado.
-- `LinkHub` e `QRCode`: links autorizados compartilhados com a apresentação e o rodapé. A geração SVG ocorre no build a partir de `SITE_URL`, com conversão PNG no navegador e compartilhamento ou cópia do endereço.
+- `LinkHub` e `QRCode`: links autorizados compartilhados com a apresentação e o rodapé. A geração SVG ocorre no build a partir da origem pública de produção, com conversão PNG no navegador e compartilhamento ou cópia do endereço.
 - `ProjectEvidence`: captura original, protótipo, trecho de código ou saída real de teste com proveniência explícita. O Astro otimiza imagens locais.
 - `CaseStudy`: visão geral, problema/objetivo, contexto, contribuição, arquitetura, implementação, decisões, desafios, evidências, testes, resultados, limites, aprendizados, execução e fontes.
 - `ProfileSections`: formação, sete áreas de competências com referências explícitas e contato.
@@ -43,7 +43,7 @@ O Astro produz as cenas acessíveis em SVG durante o build, incluindo os caminho
 
 Projetos, Pesquisa e Central de links têm rotas em português e inglês. Os endereços antigos `/producoes/` e `/en/publications/` redirecionam para `/pesquisa/` e `/en/research/` com HTTP 301. Os identificadores de cada publicação foram preservados. A home, o laboratório e as rotas históricas `/projects/<slug>/` e `/en/projects/<slug>/` continuam disponíveis. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
 
-Com `SITE_URL` configurada (ou `CF_PAGES_URL` em builds legados do Pages), o build emite canonical/hreflang/x-default absolutos, Open Graph com cartão por idioma, sitemap e robots. JSON-LD Person contém somente nome, formação textual e perfis confirmados; WebSite é emitido com a origem configurada. A serialização escapa `<` antes da inserção no HTML.
+Com a origem definida em `src/data/site.mjs` (ou `CF_PAGES_URL` em builds legados do Pages), o build emite canonical/hreflang/x-default absolutos, Open Graph com cartão por idioma, sitemap e robots. JSON-LD Person contém somente nome, formação textual e perfis confirmados; WebSite é emitido com a origem configurada. A serialização escapa `<` antes da inserção no HTML.
 
 Sem origem, o build local não inventa domínio. O CI usa a origem reservada `https://portfolio.test` apenas para exercitar SEO. Não há métricas falsas, ratings, títulos profissionais ou credenciais inventadas no dado estruturado.
 

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createQrSvg } from '../src/lib/qr';
 import { publicShareOrigin } from '../src/data/share';
+import { publicSiteOrigin } from '../src/data/site.mjs';
 
 const pages = [
   ['/projetos/', '/en/projects/'],
@@ -160,6 +161,15 @@ test('public links and records are available without JavaScript', async ({
 test('QR generation requires a canonical site and provides a four-module margin', async ({
   page,
 }) => {
+  const production = { WORKERS_CI: '1', WORKERS_CI_BRANCH: 'main' };
+  expect(publicSiteOrigin(production)).toBe('https://danielkulique.me');
+  expect(
+    publicSiteOrigin({ ...production, SITE_URL: 'https://portfolio.test' }),
+  ).toBe('https://portfolio.test');
+  expect(
+    publicSiteOrigin({ ...production, WORKERS_CI_BRANCH: 'preview' }),
+  ).toBeUndefined();
+  expect(publicSiteOrigin({ WORKERS_CI_BRANCH: 'main' })).toBeUndefined();
   for (const invalid of [
     undefined,
     'https://portfolio.test',
@@ -175,11 +185,32 @@ test('QR generation requires a canonical site and provides a four-module margin'
   expect(svg).toContain('xmlns="http://www.w3.org/2000/svg"');
   expect(svg).toContain('M32,32');
   expect(createQrSvg(source + '/')).not.toEqual(svg);
-  if (!publicShareOrigin(process.env.SITE_URL)) {
+  const origin = publicShareOrigin(publicSiteOrigin(process.env));
+  if (!origin) {
     await page.goto('/links/');
     await expect(page.locator('.share-target')).toHaveCount(0);
     expect((await page.request.get('/qr/portfolio-pt-br.svg')).status()).toBe(
       404,
     );
+  } else {
+    for (const [path, targets] of [
+      ['/links/', ['/', '/pesquisa/', '/links/']],
+      ['/en/links/', ['/en/', '/en/research/', '/en/links/']],
+    ] as const) {
+      await page.goto(path);
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+        'href',
+        origin + path,
+      );
+      const qr = page.locator('.share-target');
+      await expect(qr).toHaveCount(3);
+      for (const [index, target] of targets.entries()) {
+        await expect(qr.nth(index).locator('input')).toHaveValue(
+          origin + target,
+        );
+        const src = await qr.nth(index).locator('img').getAttribute('src');
+        expect((await page.request.get(src!)).status()).toBe(200);
+      }
+    }
   }
 });

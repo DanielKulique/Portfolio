@@ -34,18 +34,18 @@ Use sempre `npm run build`. O script `scripts/security.mjs` posiciona `en/404.ht
 
 Em **Workers & Pages → Create application → GitHub**, autorize o repositório abaixo. Para um Worker existente, use **Settings → Build → Connect**. Consulte a [integração Git](https://developers.cloudflare.com/workers/ci-cd/builds/) e os [campos de configuração](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/).
 
-| Campo                         | Valor                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------ |
-| Repository                    | `DanielKulique/Portfolio`                                                      |
-| Worker name                   | `portfolio`                                                                    |
-| Production branch             | `main`                                                                         |
-| Root directory                | `/` (raiz do repositório)                                                      |
-| Build command                 | `npm run build`                                                                |
-| Deploy command                | `npx wrangler deploy`                                                          |
-| Preview builds                | Desativado para publicar somente a produção                                    |
-| Build API token               | Geração automática pelo painel                                                 |
-| Build variable `NODE_VERSION` | `24.20.0`                                                                      |
-| Build variable `SITE_URL`     | Origem HTTPS confirmada, sem barra final. Deixe ausente enquanto desconhecida. |
+| Campo                         | Valor                                                                |
+| ----------------------------- | -------------------------------------------------------------------- |
+| Repository                    | `DanielKulique/Portfolio`                                            |
+| Worker name                   | `portfolio`                                                          |
+| Production branch             | `main`                                                               |
+| Root directory                | `/` (raiz do repositório)                                            |
+| Build command                 | `npm run build`                                                      |
+| Deploy command                | `npx wrangler deploy`                                                |
+| Preview builds                | Desativado para publicar somente a produção                          |
+| Build API token               | Geração automática pelo painel                                       |
+| Build variable `NODE_VERSION` | `24.20.0`                                                            |
+| Build variable `SITE_URL`     | Opcional. Substitui a origem de produção. Use HTTPS sem barra final. |
 
 Mantenha a [instalação automática de dependências](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/) ativa, incluindo as de desenvolvimento. O diretório de assets é `./dist` e a data de compatibilidade é `2026-12-14`. Ambos já estão no Wrangler. O fluxo de Workers dispensa o preset e o campo de saída do Pages.
 
@@ -57,7 +57,7 @@ Mantenha a [instalação automática de dependências](https://developers.cloudf
 2. Quando tiver uma zona ativa na Cloudflare, selecione **Settings → Domains & Routes → Add → Custom Domain** e informe o nome do host, sem protocolo. A confirmação dessa ação cria registros DNS e emite o certificado. O repositório deixa a escolha e a ativação do [domínio personalizado](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) a cargo do proprietário.
 3. Após confirmar o HTTPS, atualize `SITE_URL` com a nova origem e execute um novo build de produção. Confira os endereços do sitemap, os links alternativos e os QR codes em `/links/` e `/en/links/`. Use sempre a origem estável, inclusive se ativar prévias no futuro.
 
-Sem origem configurada, o site funciona com links internos e omite metadados absolutos, sitemap e QR codes. O fallback legado `CF_PAGES_URL` atende builds do Pages e não é necessário no Workers. Somente `SITE_URL` habilita QR codes para uma origem pública válida.
+Em Workers Builds, a branch `main` usa `https://danielkulique.me` por padrão. A decisão depende das [variáveis do Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#default-variables) `WORKERS_CI=1` e `WORKERS_CI_BRANCH=main`. A variável `SITE_URL` tem prioridade. Builds locais e de outras branches sem origem configurada omitem metadados absolutos, sitemap e QR codes. O fallback legado `CF_PAGES_URL` fornece apenas a origem para os metadados e o sitemap.
 
 ## Plano gratuito e reversão
 
