@@ -5,7 +5,6 @@ import { publicShareOrigin } from '../src/data/share';
 const pages = [
   ['/projetos/', '/en/projects/'],
   ['/pesquisa/', '/en/research/'],
-  ['/producoes/', '/en/publications/'],
   ['/links/', '/en/links/'],
 ] as const;
 
@@ -54,7 +53,12 @@ test('identity routes are paired and project discovery preserves the selected st
 test('publications combine year, type and accent-insensitive title search', async ({
   page,
 }) => {
-  await page.goto('/producoes/');
+  await page.goto('/pesquisa/');
+  await expect(page.locator('header [data-section=publications]')).toHaveCount(
+    0,
+  );
+  await page.locator('a[href="#publications"]').click();
+  await expect(page.locator('#publications-heading')).toBeInViewport();
   const entries = page.locator('.publication-card:visible');
   const search = page.getByRole('searchbox', { name: 'Buscar por título' });
   const year = page.getByRole('combobox', { name: 'Ano' });
@@ -76,13 +80,26 @@ test('publications combine year, type and accent-insensitive title search', asyn
     .getByRole('link', { name: 'Extensão em integridade acadêmica' })
     .click();
   await expect(page).toHaveURL('/pesquisa/#integridade-academica');
-  await page
-    .getByRole('link', { name: 'Ver registro da produção (SEI 2025)' })
-    .click();
-  await expect(page).toHaveURL('/producoes/#sei-2025');
+  await search.fill('inexistente');
+  await expect(entries).toHaveCount(0);
+  await page.getByRole('link', { name: 'Ver publicação (SEI 2025)' }).click();
+  await expect(page).toHaveURL('/pesquisa/#sei-2025');
+  await expect(page.locator('#sei-2025')).toBeInViewport();
+  await expect(search).toHaveValue('');
   await page.getByRole('link', { name: /Read in English/ }).click();
-  await expect(page).toHaveURL('/en/publications/#sei-2025');
+  await expect(page).toHaveURL('/en/research/#sei-2025');
   await expect(page.locator('#sei-2025')).toContainText('Extended abstract');
+  for (const [legacy, current] of [
+    ['/producoes/', '/pesquisa/'],
+    ['/en/publications/', '/en/research/'],
+  ] as const) {
+    const response = await page.request.get(legacy, { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers().location).toBe(current);
+    await page.goto(legacy + '#sei-2025');
+    await expect(page).toHaveURL(current + '#sei-2025');
+    await expect(page.locator('#sei-2025')).toBeInViewport();
+  }
 });
 
 test('public links and records are available without JavaScript', async ({
@@ -91,13 +108,15 @@ test('public links and records are available without JavaScript', async ({
   baseURL,
   viewport,
 }) => {
-  if (viewport && viewport.width <= 800) {
+  if (viewport && viewport.width <= 740) {
     await page.route('**/_astro/*.js', (route) => route.abort());
     await page.goto('/links/');
     await expect(page.locator('#navigation')).toBeHidden();
-    await expect(
-      page.getByRole('button', { name: 'Abrir navegação' }),
-    ).toBeVisible();
+    const menu = page.locator('.directory summary');
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveAccessibleName('Abrir navegação');
+    await menu.press('Enter');
+    await expect(page.locator('.directory a[href="/pesquisa/"]')).toBeVisible();
   }
 
   const context = await browser.newContext({
@@ -118,20 +137,21 @@ test('public links and records are available without JavaScript', async ({
       ['Lattes', 'https://busca-cv-lattes.cnpq.br/curriculo/4536757554113912'],
       ['Código do portfólio', 'https://github.com/DanielKulique/Portfolio'],
     ]) {
-      await expect(hub.getByRole('link', { name: label })).toHaveAttribute(
-        'href',
-        href,
-      );
-      await expect(
-        page.locator('footer').getByRole('link', { name: label }),
-      ).toHaveAttribute('href', href);
+      const link = hub.getByRole('link', { name: label });
+      await expect(link).toHaveAttribute('href', href);
+      await expect(link).toHaveAccessibleName(new RegExp(`^${label} .+`));
+    }
+    await expect(page.locator('footer a[href^="https:"]')).toHaveCount(0);
+    if (await page.locator('#navigation').isHidden()) {
+      await page.locator('.directory summary').click();
     }
     await page
-      .locator('#navigation')
-      .getByRole('link', { name: 'Produções' })
+      .locator('.dk-status')
+      .getByRole('link', { name: 'Pesquisa' })
       .click();
     await expect(page.locator('.publication-card:visible')).toHaveCount(2);
     await expect(page.getByRole('searchbox')).toBeHidden();
+    await expect(page.locator('footer .professional-links a')).toHaveCount(4);
   } finally {
     await context.close();
   }

@@ -1,150 +1,43 @@
 ---
-/** Shared accessible navigation, language pairing and persisted theme control. */
-import { Menu, Sun, Moon, SquareTerminal, ArrowUpRight } from '@lucide/astro';
 import { copy, home, type Locale } from '../../i18n';
-import { identity, identityPath, type IdentityPage } from '../../i18n/identity';
+import { desktop } from '../../i18n/desktop';
 import { matrix } from '../../i18n/matrix';
-interface Props {
-  locale: Locale;
-  alternate: string;
-}
-const { locale, alternate } = Astro.props;
-const t = copy[locale];
-const links: IdentityPage[] = ['projects', 'research', 'publications', 'links'];
-const pathname = Astro.url.pathname;
+import Icon from '../home/Icon.astro';
+import SiteLogo from '../ui/SiteLogo.astro';
+const { locale } = Astro.props as { locale: Locale };
+const t = desktop[locale];
+const base = home(locale);
+const onHome = Astro.url.pathname === base;
+const links = [
+  ['', t.home],
+  ['projects', copy[locale].projects],
+  ['about', t.about],
+  ['contact', copy[locale].contact],
+] as const;
 ---
 
-<header class="site-header">
-  <div class="shell header-inner">
-    <a
-      class="brand"
-      href={home(locale)}
-      aria-label={`danielkulique — ${locale === 'en' ? 'Home' : 'Início'}`}
-    >
-      <span class="prompt-mark" aria-hidden="true">
-        &gt;_
-      </span>
-      danielkulique
-    </a>
-    <nav
-      id="navigation"
-      aria-label={locale === 'en' ? 'Main navigation' : 'Navegação principal'}
-    >
-      {links.map((page) => {
-        const href = identityPath(page, locale);
-        return (
-          <a
-            href={href}
-            data-section={page}
-            aria-current={pathname === href ? 'page' : undefined}
-          >
-            {identity[locale][page]}
-          </a>
-        );
-      })}
+<header class="dk dk-header site-header">
+  <SiteLogo locale={locale} desktop={onHome} />
+  <nav aria-label={matrix[locale].navigation}>
+    {links.map(([id, label]) => (
       <a
-        data-section="engineering"
-        href={`${home(locale)}lab/`}
-        aria-current={pathname === home(locale) + 'lab/' ? 'page' : undefined}
+        data-open={onHome ? id : undefined}
+        href={id ? (onHome ? '' : base) + '#' + id : base}
+        aria-current={onHome && !id ? 'location' : undefined}
       >
-        {matrix[locale].lab}
+        {label}
       </a>
-      <a
-        class="nav-contact"
-        data-section="contact"
-        href={`${home(locale)}#contact`}
-      >
-        {t.contact} <ArrowUpRight aria-hidden="true" size={17} />
-      </a>
-    </nav>
-    <div class="header-actions">
-      <a
-        class="language"
-        href={alternate}
-        lang={locale === 'en' ? 'pt-BR' : 'en'}
-        aria-label={`${locale === 'en' ? 'PT' : 'EN'} — ${t.language}`}
-      >
-        {locale === 'en' ? 'PT' : 'EN'}
-      </a>
-      <span class="action-divider" aria-hidden="true"></span>
-      <button
-        class="icon-button theme-toggle"
-        aria-label={t.theme}
-        title={t.theme}
-      >
-        <Sun class="sun" size={19} aria-hidden="true" />
-        <Moon class="moon" size={19} aria-hidden="true" />
-      </button>
-      <button
-        class="icon-button console-trigger"
-        type="button"
-        data-terminal-open
-        aria-label={matrix[locale].terminal}
-        title={matrix[locale].terminal}
-        aria-haspopup="dialog"
-        aria-controls="terminal"
-      >
-        <SquareTerminal size={21} aria-hidden="true" />
-      </button>
-      <button
-        class="icon-button mobile-toggle"
-        aria-label={t.menu}
-        aria-expanded="false"
-        aria-controls="navigation"
-      >
-        <Menu size={22} aria-hidden="true" />
-      </button>
-    </div>
+    ))}
+  </nav>
+  <div class="tools">
+    <button type="button" data-sound aria-pressed="false">
+      <Icon name="mute" />
+      <Icon name="sound" />
+      {t.sound}
+    </button>
+    <button type="button" data-crt aria-label={t.crt} aria-pressed="true">
+      <Icon name="crt" />
+      CRT
+    </button>
   </div>
 </header>
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>('.mobile-toggle');
-  const nav = document.querySelector<HTMLElement>('#navigation');
-  function closeMenu() {
-    toggle?.setAttribute('aria-expanded', 'false');
-    nav?.classList.remove('open');
-  }
-  toggle?.addEventListener('click', () => {
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
-    nav?.classList.toggle('open', !expanded);
-    if (!expanded) nav?.querySelector('a')?.focus();
-  });
-  nav
-    ?.querySelectorAll('a')
-    .forEach((link) => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', (event) => {
-    if (
-      event.key === 'Escape' &&
-      toggle?.getAttribute('aria-expanded') === 'true'
-    ) {
-      closeMenu();
-      toggle.focus();
-    }
-  });
-  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-    const next =
-      document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* Storage may be disabled; the current page still works. */
-    }
-  });
-  document
-    .querySelector('.header-inner')
-    ?.addEventListener('focusout', (event) => {
-      if (
-        event instanceof FocusEvent &&
-        event.relatedTarget instanceof Node &&
-        !nav?.contains(event.relatedTarget) &&
-        event.relatedTarget !== toggle
-      )
-        closeMenu();
-    });
-  const alternate = document.querySelector<HTMLAnchorElement>('.language');
-  alternate?.addEventListener('click', () => {
-    if (window.location.hash) alternate.hash = window.location.hash;
-  });
-</script>

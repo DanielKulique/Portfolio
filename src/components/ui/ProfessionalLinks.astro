@@ -3,6 +3,8 @@ import {
   GitFork,
   Mail,
   ExternalLink,
+  ArrowUpRight,
+  BriefcaseBusiness,
   FileText,
   CodeXml,
   GraduationCap,
@@ -13,14 +15,15 @@ import { identity } from '../../i18n/identity';
 
 interface Props {
   locale: Locale;
-  variant?: 'default' | 'footer' | 'hub' | 'hero';
+  variant?: 'default' | 'footer' | 'hub';
 }
 const { locale, variant = 'default' } = Astro.props;
 const t = identity[locale];
+const hub = variant === 'hub';
 const icons = {
   github: GitFork,
   email: Mail,
-  linkedin: ExternalLink,
+  linkedin: hub ? BriefcaseBusiness : ExternalLink,
   lattes: GraduationCap,
   portfolio: CodeXml,
 };
@@ -34,19 +37,31 @@ const icons = {
     </a>
   )}
   {profile.links
-    .filter(
-      (link) =>
-        link.authorized && (variant !== 'hero' || link.kind !== 'github'),
-    )
+    .filter((link) => link.authorized)
     .map((link) => {
       const Icon = icons[link.kind];
+      const title =
+        link.kind === 'portfolio' ? t.portfolioRepository : link.label;
+      if (hub)
+        return (
+          <a class="hub-link" href={link.href}>
+            <span class="hub-icon">
+              <Icon size={23} aria-hidden="true" />
+            </span>
+            <span class="hub-label">
+              <strong>{title}</strong>
+              <span>{t.linkDescriptions[link.kind]}</span>
+            </span>
+            <ArrowUpRight size={21} aria-hidden="true" />
+          </a>
+        );
       return (
         <a
           class={variant === 'footer' ? 'footer-source' : 'text-link'}
           href={link.href}
         >
           <Icon size={18} aria-hidden="true" />
-          {link.kind === 'portfolio' ? t.portfolioRepository : link.label}
+          {title}
         </a>
       );
     })}

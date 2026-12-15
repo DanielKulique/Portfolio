@@ -21,7 +21,6 @@
   --meta: clamp(0.8125rem, 1vw, 0.9rem);
   --speed: 180ms;
   --enter: 480ms;
-  --blink: 1.35s;
   --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 :root[data-theme='light'] {

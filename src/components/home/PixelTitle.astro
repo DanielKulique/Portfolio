@@ -1,0 +1,41 @@
+---
+import { profile } from '../../data/profile';
+
+// Build the bitmap at compile time. Each row is a bit mask of lit pixels.
+const glyphs: Record<string, number[]> = {
+  D: [126, 127, 99, 99, 99, 99, 99, 127, 126],
+  a: [0, 0, 62, 63, 3, 63, 99, 127, 59],
+  n: [0, 0, 110, 127, 99, 99, 99, 99, 99],
+  i: [3, 0, 3, 3, 3, 3, 3, 3, 3],
+  e: [0, 0, 62, 127, 99, 127, 96, 127, 62],
+  l: [3, 3, 3, 3, 3, 3, 3, 3, 3],
+  K: [99, 103, 110, 124, 120, 124, 110, 103, 99],
+  u: [0, 0, 99, 99, 99, 99, 99, 127, 59],
+  q: [0, 0, 59, 127, 99, 99, 99, 127, 59, 3, 3],
+};
+function line(word: string, y: number) {
+  let x = 0,
+    path = '';
+  for (const letter of word) {
+    const width = 'il'.includes(letter) ? 2 : 7;
+    glyphs[letter]!.forEach((bits, row) => {
+      for (let k = 0; k < width; k++) {
+        if (bits & (1 << k))
+          path += 'M' + (x + width - 1 - k) + ' ' + (row + y) + 'h1v1h-1z';
+      }
+    });
+    x += width + 1;
+  }
+  return path;
+}
+const [first, last] = profile.name.split(' ');
+---
+
+<h1>
+  <span class="sr-only">{profile.name}</span>
+  <svg viewBox="0 0 55 21" aria-hidden="true">
+    <path fill="var(--title)" d={line(first!, 0)} />
+    <path fill="var(--g)" d={line(last!, 10)} />
+    <path class="blink" fill="var(--g)" d="M47 17h7v2h-7z" />
+  </svg>
+</h1>

@@ -4,13 +4,11 @@ const segments = {
   'pt-BR': {
     projects: 'projetos',
     research: 'pesquisa',
-    publications: 'producoes',
     links: 'links',
   },
   en: {
     projects: 'projects',
     research: 'research',
-    publications: 'publications',
     links: 'links',
   },
 };
@@ -44,8 +42,8 @@ export const identity = {
     areas: 'Áreas de investigação',
     methodology: 'Metodologia',
     findings: 'Resultados e limites',
-    relatedPublication: 'Ver registro da produção',
-    publications: 'Produções',
+    relatedPublication: 'Ver publicação',
+    publications: 'Publicações',
     publicationsIntro:
       'Trabalhos em anais de eventos, organizados por ano, modalidade e área temática.',
     year: 'Ano',
@@ -55,14 +53,21 @@ export const identity = {
     relatedProject: 'Projeto relacionado',
     all: 'Todos',
     search: 'Buscar por título',
-    found: 'Produções encontradas',
-    empty: 'Nenhuma produção corresponde à busca e aos filtros.',
+    found: 'Publicações encontradas',
+    empty: 'Nenhuma publicação corresponde à busca e aos filtros.',
     original: 'Ver nos anais',
     types: { abstract: 'Resumo', 'expanded-abstract': 'Resumo expandido' },
     links: 'Links',
     linkHub: 'Central de links',
     linkHubIntro:
       'Perfis profissionais, currículo acadêmico e código do portfólio.',
+    linkDescriptions: {
+      linkedin: 'Trajetória e contato',
+      github: 'Repositórios e contribuições',
+      lattes: 'Currículo acadêmico no CNPq',
+      portfolio: 'Repositório deste site',
+      email: 'Contato por e-mail',
+    },
     portfolioRepository: 'Código do portfólio',
     home: 'Portfólio principal',
     resume: 'Baixar currículo',
@@ -119,6 +124,13 @@ export const identity = {
     linkHub: 'Link hub',
     linkHubIntro:
       'Professional profiles, academic CV and portfolio source code.',
+    linkDescriptions: {
+      linkedin: 'Experience and contact',
+      github: 'Repositories and contributions',
+      lattes: 'Academic CV on the CNPq platform',
+      portfolio: 'This site’s GitHub repository',
+      email: 'Get in touch by email',
+    },
     portfolioRepository: 'Portfolio source',
     home: 'Main portfolio',
     resume: 'Download résumé',

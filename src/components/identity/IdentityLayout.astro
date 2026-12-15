@@ -19,10 +19,12 @@ const alternate = identityPath(page, locale === 'en' ? 'pt-BR' : 'en');
   title={`${title} · Daniel Kulique`}
   description={description}
 >
-  <div class="shell directory-intro">
-    <h1>{title}</h1>
-    <p>{description}</p>
-    <slot name="intro-action" />
-  </div>
+  <slot name="intro">
+    <div class="shell directory-intro">
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <slot name="intro-action" />
+    </div>
+  </slot>
   <slot />
 </BaseLayout>

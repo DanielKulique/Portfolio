@@ -28,23 +28,41 @@ test('professional identity and earlier project discovery', async ({
   await page.goto('/');
   await ready(page);
   await expect(page.locator('h1')).toHaveText('Daniel Kulique');
-  await expect(page.locator('.cursor')).toBeVisible();
-  await expect(page.locator('.hero-description')).toContainText(
+  await expect(page.locator('h1 .blink')).toBeVisible();
+  await expect(page.locator('.intro p')).toContainText(
     'Ciência da Computação na UTFPR',
   );
-  await expect(page.locator('#about')).toContainText('engenharia de software');
-  await expect(page.locator('.availability')).toContainText('estágio');
-  await expect(page.locator('.hero-specialty')).toContainText(
-    'Back-end, sistemas e IA aplicada.',
+  await expect(page.locator('#profile')).toContainText(
+    'engenharia de software',
   );
-  const hero = await page.locator('.hero').boundingBox();
-  expect(hero!.height).toBeLessThan(720);
+  await expect(page.locator('#profile')).toContainText('estágio');
+  await expect(page.locator('#profile img')).toHaveCount(0);
+  await expect(page.locator('.other-studies a:visible')).toHaveCount(2);
+  expect(
+    await page
+      .locator('.other-studies a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+  ).toEqual(slugs.slice(selected.length).map((slug) => `/projects/${slug}/`));
   await expect(page.locator('.project-card')).toHaveCount(6);
   const links = page.locator('.project-card .study-link');
   expect(
     await links.evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
   ).toEqual(selected.map((slug) => `/projects/${slug}/`));
-  await expect(page.locator('.project-grid .featured-project')).toHaveCount(2);
+  await expect(page.locator('#projects-title')).toHaveText(
+    'Principais projetos',
+  );
+  await expect(page.locator('.project-card:visible')).toHaveCount(6);
+  await expect(page.locator('.project-pager')).toHaveCount(0);
+  const rows = await page
+    .locator('.project-card')
+    .evaluateAll((cards) =>
+      cards.map((card) => card.getBoundingClientRect().toJSON()),
+    );
+  for (const [index, row] of rows.entries()) {
+    expect(row.left).toBe(rows[0].left);
+    expect(row.width).toBe(rows[0].width);
+    if (index) expect(row.top).toBeGreaterThanOrEqual(rows[index - 1].bottom);
+  }
   await expect(
     page.locator(
       '.project-grid :is(pre,img,.project-contribution,.project-subtitle)',
@@ -56,22 +74,34 @@ test('every published category filters correctly and code links are public', asy
   page,
 }) => {
   await page.goto('/');
-  for (const [name, count] of [
-    ['Back-end', 2],
-    ['Inteligência artificial', 1],
-    ['Pesquisa', 1],
-    ['Desenvolvimento de sistemas', 4],
-    ['Jogos', 2],
-    ['Automação', 1],
-    ['Processamento de dados', 1],
+  const select = page.locator('.project-filter-select');
+  const active = page.locator('.project-card:visible');
+  for (const [category, indices] of [
+    ['backend', [0, 4]],
+    ['ai', [2]],
+    ['research', [5]],
+    ['systems', [2, 3, 4, 5]],
+    ['games', [1, 5]],
+    ['automation', [0]],
+    ['data', [1]],
+    ['all', [0, 1, 2, 3, 4, 5]],
   ] as const) {
-    const button = page.getByRole('button', { name, exact: true });
-    await button.click();
+    const button = page.locator(`[data-filter="${category}"]`);
+    if (await select.isVisible()) await select.selectOption(category);
+    else await button.click();
     await expect(button).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.project-card:visible')).toHaveCount(count);
+    await expect(select).toHaveValue(category);
+    await expect(page.locator('.filter-count')).toHaveText(
+      `${indices.length} ${indices.length === 1 ? 'projeto' : 'projetos'}`,
+    );
+    await expect(active).toHaveCount(indices.length);
+    const hrefs = await active
+      .locator('.study-link')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(hrefs).toEqual(
+      indices.map((index) => `/projects/${selected[index]}/`),
+    );
   }
-  await page.getByRole('button', { name: /Todos/ }).click();
-  await expect(page.locator('.project-card:visible')).toHaveCount(6);
   for (const link of await page.locator('.card-bottom a[href^="https:"]').all())
     expect(await link.getAttribute('href')).toMatch(
       /^https:\/\/github.com\/DanielKulique\//,
@@ -81,10 +111,11 @@ test('theme persists, storage denial is handled and primary remains active', asy
   page,
 }) => {
   await page.goto('/');
+  await page.locator('.directory summary').click();
   await page.getByRole('button', { name: 'Alternar tema' }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  const style = await page.locator('.hero .primary').evaluate((el) => ({
+  const style = await page.locator('.intro .primary').evaluate((el) => ({
     opacity: getComputedStyle(el).opacity,
     background: getComputedStyle(el).backgroundColor,
   }));
@@ -98,6 +129,7 @@ test('theme persists, storage denial is handled and primary remains active', asy
     }),
   );
   await page.reload();
+  await page.locator('.directory summary').click();
   await page.getByRole('button', { name: 'Alternar tema' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
@@ -130,27 +162,28 @@ test('skip link, keyboard menu and authorized contact configuration', async ({
   );
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
-  const toggle = page.getByRole('button', { name: 'Abrir navegação' });
-  if (await toggle.isVisible()) {
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await page.keyboard.press('Escape');
-    await expect(toggle).toBeFocused();
-    await toggle.click();
-  }
+  const menu = page.locator('.directory');
+  const toggle = menu.locator('summary');
+  await toggle.press('Enter');
+  await expect(menu).toHaveJSProperty('open', true);
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveJSProperty('open', false);
+  await expect(toggle).toBeFocused();
   await page
-    .locator('#navigation')
+    .locator('.dk-header nav')
     .getByRole('link', { name: 'Contato', exact: true })
     .click();
   await expect(page).toHaveURL(/#contact/);
   await expect(
-    page.locator('#contact a').filter({ hasText: 'LinkedIn' }),
+    page
+      .locator('.stage:not(.snapshot) [data-panel=contact] a')
+      .filter({ hasText: 'LinkedIn' }),
   ).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/daniel-kulique-dos-passos-36a80425a/',
   );
   await expect(
-    page.locator('.hero a').filter({ hasText: 'LinkedIn' }),
+    page.locator('#contact a').filter({ hasText: 'LinkedIn' }),
   ).toHaveCount(1);
   await expect(page.locator('a[href^="mailto:"],a[download]')).toHaveCount(0);
 });
@@ -312,17 +345,17 @@ test('WCAG AA and horizontal overflow after fonts load in both themes', async ({
         prefix,
         `${prefix}lab/`,
         ...(prefix === '/en/'
-          ? [
-              '/en/projects/',
-              '/en/research/',
-              '/en/publications/',
-              '/en/links/',
-            ]
-          : ['/projetos/', '/pesquisa/', '/producoes/', '/links/']),
+          ? ['/en/projects/', '/en/research/', '/en/links/']
+          : ['/projetos/', '/pesquisa/', '/links/']),
         ...slugs.map((slug) => `${prefix}projects/${slug}/`),
       ]) {
         await page.goto(route);
         await ready(page);
+        for (const region of ['header', '.site-footer']) {
+          const logo = page.locator(`${region} a.logo`);
+          await expect(logo).toHaveAttribute('href', prefix);
+          await expect(logo.locator('.atom .electron')).toHaveCount(3);
+        }
         if (route.endsWith('lab/')) {
           await page.emulateMedia({ reducedMotion: 'reduce' });
           await page

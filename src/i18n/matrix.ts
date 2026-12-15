@@ -1,11 +1,11 @@
 export const matrix = {
   'pt-BR': {
-    profile: 'perfil',
     specialty: 'Back-end, sistemas e IA aplicada.',
     bio: 'Estudante de Ciência da Computação na UTFPR. Desenvolvo sistemas e APIs e pesquiso como detectar similaridade entre textos em tempo real.',
-    available: 'Disponível para estágio e oportunidades júnior.',
     projects: 'Ver projetos',
-    selection: 'Projetos selecionados',
+    selection: 'Principais projetos',
+    allAreas: 'Todas as áreas',
+    project: 'projeto',
     research: 'Similaridade textual e IA',
     researchBody:
       'Na iniciação científica na UTFPR, estudo como recuperar trechos semelhantes e distinguir possíveis reutilizações de textos que apenas tratam do mesmo tema. O objetivo é ajudar na revisão humana.',
@@ -34,12 +34,12 @@ export const matrix = {
     links: 'Perfis públicos',
   },
   en: {
-    profile: 'profile',
     specialty: 'Back-end, systems and applied AI.',
     bio: 'Computer Science student at UTFPR. I build systems and APIs and research how to detect text similarity in real time.',
-    available: 'Open to internships and junior opportunities.',
     projects: 'View projects',
-    selection: 'Selected projects',
+    selection: 'Featured projects',
+    allAreas: 'All areas',
+    project: 'project',
     research: 'Text similarity and AI',
     researchBody:
       'In my undergraduate research at UTFPR, I study how to retrieve similar passages and distinguish possible text reuse from writing on the same topic. The goal is to support human review.',

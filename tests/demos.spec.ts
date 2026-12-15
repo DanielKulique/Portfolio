@@ -16,6 +16,7 @@ test('visible scenes animate, pause, restart and stop outside the viewport', asy
   await page.goto('/');
   const demos = page.locator('.project-demo');
   await expect(demos).toHaveCount(6);
+  await expect(page.locator('.project-demo:visible')).toHaveCount(6);
   for (const demo of await demos.all()) {
     await center(demo);
     await expect(demo).toHaveAttribute('data-running', 'true');
@@ -46,7 +47,9 @@ test('visible scenes animate, pause, restart and stop outside the viewport', asy
   await expect(demos.last()).not.toBeInViewport();
   await expect(page.locator('[data-demo][data-running="true"]')).toHaveCount(0);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await page.locator('.motion-switch').click();
+  await page.locator('.directory summary').click();
+  await page.locator('[data-motion-toggle]').click();
+  await page.keyboard.press('Escape');
   await center(demos.first());
   await expect(demos.first()).toHaveAttribute('data-running', 'false');
   await expect(demos.first().locator('.demo-motion')).toHaveAccessibleName(
@@ -60,8 +63,10 @@ test('manual steps and grayscale work with reduced motion on the English catalog
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/en/projects/');
+  await expect(page.locator('#projects-title')).toHaveText('Featured projects');
   const demos = page.locator('[data-demo]');
   await expect(demos).toHaveCount(6);
+  await expect(page.locator('.project-demo:visible')).toHaveCount(6);
   for (const demo of await demos.all()) {
     await center(demo);
     await expect(demo).toHaveAttribute('data-running', 'false');
@@ -86,6 +91,8 @@ test('manual steps and grayscale work with reduced motion on the English catalog
   await expect(colors.locator('.demo-art')).toHaveCSS('filter', 'grayscale(1)');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(colors).toHaveAttribute('data-running', 'true');
-  await page.locator('[data-filter="backend"]').click();
+  const backend = page.locator('[data-filter="backend"]');
+  if (await backend.isVisible()) await backend.click();
+  else await page.locator('.project-filter-select').selectOption('backend');
   await expect(colors).toHaveAttribute('data-running', 'false');
 });

@@ -1,0 +1,66 @@
+---
+import { getImage } from 'astro:assets';
+import touch from '../../assets/images/touch.png';
+import { copy, type Locale } from '../../i18n';
+import { desktop } from '../../i18n/desktop';
+import { matrix } from '../../i18n/matrix';
+import Icon from './Icon.astro';
+import PixelTitle from './PixelTitle.astro';
+import Window from './Window.astro';
+import '../../styles/desktop.css';
+const { locale } = Astro.props as { locale: Locale };
+const t = desktop[locale];
+const art = await getImage({ src: touch, format: 'avif', quality: 96 });
+---
+
+<div class="dk stage">
+  <div class="intro">
+    <div class="prompt">
+      <b>&gt;</b>
+      <span lang="en">Hello, world!</span>
+    </div>
+    <PixelTitle />
+    <p>
+      <strong>{t.developer}</strong> {t.study} <br />
+      {t.course}
+    </p>
+    <div class="row">
+      <a class="action primary" href="#projects" data-open="projects">
+        <Icon name="folder" />
+        {matrix[locale].projects}
+      </a>
+      <a class="action" href="#about" data-open="about">
+        <Icon name="person" />
+        {t.about}
+      </a>
+    </div>
+  </div>
+  <div class="art">
+    <div class="pic">
+      <picture>
+        <source srcset={art.src} type="image/avif" />
+        <img
+          src={touch.src}
+          width={touch.width}
+          height={touch.height}
+          alt=""
+          fetchpriority="high"
+        />
+      </picture>
+      <a
+        class="orb"
+        href="#projects"
+        data-open="projects"
+        aria-label={copy[locale].explore}
+        title={copy[locale].explore}
+      >
+        <span aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+  <Window locale={locale} />
+</div>
+<script>
+  import { mountDesktop } from '../../lib/desktop';
+  mountDesktop();
+</script>

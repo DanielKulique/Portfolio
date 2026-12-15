@@ -1,0 +1,374 @@
+/* DK.ME stays independent of the typography and controls of the full portfolio. */
+.dk {
+  --g: #9bff69;
+  --line: #28312b;
+  --screen: #060907;
+  --paper: #0a100d;
+  --ink: #f1f5ed;
+  --title: #f3f5ed;
+  --body: #c2c9c2;
+  --bright: white;
+  --key: #071004;
+  --button: #080c09;
+  --hover: #c1ff9e;
+  --muted: #b1bcb2;
+  --dim: #030604dc;
+  --outline: #80b673;
+  --glow: #122016;
+  font:
+    16px 'Courier New',
+    monospace;
+  color: var(--ink);
+  background: var(--screen);
+  -webkit-font-smoothing: auto;
+}
+[data-theme='light'] .dk {
+  --g: var(--accent);
+  --line: var(--border);
+  --screen: var(--background);
+  --paper: var(--surface);
+  --ink: var(--text-primary);
+  --title: var(--text-primary);
+  --body: var(--text-secondary);
+  --bright: var(--text-primary);
+  --key: white;
+  --button: var(--surface);
+  --hover: var(--accent-hover);
+  --muted: var(--text-muted);
+  --dim: #e0f2e7df;
+  --outline: var(--border-active);
+  --glow: #cde8d2;
+}
+.dk :is(button, a:where(:not(.logo)), summary) {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.dk :is(button, a, summary):is(:hover, :focus-visible) {
+  color: var(--g);
+}
+.dk :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--g);
+  outline-offset: 4px;
+}
+.dk svg {
+  vertical-align: middle;
+}
+.dk-header,
+.dk-status,
+.dk :is(nav, .row, .tools, .action, .bar, .clock, .extras) {
+  display: flex;
+  align-items: center;
+}
+.dk-header,
+.dk-status {
+  justify-content: space-between;
+  padding: 0 var(--bar-gutter);
+  z-index: 2;
+}
+.dk-header {
+  position: sticky;
+  top: 0;
+  height: var(--top-bar);
+  border-bottom: 1px solid var(--line);
+}
+.dk :is(.prompt, [aria-current], .tools [aria-pressed='true']) {
+  color: var(--g);
+}
+.dk-header nav {
+  gap: clamp(24px, 3.5vw, 65px);
+  font-size: 15px;
+}
+.dk-header nav a {
+  position: relative;
+  padding: 15px 0;
+}
+.dk-header nav [aria-current]::before,
+#navigation [aria-current]::before {
+  content: '[';
+  position: absolute;
+  left: -14px;
+}
+.dk-header nav [aria-current]::after,
+#navigation [aria-current]::after {
+  content: ']';
+  position: absolute;
+  right: -14px;
+}
+.dk .tools {
+  gap: 22px;
+}
+.dk .tools button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.dk .tools button + button {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.dk [aria-pressed='true'] .mute,
+.dk [aria-pressed='false'] .sound,
+:root:not([data-js]) .dk :is(.tools, .preferences, .clock) {
+  display: none;
+}
+.dk-status {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--bottom-bar);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.dk-status .row {
+  gap: 12px;
+}
+.dk kbd {
+  font: 13px monospace;
+  border: 1px solid #485149;
+  border-radius: 4px;
+  padding: 3px 7px;
+  color: var(--ink);
+}
+.dk > .clock {
+  gap: 10px;
+}
+.crt::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0px 2px, #0002 2px 3px);
+  z-index: 8;
+}
+[data-theme='light'] .crt::after {
+  opacity: 0.32;
+}
+.dk .extras {
+  position: relative;
+  gap: 6px;
+}
+.dk .extras :is(summary, .language, button) {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+}
+.dk .extras summary::-webkit-details-marker {
+  display: none;
+}
+.dk .directory[open] summary {
+  color: var(--g);
+}
+.dk .shortcuts {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: max-content;
+  min-width: 215px;
+  max-width: 90vw;
+  max-height: calc(100dvh - var(--bottom-bar) - 14px);
+  overflow: auto;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--outline);
+  color: var(--ink);
+  box-shadow: 6px 7px #0008;
+}
+.dk .shortcuts a {
+  display: block;
+  padding: 11px 14px;
+}
+.dk .preferences {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 6px;
+  justify-content: space-evenly;
+}
+.dk .preferences :focus-visible,
+.dk .shortcuts a:focus-visible {
+  outline-offset: -2px;
+}
+@media screen {
+  html {
+    --bar-gutter: 5.6%;
+    --top-bar: 84px;
+    --bottom-bar: calc(66px + env(safe-area-inset-bottom));
+    --stage-height: calc(100svh - var(--top-bar) - var(--bottom-bar));
+    scroll-padding-block: calc(var(--top-bar) + 12px)
+      calc(var(--bottom-bar) + 12px);
+    overflow-y: scroll;
+  }
+  body {
+    padding-bottom: var(--bottom-bar);
+  }
+}
+.dk-status #navigation {
+  gap: clamp(22px, 2.5vw, 42px);
+}
+#navigation [aria-current] {
+  position: relative;
+}
+#navigation [aria-current]::before {
+  left: -10px;
+}
+#navigation [aria-current]::after {
+  right: -10px;
+}
+.dk-status :is(#navigation a, .github-link) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.dk-status .github-link {
+  margin-right: auto;
+  margin-left: clamp(22px, 2.5vw, 42px);
+}
+.dk-status .hints {
+  margin-right: auto;
+}
+.dk-status > .clock {
+  margin-left: clamp(16px, 2.5vw, 40px);
+}
+.dk-status time {
+  min-width: 8ch;
+}
+.dk-status .shortcuts [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.dk-status summary {
+  list-style: none;
+}
+.dk-status .shortcuts a:hover {
+  background: var(--glow);
+}
+.dk-status .shortcuts .compact-link {
+  display: none;
+}
+:root:not([data-js]) .dk .hints {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .dk-status .hints {
+    display: none;
+  }
+  .dk-status .github-link {
+    margin-left: auto;
+  }
+}
+@media (min-width: 741px) and (max-width: 900px) {
+  .dk-status {
+    font-size: 13px;
+  }
+  .dk-status #navigation {
+    gap: 18px;
+  }
+}
+@media (max-width: 740px) {
+  .dk-status #navigation {
+    display: none;
+  }
+  .dk-status .shortcuts .compact-link {
+    display: block;
+  }
+  .dk-status .directory:has([aria-current]) summary {
+    color: var(--g);
+  }
+}
+@media (max-width: 900px) {
+  html {
+    --bar-gutter: 4%;
+  }
+  .dk-header nav {
+    gap: 26px;
+    font-size: 14px;
+  }
+  .dk .tools {
+    gap: 10px;
+  }
+  .dk .tools button + button {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 740px) {
+  html {
+    --top-bar: 105px;
+    --bottom-bar: calc(52px + env(safe-area-inset-bottom));
+  }
+  .dk-header {
+    flex-wrap: wrap;
+    padding-top: 7px;
+  }
+  .dk-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 0;
+  }
+  .dk-status {
+    font-size: 12px;
+  }
+  .dk .clock span {
+    display: none;
+  }
+  .dk-status .github-link {
+    margin-inline: 0;
+    gap: 8px;
+  }
+  .dk-status > .clock {
+    margin-left: 0;
+    gap: 8px;
+  }
+  .dk .extras,
+  .dk .shortcuts {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+  }
+  .dk .extras {
+    position: absolute;
+  }
+}
+@media (max-width: 385px) {
+  .dk-header nav [aria-current]::before {
+    left: -9px;
+  }
+  .dk-header nav [aria-current]::after {
+    right: -9px;
+  }
+}
+@media (max-width: 370px) {
+  .dk-header nav {
+    font-size: 13px;
+  }
+  .dk-header nav [aria-current]::before {
+    left: -8px;
+  }
+  .dk-header nav [aria-current]::after {
+    right: -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk .preferences [data-motion-toggle] {
+    display: none;
+  }
+}
+[data-motion='paused'] .dk * {
+  animation: none !important;
+  transition: none !important;
+}
+@media print {
+  .dk-header,
+  .dk-status,
+  .crt::after {
+    display: none !important;
+  }
+}

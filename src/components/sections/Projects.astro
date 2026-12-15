@@ -1,9 +1,10 @@
 ---
-/** Collection-driven project grid; filters progressively enhance the complete static listing. */
+/** Without JavaScript the full collection remains readable in order. */
+import { ArrowUpRight, ChevronDown } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import '../../styles/projects.css';
 import ProjectCard from '../ProjectCard.astro';
-import { copy, categories, type Locale } from '../../i18n';
+import { copy, categories, projectPath, type Locale } from '../../i18n';
 import { identity, identityPath } from '../../i18n/identity';
 import SectionLabel from '../ui/SectionLabel.astro';
 import { matrix } from '../../i18n/matrix';
@@ -14,12 +15,12 @@ interface Props {
 }
 const { locale, withCatalogLink = false } = Astro.props;
 const t = copy[locale];
-const projects = (
-  await getCollection(
-    'projects',
-    ({ data }) => !data.draft && !!data.illustration,
-  )
+const labels = matrix[locale];
+const published = (
+  await getCollection('projects', ({ data }) => !data.draft)
 ).sort((a, b) => a.data.order - b.data.order);
+const projects = published.filter(({ data }) => data.illustration);
+const studies = published.filter(({ data }) => !data.illustration);
 const publishedCategories = categories.filter((category) =>
   projects.some((project) => project.data.categories.includes(category)),
 );
@@ -29,14 +30,13 @@ const publishedCategories = categories.filter((category) =>
   <div class="section-heading">
     <div>
       <SectionLabel section="projects" />
-      <h2 id="projects-title">{matrix[locale].selection}</h2>
+      <h2 id="projects-title">{labels.selection}</h2>
     </div>
   </div>
   <div class="filter-bar" hidden>
     <div class="filters" role="group" aria-label={t.filters}>
       <button data-filter="all" aria-pressed="true">
         {t.all}
-        <span>{projects.length}</span>
       </button>
       {publishedCategories.map((category) => (
         <button data-filter={category} aria-pressed="false">
@@ -44,11 +44,19 @@ const publishedCategories = categories.filter((category) =>
         </button>
       ))}
     </div>
+    <div class="project-filter-compact">
+      <select class="project-filter-select" aria-label={t.filters}>
+        <option value="all">{labels.allAreas}</option>
+        {publishedCategories.map((category) => (
+          <option value={category}>{t.category[category]}</option>
+        ))}
+      </select>
+      <ChevronDown size={16} aria-hidden="true" />
+    </div>
     <p
       class="filter-count mono"
       role="status"
-      aria-live="polite"
-      data-one={locale === 'en' ? 'project' : 'projeto'}
+      data-one={labels.project}
       data-many={t.results}
     >
       {projects.length} {t.results}
@@ -67,6 +75,17 @@ const publishedCategories = categories.filter((category) =>
     <p>{t.diagramNote}</p>
     <SystemDiagram locale={locale} client:visible />
   </details>
+  <section class="other-studies" id="catalogo" aria-labelledby="other-title">
+    <h3 id="other-title">
+      {locale === 'en' ? 'More case studies' : 'Outros estudos de caso'}
+    </h3>
+    {studies.map(({ data }) => (
+      <a class="text-link" href={projectPath(data.slug, locale)}>
+        {data.content[locale].title}
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
+    ))}
+  </section>
   {withCatalogLink && (
     <a
       class="button secondary directory-action"
@@ -77,33 +96,39 @@ const publishedCategories = categories.filter((category) =>
   )}
 </section>
 <script>
-  const bar = document.querySelector<HTMLElement>('.filter-bar');
-  const grid = document.querySelector('.project-grid');
+  const section = document.querySelector('#projects')!;
+  const bar = section.querySelector<HTMLElement>('.filter-bar')!;
+  const buttons = bar.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const select = bar.querySelector('select')!;
+  const status = bar.querySelector<HTMLElement>('.filter-count')!;
+  const empty = section.querySelector<HTMLElement>('.filter-empty')!;
   const cards = Array.from(
-    document.querySelectorAll<HTMLElement>('.project-card'),
+    section.querySelectorAll<HTMLElement>('.project-card'),
   );
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  if (bar) bar.hidden = false;
-  buttons.forEach((button) =>
-    button.addEventListener('click', () => {
-      const category = button.dataset.filter;
-      buttons.forEach((item) =>
-        item.setAttribute('aria-pressed', String(item === button)),
+  function filter(category: string) {
+    select.value = category;
+    for (const button of buttons) {
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.filter === category),
       );
-      let count = 0;
-      cards.forEach((card) => {
-        const visible =
-          category === 'all' ||
-          card.dataset.categories?.split(' ').includes(category ?? '');
-        card.hidden = !visible;
-        if (visible) count++;
-      });
-      grid?.classList.toggle('single-result', count === 1);
-      const status = document.querySelector<HTMLElement>('.filter-count');
-      if (status)
-        status.textContent = `${count} ${count === 1 ? status.dataset.one : status.dataset.many}`;
-      const empty = document.querySelector<HTMLElement>('.filter-empty');
-      if (empty) empty.hidden = count !== 0;
-    }),
-  );
+    }
+    let count = 0;
+    for (const card of cards) {
+      const matches =
+        category === 'all' ||
+        card.dataset.categories!.split(' ').includes(category);
+      card.toggleAttribute('data-filtered-out', !matches);
+      if (matches) count++;
+    }
+    empty.hidden = count > 0;
+    status.textContent = `${count} ${count === 1 ? status.dataset.one : status.dataset.many}`;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => filter(button.dataset.filter!));
+  }
+  select.addEventListener('change', () => filter(select.value));
+  filter(select.value);
+  bar.hidden = false;
 </script>

@@ -4,11 +4,15 @@ Portfólio profissional de Daniel Ricardo Kulique dos Passos, estudante de Ciên
 
 Astro estático, TypeScript strict, Tailwind CSS, Lucide Icons e ilhas Vue somente nas experiências interativas. Interface e oito estudos em português e inglês, com fontes verificáveis, instruções de execução e limitações técnicas. O Laboratório de Engenharia oferece uma demonstração A* completa, processada localmente.
 
-## Interface Matrix
+## Interface DK.ME
 
-O tema escuro abre a primeira visita. O cabeçalho preserva a escolha de tema e oferece o terminal local nos dois idiomas. Use `help` para consultar os comandos, Tab para completar, ↑ e ↓ para navegar no histórico e Esc para sair. A chuva decorativa pode ser pausada no botão do retrato ou com `matrix`. A preferência de movimento reduzido do sistema tem prioridade.
+O início abre em tema escuro, com CRT ligado e som desligado. Clique nos atalhos ou use as setas e Enter para abrir Projetos, Sobre mim e Contato. As setas também percorrem os seis destaques em Projetos. Esc volta para o início. No desktop, arraste a barra verde para mover a janela.
 
-A fotografia de origem e a prévia conceitual ficam fora do Git. O Astro gera as variantes responsivas a partir de `src/assets/images/daniel-foto3.webp`. A página funciona sem buscar imagens, modelos ou fontes externas.
+Todas as páginas compartilham as barras do DK.ME. A superior abre as janelas do início e mantém os controles de som e CRT. Essas preferências valem na aba atual. A inferior mantém GitHub, idioma, menu e hora de Brasília. Catálogo, Pesquisa, Links e Laboratório ficam nessa barra e passam para o menu em telas de até 740 px. O menu também oferece perfil, tecnologias, tema, movimento e terminal. Role a página inicial para explorar as demonstrações e o perfil completo. Sem JavaScript, os atalhos levam às seções estáticas.
+
+No terminal local, use `help` para consultar os comandos, Tab para completar, ↑ e ↓ para navegar no histórico e Esc para sair. O comando `matrix` pausa ou retoma as animações, incluindo a transição entre janelas e as demonstrações de projetos. A preferência de movimento reduzido do sistema tem prioridade.
+
+A ilustração das mãos e o recorte do retrato ficam em `src/assets/images/`. A foto aparece apenas na janela Sobre mim. A página funciona sem buscar imagens, modelos ou fontes externas.
 
 ## Executar localmente
 
@@ -22,15 +26,17 @@ npm run dev
 
 Abra a URL local informada pelo Astro, normalmente http://localhost:4321. As rotas abaixo formam pares de idioma.
 
-| Conteúdo                | Português           | English                |
-| ----------------------- | ------------------- | ---------------------- |
-| Início                  | `/`                 | `/en/`                 |
-| Projetos e repositórios | `/projetos/`        | `/en/projects/`        |
-| Pesquisa e extensão     | `/pesquisa/`        | `/en/research/`        |
-| Produções acadêmicas    | `/producoes/`       | `/en/publications/`    |
-| Central de links        | `/links/`           | `/en/links/`           |
-| Laboratório             | `/lab/`             | `/en/lab/`             |
-| Estudos de caso         | `/projects/<slug>/` | `/en/projects/<slug>/` |
+| Conteúdo                | Português                 | English                      |
+| ----------------------- | ------------------------- | ---------------------------- |
+| Início                  | `/`                       | `/en/`                       |
+| Projetos e repositórios | `/projetos/`              | `/en/projects/`              |
+| Pesquisa e extensão     | `/pesquisa/`              | `/en/research/`              |
+| Publicações acadêmicas  | `/pesquisa/#publications` | `/en/research/#publications` |
+| Central de links        | `/links/`                 | `/en/links/`                 |
+| Laboratório             | `/lab/`                   | `/en/lab/`                   |
+| Estudos de caso         | `/projects/<slug>/`       | `/en/projects/<slug>/`       |
+
+A página de Pesquisa inclui os registros acadêmicos e os filtros de título, ano e modalidade. As rotas antigas de produções redirecionam para Pesquisa pelo arquivo `public/_redirects` no Cloudflare e na prévia de produção local.
 
 Para analisar o build com os mesmos headers/CSP de produção:
 
@@ -64,7 +70,7 @@ Relatórios HTML/JSON: `artifacts/lighthouse/`. Compare execuções locais sob a
 
 ```text
 src/
-  components/{layout,sections,interactive,ui,lab,effects,demos}/
+  components/{home,layout,sections,interactive,ui,lab,effects,demos}/
   content/{projects,publications,activities}/  # coleções e esquemas editoriais
   data/                   # perfil, links autorizados e catálogo revisado
   i18n/                   # traduções da interface e do laboratório
@@ -83,11 +89,11 @@ docs/                     # arquitetura, inventário, validação e publicação
 
 ## Projetos e contato
 
-A seleção reúne Plataforma de Cursos Online, Jogo de Cores, Colônia de Formigas, Modelagem de Sistema Educacional, Reservas de Salas e Jogo 2D com Geração Procedural. Cada projeto apresenta uma demonstração SVG com descrição acessível e controles locais. Com movimento reduzido, o visitante pode avançar uma etapa por vez. O Jogo de Cores também permite comparar os símbolos em tons de cinza.
+A seleção reúne Plataforma de Cursos Online, Jogo de Cores, Colônia de Formigas, Modelagem de Sistema Educacional, Reservas de Salas e Jogo 2D com Geração Procedural. Os seis destaques aparecem em uma coluna, com filtros por área e links para os demais estudos ao final. Cada destaque apresenta uma demonstração SVG com descrição acessível e controles locais. Com movimento reduzido, o visitante pode avançar uma etapa por vez. O Jogo de Cores também permite comparar os símbolos em tons de cinza.
 
 Os estudos de Pipeline ANS e Dungeon 2D continuam no catálogo. As páginas individuais preservam fontes, artefatos técnicos e orientações de execução. A [revisão editorial](docs/CONTENT_INVENTORY.md) identifica os recortes e as adaptações das ilustrações.
 
-GitHub, LinkedIn, Lattes e o repositório do portfólio foram fornecidos pelo proprietário e aparecem na apresentação, no rodapé e na central de links. As ações de e-mail e currículo dependem de autorização explícita.
+GitHub, LinkedIn, Lattes e o repositório do portfólio foram fornecidos pelo proprietário e aparecem em Contato e na Central de links. O rodapé da Central oferece atalhos internos. Nas demais páginas, o rodapé mantém os links profissionais. As ações de e-mail e currículo dependem de autorização explícita.
 
 ## Atualizar o catálogo e as produções
 

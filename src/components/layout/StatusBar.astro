@@ -1,0 +1,128 @@
+---
+import { Menu, Sun, Moon, SquareTerminal, Pause, Play } from '@lucide/astro';
+import { publicProfiles } from '../../data/links';
+import { copy, home, type Locale } from '../../i18n';
+import { desktop } from '../../i18n/desktop';
+import { identity, identityPath } from '../../i18n/identity';
+import { matrix } from '../../i18n/matrix';
+import Icon from '../home/Icon.astro';
+const { locale, alternate } = Astro.props as {
+  locale: Locale;
+  alternate: string;
+};
+const t = desktop[locale];
+const m = matrix[locale];
+const labels = copy[locale];
+const other = locale === 'en' ? 'pt-BR' : 'en';
+const language = other === 'en' ? 'EN' : 'PT';
+const base = home(locale);
+const path = Astro.url.pathname;
+const pages = identity[locale];
+const links = [
+  [identityPath('projects', locale), t.catalog],
+  [identityPath('research', locale), pages.research, 'research'],
+  [identityPath('links', locale), pages.links],
+  [base + 'lab/', m.lab, 'engineering'],
+] as const;
+const current = (href: string) =>
+  path === href
+    ? 'page'
+    : href === identityPath('projects', locale) &&
+        path.startsWith(base + 'projects/')
+      ? 'location'
+      : undefined;
+---
+
+<aside class="dk dk-status" aria-label={t.status}>
+  <div class="row hints">
+    <kbd>←</kbd>
+    <kbd>→</kbd>
+    {t.navigate}
+    <kbd>Enter</kbd>
+    {t.open}
+  </div>
+  <nav id="navigation" aria-label={t.pages}>
+    {links.map(([href, label, section]) => (
+      <a href={href} data-section={section} aria-current={current(href)}>
+        {label}
+      </a>
+    ))}
+  </nav>
+  <a
+    class="row github-link"
+    href={publicProfiles.github}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <Icon name="github" />
+    GitHub
+  </a>
+  <div class="extras">
+    <a
+      class="language"
+      lang={other}
+      aria-label={language + ' — ' + labels.language}
+      href={alternate}
+    >
+      {language}
+    </a>
+    <details class="directory">
+      <summary aria-label={labels.menu} title={labels.menu}>
+        <Menu size={18} aria-hidden="true" />
+      </summary>
+      <div class="shortcuts">
+        {links.map(([href, label, section]) => (
+          <a
+            class="compact-link"
+            href={href}
+            data-section={section}
+            aria-current={current(href)}
+          >
+            {label}
+          </a>
+        ))}
+        <a href={base + '#profile'}>{t.profile}</a>
+        <a data-section="stack" href={base + '#stack'}>
+          {labels.stack}
+        </a>
+        <div class="row preferences">
+          <button
+            type="button"
+            class="theme-toggle"
+            aria-label={labels.theme}
+            title={labels.theme}
+          >
+            <Sun class="sun" size={19} />
+            <Moon class="moon" size={19} />
+          </button>
+          <button
+            type="button"
+            data-motion-toggle
+            data-pause={m.pause}
+            data-play={m.play}
+            aria-label={m.pause}
+            title={m.pause}
+          >
+            <Pause class="pause" size={18} />
+            <Play class="play" size={18} />
+          </button>
+          <button
+            type="button"
+            data-terminal-open
+            aria-controls="terminal"
+            aria-haspopup="dialog"
+            aria-label={m.terminal}
+            title={m.terminal}
+          >
+            <SquareTerminal size={21} />
+          </button>
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="clock">
+    <Icon name="clock" />
+    <time></time>
+    <span>BRT</span>
+  </div>
+</aside>

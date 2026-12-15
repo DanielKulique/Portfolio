@@ -1,0 +1,144 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../../data/profile';
+import { publicProfiles } from '../../data/links';
+import { copy, projectPath, type Locale } from '../../i18n';
+import { desktop } from '../../i18n/desktop';
+import { identity, identityPath } from '../../i18n/identity';
+import portrait from '../../assets/images/daniel-foto3.webp';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = desktop[locale];
+const labels = copy[locale];
+const projects = (
+  await getCollection(
+    'projects',
+    ({ data }) => !data.draft && !!data.illustration,
+  )
+)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data }) => {
+    const [name, description] = t.projects[data.illustration!];
+    return { name, description, ...data };
+  });
+const two = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="window" aria-labelledby="caption" hidden>
+  <div class="bar">
+    <span id="caption"></span>
+    <button type="button" data-open="" aria-label={t.close}>
+      ×
+    </button>
+  </div>
+  <div class="content">
+    <div
+      class="split"
+      data-panel="projects"
+      data-title={labels.projects + '.dir'}
+      hidden
+    >
+      <div class="list" role="group" aria-label={labels.projects}>
+        {projects.map(({ name }, i) => (
+          <button type="button" aria-pressed={i === 0}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {projects.map(
+          ({ name, description, technologies, slug, repository }, i) => (
+            <div class="detail" hidden={i !== 0}>
+              <div class="tag">
+                {t.project.toUpperCase()} {two(i + 1)} / {two(projects.length)}
+              </div>
+              <h2>{name}</h2>
+              <p>{description}</p>
+              <div class="tag">{technologies.join(' · ')}</div>
+              <div class="row study-actions">
+                <a class="action" href={projectPath(slug, locale)}>
+                  {labels.evidence}
+                </a>
+                {repository && (
+                  <a
+                    class="action"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={repository}
+                  >
+                    GitHub
+                  </a>
+                )}
+                <a
+                  class="catalog"
+                  href={identityPath('projects', locale)}
+                  title={identity[locale].allProjects}
+                >
+                  {t.catalog}
+                </a>
+              </div>
+            </div>
+          ),
+        )}
+      </div>
+    </div>
+    <div class="split" data-panel="about" data-title={t.about + '.exe'} hidden>
+      <img
+        class="photo"
+        src={portrait.src}
+        width={portrait.width}
+        height={portrait.height}
+        alt={profile.name}
+        loading="lazy"
+      />
+      <div>
+        <span class="tag">UTFPR · {profile.campus.toUpperCase()}</span>
+        <h2>{profile.name}</h2>
+        <p>{t.bio}</p>
+        <p>{t.research}</p>
+        <div class="row">
+          <a
+            class="action"
+            href={publicProfiles.lattes}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Lattes
+          </a>
+          <a
+            class="action"
+            href={publicProfiles.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+    <div
+      class="contact"
+      data-panel="contact"
+      data-title={labels.contact + '.txt'}
+      hidden
+    >
+      <span class="tag">&gt; {labels.contact.toLowerCase()}</span>
+      <h2>{t.invitation}</h2>
+      <p>{t.message}</p>
+      <div class="row">
+        {profile.links
+          .filter((link) => link.authorized && link.kind !== 'portfolio')
+          .map(({ href, label }) => (
+            <a
+              class="action"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {label}
+            </a>
+          ))}
+      </div>
+    </div>
+  </div>
+</section>

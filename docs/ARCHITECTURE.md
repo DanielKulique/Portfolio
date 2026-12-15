@@ -5,11 +5,12 @@
 Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Content Collections e um snapshot local de metadados públicos do GitHub. O Wrangler serve o conteúdo de `dist/` via Cloudflare Workers Static Assets, sem script de aplicação.
 
 - `BaseLayout`: documento semântico, idioma, SEO, Person/WebSite em JSON-LD e shell compartilhado.
-- `Hero`: nome, especialidade, disponibilidade, formação, links confirmados e o recorte local responsivo.
+- `Header` e `StatusBar` pertencem ao `BaseLayout` nas duas línguas, inclusive nas páginas 404. `bars.ts` controla relógio, som, CRT, menu, pausa e teclado. `desktop.ts` cuida das janelas do início e da transição Matrix. A altura disponível para as janelas e o espaço de rolagem vêm das dimensões das barras em `bars.css`.
+- `SiteLogo` fornece o átomo do DK.ME para os cabeçalhos e o rodapé. A janela Sobre mim contém o retrato local.
 - `ProfessionalLinks` + `src/data/profile.ts`: um contrato tipado para contatos e currículo autorizado; ações ausentes não são renderizadas.
 - `Projects` e `ProjectCard`: seleção ordenada, filtros derivados dos projetos publicados e ações de estudo/código/demonstração.
 - `ProjectsPage`: reutiliza a seleção e apresenta o catálogo por categoria. A rotina `update:github` cruza a API pública com a lista editorial de revisões e atualiza o snapshot local atomicamente.
-- `ResearchPage`, `PublicationsPage` e `PublicationCard`: coleções estáticas vinculadas por ID de atividade, com navegação recíproca. Busca por título e filtros combinados de ano e modalidade são aplicados em HTML pré-renderizado.
+- `ResearchPage` integra `Publications` e `PublicationCard` com links recíprocos por ID de atividade na mesma página. Busca por título e filtros combinados de ano e modalidade são aplicados em HTML pré-renderizado.
 - `LinkHub` e `QRCode`: links autorizados compartilhados com a apresentação e o rodapé. A geração SVG ocorre no build a partir de `SITE_URL`, com conversão PNG no navegador e compartilhamento ou cópia do endereço.
 - `ProjectEvidence`: captura original, protótipo, trecho de código ou saída real de teste com proveniência explícita. O Astro otimiza imagens locais.
 - `CaseStudy`: visão geral, problema/objetivo, contexto, contribuição, arquitetura, implementação, decisões, desafios, evidências, testes, resultados, limites, aprendizados, execução e fontes.
@@ -22,9 +23,9 @@ Astro gera HTML por rota, sem SSR, API obrigatória ou banco. O build lê Conten
 
 ## Interações Matrix
 
-A preferência de tema e a pausa são lidas antes do corpo. O build incorpora o código de `public/theme.js` e inclui seu hash na CSP. Nas páginas de texto o carregamento da Manrope começa no cabeçalho. Na home o recurso prioritário é o retrato.
+A preferência de tema e a pausa são lidas antes do corpo. O build incorpora o código de `public/theme.js` e inclui seu hash na CSP. Nas páginas de texto o carregamento da Manrope começa no cabeçalho. Na página inicial, a imagem das mãos tem prioridade no carregamento.
 
-O Canvas 2D guarda os glifos em uma textura auxiliar. ResizeObserver recalcula o quadro após mudança de tamanho. IntersectionObserver, visibilidade da aba e preferências de movimento controlam a leitura do relógio de animação. Os gráficos das seções de pesquisa e laboratório usam SVG estático. As introduções continuam legíveis com scripts desativados.
+A transição Matrix usa Canvas 2D e recorta a seção anterior na altura do caractere luminoso de cada coluna. Uma nova navegação, rolagem ou mudança de tamanho encerra a transição em curso. Os gráficos das seções de pesquisa e laboratório usam SVG estático. As introduções continuam legíveis com scripts desativados.
 
 O botão do terminal abre um diálogo nativo e importa `src/lib/terminal/commands.ts` sob demanda. Os comandos são chaves de um Map local. O histórico guarda até 60 entradas em memória e é descartado ao trocar de documento. A saída de texto usa textContent. Os links vêm dos contatos permitidos e os destinos internos usam os mesmos identificadores do HTML. Nenhuma entrada é enviada ao servidor.
 
@@ -34,13 +35,13 @@ Os JSONs em `src/content/projects` possuem slug, draft, ordem, categorias, tecno
 
 Os oito estudos têm fontes públicas fixadas por commit. Screenshot, protótipo, código e saída de teste não são intercambiáveis; cada legenda identifica o tipo real. Modelagem UML não é apresentada como sistema implementado, e uma demonstração independente não representa o executável C++.
 
-Todos os estudos com `!draft` recebem rotas em `getStaticPaths`. Na seleção, `illustration` indica qual das seis cenas acompanha o projeto e `contextLabel` identifica seu contexto nos dois idiomas. Os demais estudos publicados ficam em “Outros estudos de caso” no catálogo. Nenhum rascunho é enviado às ilhas Vue.
+Todos os estudos com `!draft` recebem rotas em `getStaticPaths`. Na seleção, `illustration` indica qual das seis cenas acompanha o projeto e `contextLabel` identifica seu contexto nos dois idiomas. Os demais estudos publicados ficam em “Outros estudos de caso” na página inicial e no catálogo. Nenhum rascunho é enviado às ilhas Vue.
 
 O Astro produz as cenas acessíveis em SVG durante o build, incluindo os caminhos da arena e as rodadas de exploração da colônia. `src/lib/demos/player.ts` compartilha um ciclo de `requestAnimationFrame` entre as cenas visíveis, com limite de 30 quadros por segundo. `IntersectionObserver` acompanha cada figura, inclusive após a filtragem. A pausa global, a aba oculta e a preferência de movimento reduzido suspendem a reprodução. Sem JavaScript, as figuras completas e os links dos estudos continuam disponíveis.
 
 ## Idiomas e SEO
 
-Os pares novos são `/projetos/` e `/en/projects/`, `/pesquisa/` e `/en/research/`, `/producoes/` e `/en/publications/`, `/links/` e `/en/links/`. A home, o laboratório e as rotas históricas `/projects/<slug>/` e `/en/projects/<slug>/` continuam disponíveis. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
+Projetos, Pesquisa e Central de links têm rotas em português e inglês. Os endereços antigos `/producoes/` e `/en/publications/` redirecionam para `/pesquisa/` e `/en/research/` com HTTP 301. Os identificadores de cada publicação foram preservados. A home, o laboratório e as rotas históricas `/projects/<slug>/` e `/en/projects/<slug>/` continuam disponíveis. O seletor mantém rota correspondente e fragmento. Interface, laboratório, estudos e metadados são traduzidos. Identificadores do código e títulos de fontes originais permanecem como publicados.
 
 Com `SITE_URL` configurada (ou `CF_PAGES_URL` em builds legados do Pages), o build emite canonical/hreflang/x-default absolutos, Open Graph com cartão por idioma, sitemap e robots. JSON-LD Person contém somente nome, formação textual e perfis confirmados; WebSite é emitido com a origem configurada. A serialização escapa `<` antes da inserção no HTML.
 
@@ -52,7 +53,7 @@ O 404 padrão é pt-BR; `en/404.html` atende caminhos ingleses. Astro emite inic
 
 Menu, filtros e tema usam scripts nativos tipados. Sem JavaScript, o conteúdo dos projetos/estudos continua disponível. O laboratório informa a necessidade de JS para executar o experimento e mantém explicação estática. Tab/Enter/Espaço e setas cobrem os controles apropriados; a grade usa roving tabindex. Os estados são anunciados e os endpoints não se sobrepõem.
 
-Reduced motion remove transições e mostra o resultado da busca sem animação automática. O skip link só aparece ao receber foco visível. Estilos de impressão removem navegação e controles, mantêm conteúdo legível e evitam o skip link sobreposto ao PDF. A grade decorativa foi contida na hero para corrigir overflow real em tablet.
+Reduced motion remove transições e mostra o resultado da busca sem animação automática. O skip link só aparece ao receber foco visível. Estilos de impressão removem navegação e controles, mantêm conteúdo legível e evitam o skip link sobreposto ao PDF.
 
 ## Segurança e validação
 

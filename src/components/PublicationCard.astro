@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n';
-import { identity, identityPath } from '../i18n/identity';
+import { identity } from '../i18n/identity';
 interface Props {
   publication: CollectionEntry<'publications'>;
   projectTitle: string;
@@ -24,9 +24,9 @@ const t = identity[locale];
   <p class="eyebrow">
     {data.event.short} · {t.types[data.type]}
   </p>
-  <h3 lang="pt-BR" data-publication-title>
+  <h4 lang="pt-BR" data-publication-title>
     {data.title}
-  </h3>
+  </h4>
   <p>{data.authors.join(' · ')}</p>
   <dl>
     <div>
@@ -44,10 +44,7 @@ const t = identity[locale];
     <div>
       <dt>{t.relatedProject}</dt>
       <dd>
-        <a
-          class="text-link"
-          href={`${identityPath('research', locale)}#${data.relatedProject}`}
-        >
+        <a class="text-link" href={`#${data.relatedProject}`}>
           {projectTitle}
         </a>
       </dd>

@@ -23,9 +23,6 @@ function decode(label: HTMLElement) {
 }
 
 export function observeSections() {
-  const links = document.querySelectorAll<HTMLAnchorElement>(
-    '#navigation [data-section]',
-  );
   const sections = document.querySelectorAll<HTMLElement>('main > section[id]');
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
@@ -50,22 +47,4 @@ export function observeSections() {
     }
   });
   for (const section of sections) observer.observe(section);
-  if (!document.querySelector('.hero')) return;
-  function active() {
-    let id = '';
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= innerHeight * 0.35)
-        id = section.id;
-    }
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2)
-      id = 'contact';
-    links.forEach((link) => {
-      if (link.dataset.section === id)
-        link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  active();
-  window.addEventListener('scroll', active, { passive: true });
-  window.addEventListener('resize', active);
 }

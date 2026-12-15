@@ -8,6 +8,8 @@ import '../styles/evolution.css';
 import '../styles/lab.css';
 import '../styles/matrix.css';
 import '../styles/sections.css';
+import '../styles/bars.css';
+import StatusBar from '../components/layout/StatusBar.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import Terminal from '../components/interactive/Terminal.astro';
@@ -21,6 +23,7 @@ interface Props {
   noindex?: boolean;
 }
 const { locale, title, description, alternate, noindex = false } = Astro.props;
+const isHome = Astro.url.pathname === home(locale);
 const canonical =
   Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const other = Astro.site ? new URL(alternate, Astro.site) : alternate;
@@ -65,8 +68,8 @@ const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- On home pages the portrait takes network priority. Other routes lead with text. -->
-    {Astro.url.pathname !== home(locale) && (
+    <!-- The desktop artwork takes priority on the landing pages. -->
+    {!isHome && (
       <link
         rel="preload"
         as="font"
@@ -78,7 +81,7 @@ const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#020704" />
+    <meta name="theme-color" content={isHome ? '#060907' : '#020704'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {canonical && <link rel="canonical" href={canonical} />}
     {!noindex && canonical && (
@@ -134,15 +137,37 @@ const structuredJson = JSON.stringify(structured).replaceAll('<', '\\u003c');
     )}
     <script is:inline set:html={preferences} />
   </head>
-  <body>
+  <body class="crt">
     <a class="skip-link" href="#main">
       {copy[locale].skip}
     </a>
-    <Header locale={locale} alternate={alternate} />
+    <Header locale={locale} />
+    <StatusBar locale={locale} alternate={alternate} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />
     <Terminal locale={locale} />
+    <script>
+      import { mountBars } from '../lib/bars';
+      mountBars();
+      document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+        const next =
+          document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          /* Storage may be disabled; the current page still works. */
+        }
+      });
+      const alternate = document.querySelector<HTMLAnchorElement>('.language');
+      function syncLanguageLink() {
+        if (alternate) alternate.hash = location.hash;
+      }
+      syncLanguageLink();
+      window.addEventListener('hashchange', syncLanguageLink);
+      alternate?.addEventListener('click', syncLanguageLink);
+    </script>
   </body>
 </html>

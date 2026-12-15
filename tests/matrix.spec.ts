@@ -7,79 +7,42 @@ async function command(page: Page, value: string) {
   await input.press('Enter');
 }
 
-test('portrait, rain lifecycle, default theme, persistent pause and reduced motion', async ({
+test('the profile uses the About window, with persistent pause and reduced motion', async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  const portrait = page.locator('.portrait');
-  await expect(portrait).toHaveAttribute(
-    'srcset',
-    /240w.*400w.*512w.*640w.*719w$/,
-  );
-  await portrait.evaluate((img: HTMLImageElement) => img.decode());
-  await expect(portrait).toHaveCSS('filter', 'none');
-  const box = await portrait.boundingBox();
-  const scene = await page.locator('.portrait-scene').boundingBox();
-  expect(box!.width / box!.height).toBeCloseTo(719 / 906, 2);
-  const width = page.viewportSize()!.width;
-  const maxHeight = width > 700 ? width * 0.6 : scene!.height;
-  expect(box!.height).toBeCloseTo(
-    Math.min(scene!.height * 0.8835, maxHeight),
+  await expect(page.locator('.hero, .portrait-scene, canvas.rain')).toHaveCount(
     0,
   );
-  const cursorWidth = await page
-    .locator('.cursor')
-    .evaluate(
-      (el) =>
-        el.getBoundingClientRect().width /
-        parseFloat(getComputedStyle(el).fontSize),
-    );
-  expect(cursorWidth).toBeCloseTo(0.174, 3);
-  const title = page.locator('#hero-title');
-  expect(
-    await title.evaluate(
-      (el) =>
-        el.getBoundingClientRect().height /
-        parseFloat(getComputedStyle(el).lineHeight),
-    ),
-  ).toBeLessThan(1.1);
-  const canvas = page.locator('canvas.rain');
-  await expect(canvas).toHaveAttribute('aria-hidden', 'true');
-  await expect(canvas).toHaveAttribute('data-running', 'true');
-  const frame = () =>
-    canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL());
-  const initial = await frame();
-  await expect.poll(async () => (await frame()) !== initial).toBe(true);
-  await page.locator('.motion-switch').click();
-  await expect(canvas).toHaveAttribute('data-running', 'false');
-  await expect(page.locator('.cursor')).toHaveCSS('animation-name', 'none');
-  const frozen = await frame();
-  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 150)));
-  expect((await frame()) === frozen).toBe(true);
-  await page.reload();
-  await expect(page.locator('.motion-switch')).toHaveAccessibleName(
-    'Retomar animações',
-  );
-  await page.locator('.motion-switch').click();
-  await expect(canvas).toHaveAttribute('data-running', 'true');
-  await page
-    .locator('#research')
-    .evaluate((el) =>
-      el.scrollIntoView({ behavior: 'instant', block: 'center' }),
-    );
-  await expect(canvas).toHaveAttribute('data-running', 'false');
+  await expect(page.locator('.photo:visible')).toHaveCount(0);
   await expect(page.locator('.research-graph figcaption')).toContainText(
     'ilustrativo',
   );
-  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(canvas).toHaveAttribute('data-running', 'true');
+  const menu = page.locator('.directory summary');
+  const toggle = page.locator('[data-motion-toggle]');
+  await menu.click();
+  await toggle.click();
+  await expect(page.locator('.blink')).toHaveCSS('animation-name', 'none');
+  await page.reload();
+  await menu.click();
+  await expect(toggle).toHaveAccessibleName('Retomar animações');
+  await toggle.click();
+  await expect(page.locator('.blink')).toHaveCSS('animation-name', 'dk-blink');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(canvas).toHaveAttribute('data-running', 'false');
-  await expect(page.locator('.motion-switch')).toBeHidden();
-  await expect(page.locator('.cursor')).toHaveCSS('animation-name', 'none');
+  await expect(toggle).toBeHidden();
+  await expect(page.locator('.blink')).toHaveCSS('animation-name', 'none');
+  await page.getByRole('link', { name: 'Perfil completo' }).click();
+  await expect(page.locator('#profile')).toBeInViewport();
+  await expect(page.locator('#profile')).toContainText('UTFPR');
+  await page.locator('nav [data-open=about]').click();
+  const portrait = page.locator('[data-panel=about] .photo');
+  await expect(portrait).toBeVisible();
+  await portrait.evaluate((img: HTMLImageElement) => img.decode());
+  await expect(portrait).toHaveAttribute('alt', 'Daniel Kulique');
+  await page.keyboard.press('Escape');
+  await expect(portrait).toBeHidden();
 });
 
 test('local terminal keyboard, literal text, permissions and preferences in PT and EN', async ({
@@ -93,6 +56,7 @@ test('local terminal keyboard, literal text, permissions and preferences in PT a
   for (const locale of ['/', '/en/']) {
     await page.goto(locale);
     const en = locale === '/en/';
+    await page.locator('.directory summary').click();
     const toggle = page.locator('.theme-toggle');
     await toggle.click();
     await toggle.click();
@@ -139,12 +103,17 @@ test('local terminal keyboard, literal text, permissions and preferences in PT a
       );
     }
     await command(page, 'matrix');
-    await expect(page.locator('.rain')).toHaveAttribute(
-      'data-running',
-      'false',
-    );
+    await expect(page.locator('html')).toHaveAttribute('data-motion', 'paused');
+    await expect(page.locator('.blink')).toHaveCSS('animation-name', 'none');
     await command(page, 'matrix');
-    await expect(page.locator('.rain')).toHaveAttribute('data-running', 'true');
+    await expect(page.locator('html')).toHaveAttribute(
+      'data-motion',
+      'running',
+    );
+    await expect(page.locator('.blink')).toHaveCSS(
+      'animation-name',
+      'dk-blink',
+    );
     await command(page, 'theme');
     await expect(page.locator('html')).toHaveAttribute(
       'data-theme',
@@ -178,12 +147,19 @@ test('terminal moves to real sections and the corresponding lab', async ({
     'contact',
     'lab',
   ]) {
+    if (await page.locator('.directory:not([open])').count())
+      await page.locator('.directory summary').click();
     await page.locator('[data-terminal-open]').click();
     await command(page, name);
     const hash = name === 'skills' ? 'stack' : name;
     await expect(page).toHaveURL(name === 'lab' ? '/en/lab/' : '/en/#' + hash);
     await expect(page.locator('dialog')).toBeHidden();
-    if (name !== 'lab') await expect(page.locator('#' + hash)).toBeInViewport();
+    if (['projects', 'about', 'contact'].includes(name)) {
+      await expect(
+        page.locator('[data-panel="' + hash + '"]'),
+      ).toBeInViewport();
+    } else if (name !== 'lab')
+      await expect(page.locator('#' + hash)).toBeInViewport();
   }
   await expect(page.getByRole('grid')).toBeVisible();
 });

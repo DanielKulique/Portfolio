@@ -14,10 +14,7 @@ const { title, contextLabel, summary } = p.content[locale];
 const href = projectPath(p.slug, locale);
 ---
 
-<article
-  class:list={['project-card', { 'featured-project': p.order < 2 }]}
-  data-categories={p.categories.join(' ')}
->
+<article class="project-card" data-categories={p.categories.join(' ')}>
   <div class="project-body">
     <span class="eyebrow project-context">{contextLabel}</span>
     <h3>

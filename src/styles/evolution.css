@@ -83,11 +83,6 @@ h3 {
   padding: 1rem;
   overflow: visible;
 }
-@media (max-width: 1100px) {
-  #navigation {
-    gap: 0.85rem;
-  }
-}
 @media (max-width: 540px) {
   .tech-grid {
     grid-template-columns: 1fr;
@@ -122,9 +117,6 @@ h3 {
   .site-footer,
   .skip-link,
   .filter-bar,
-  .portrait-scene,
-  .hero-actions,
-  .professional-links-hero,
   .architecture-details,
   .lab-controls,
   .case-content aside,
@@ -135,20 +127,6 @@ h3 {
     width: 100%;
     max-width: none;
     margin: 0;
-  }
-  .hero {
-    display: block;
-    padding: 0 0 1rem;
-    border-bottom: 1px solid #ccc;
-  }
-  .hero h1 {
-    font-size: 30pt;
-  }
-  .hero-specialty {
-    font-size: 12pt;
-  }
-  .hero-description {
-    max-width: none;
   }
   .section {
     padding-block: 1.2rem;
@@ -165,9 +143,6 @@ h3 {
   .section-description {
     max-width: none;
     margin-top: 0.5rem;
-  }
-  .project-grid {
-    grid-template-columns: 1fr 1fr;
   }
   .project-card,
   .tech-card,
@@ -247,11 +222,6 @@ h3 {
   .professional-links-default {
     margin-block: 0.7rem;
   }
-  .hero-description {
-    font-size: 10pt;
-    line-height: 1.5;
-  }
-
   .button {
     box-shadow: none;
     border: 1px solid var(--accent);
@@ -292,12 +262,6 @@ h3 {
   align-self: start;
 }
 
-#navigation [aria-current='page'] {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.35rem;
-}
-
 .directory-intro + #projects {
   padding-top: 1.75rem;
 }
@@ -309,31 +273,4 @@ h3 {
 .professional-links-footer {
   column-gap: 1rem;
   row-gap: 0;
-}
-
-.professional-links-hub {
-  margin-top: 1rem;
-}
-
-@media (max-width: 960px) {
-  :root:not([data-js]) .site-header .header-inner {
-    height: auto;
-    min-height: 72px;
-    flex-wrap: wrap;
-  }
-
-  :root:not([data-js]) .site-header #navigation {
-    position: static;
-    display: flex;
-    flex-basis: 100%;
-    order: 1;
-    flex-flow: row wrap;
-    gap: 0 0.5rem;
-    padding: 0;
-    background: transparent;
-  }
-
-  :root:not([data-js]) .site-header .mobile-toggle {
-    display: none;
-  }
 }

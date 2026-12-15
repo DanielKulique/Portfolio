@@ -5,6 +5,16 @@ import { resolve, extname } from 'node:path';
 const root = resolve('dist');
 const port = Number(process.env.PORT || 4321);
 const headerText = await readFile('dist/_headers', 'utf8');
+// Mirror the exact path redirects used by Cloudflare Static Assets.
+const redirects = new Map(
+  (await readFile('dist/_redirects', 'utf8'))
+    .trim()
+    .split('\n')
+    .map((rule) => {
+      const [from, to, status] = rule.split(/\s+/);
+      return [from, { to, status: Number(status) }];
+    }),
+);
 const headers = Object.fromEntries(
   headerText
     .split('\n\n')[0]
@@ -22,6 +32,7 @@ const mime = {
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
+  '.avif': 'image/avif',
   '.png': 'image/png',
   '.woff2': 'font/woff2',
   '.xml': 'application/xml',
@@ -30,10 +41,14 @@ const mime = {
 };
 createServer(async (req, res) => {
   try {
-    const path = resolve(
-      root,
-      '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname),
-    );
+    const url = new URL(req.url, 'http://localhost');
+    const redirect = redirects.get(url.pathname);
+    if (redirect) {
+      res.writeHead(redirect.status, { Location: redirect.to + url.search });
+      res.end();
+      return;
+    }
+    const path = resolve(root, '.' + decodeURIComponent(url.pathname));
     if (path !== root && !path.startsWith(root + '/')) {
       res.writeHead(403);
       res.end();
@@ -46,10 +61,7 @@ createServer(async (req, res) => {
       await stat(file);
     } catch {
       file =
-        root +
-        (new URL(req.url, 'http://localhost').pathname.startsWith('/en/')
-          ? '/en/404.html'
-          : '/404.html');
+        root + (url.pathname.startsWith('/en/') ? '/en/404.html' : '/404.html');
       code = 404;
     }
     const data = await readFile(file);

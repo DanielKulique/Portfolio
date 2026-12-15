@@ -1,0 +1,136 @@
+---
+import PublicationCard from '../PublicationCard.astro';
+import type { Locale } from '../../i18n';
+import { identity } from '../../i18n/identity';
+import type { getScholarship } from '../../data/scholarship';
+type Props = Pick<
+  Awaited<ReturnType<typeof getScholarship>>,
+  'publications' | 'byId'
+> & { locale: Locale };
+const { locale, publications, byId } = Astro.props;
+const t = identity[locale];
+const years = [...new Set(publications.map(({ data }) => data.year))];
+const types = [...new Set(publications.map(({ data }) => data.type))];
+---
+
+<section
+  id="publications"
+  class="publications"
+  aria-labelledby="publications-heading"
+  data-publications
+>
+  <div>
+    <h2 id="publications-heading">{t.publications}</h2>
+    <p>{t.publicationsIntro}</p>
+  </div>
+  <form class="publication-filters" aria-label={t.publications}>
+    <label>
+      {t.search}
+      <input type="search" name="title" />
+    </label>
+    <label>
+      {t.year}
+      <select name="year">
+        <option value="">{t.all}</option>
+        {years.map((year) => (
+          <option value={year}>{year}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      {t.type}
+      <select name="type">
+        <option value="">{t.all}</option>
+        {types.map((type) => (
+          <option value={type}>{t.types[type]}</option>
+        ))}
+      </select>
+    </label>
+  </form>
+  <p role="status" class="publication-status">
+    {t.found} <span data-publication-count>{publications.length}</span>
+  </p>
+  <p data-publication-empty hidden>
+    {t.empty}
+  </p>
+  {years.map((year) => (
+    <section
+      class="publication-year"
+      data-publication-year
+      aria-labelledby={`year-${year}`}
+    >
+      <h3 id={`year-${year}`}>{year}</h3>
+      {publications
+        .filter(({ data }) => data.year === year)
+        .map((publication) => (
+          <PublicationCard
+            publication={publication}
+            projectTitle={
+              byId.get(publication.data.relatedProject)!.data.title[locale]
+            }
+            locale={locale}
+          />
+        ))}
+    </section>
+  ))}
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-publications]');
+  const form = root?.querySelector<HTMLFormElement>('form');
+  if (root && form) {
+    const year = form.querySelector<HTMLSelectElement>('select[name="year"]')!;
+    const type = form.querySelector<HTMLSelectElement>('select[name="type"]')!;
+    const query = form.querySelector<HTMLInputElement>('input')!;
+    const groups = root.querySelectorAll<HTMLElement>(
+      '[data-publication-year]',
+    );
+    const status = root.querySelector<HTMLElement>('[role="status"]')!;
+    const count = status.querySelector<HTMLElement>(
+      '[data-publication-count]',
+    )!;
+    const empty = root.querySelector<HTMLElement>('[data-publication-empty]')!;
+    const normalize = (value: string) =>
+      value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    function filter() {
+      const search = normalize(query.value.trim());
+      let total = 0;
+      for (const group of groups) {
+        let matches = 0;
+        for (const card of group.querySelectorAll<HTMLElement>(
+          '.publication-card',
+        )) {
+          const title =
+            card.querySelector('[data-publication-title]')?.textContent ?? '';
+          card.hidden = !(
+            (!year.value || card.dataset.year === year.value) &&
+            (!type.value || card.dataset.type === type.value) &&
+            normalize(title).includes(search)
+          );
+          if (!card.hidden) matches++;
+        }
+        group.hidden = matches === 0;
+        total += matches;
+      }
+      count.textContent = String(total);
+      empty.hidden = total !== 0;
+    }
+    // A related record may be hidden by an earlier search.
+    const revealRecord = (hash: string) => {
+      const card = document.getElementById(hash.slice(1));
+      if (!card?.matches('.publication-card[hidden]')) return;
+      form.reset();
+      filter();
+      card.scrollIntoView();
+    };
+    document
+      .querySelectorAll<HTMLAnchorElement>('.research-entry a[href^="#"]')
+      .forEach((link) => {
+        link.addEventListener('click', () => revealRecord(link.hash));
+      });
+    window.addEventListener('hashchange', () => revealRecord(location.hash));
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', filter);
+    filter();
+    revealRecord(location.hash);
+  }
+</script>

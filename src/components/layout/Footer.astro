@@ -1,24 +1,34 @@
 ---
-import { home, type Locale } from '../../i18n';
+import SiteLogo from '../ui/SiteLogo.astro';
+import { copy, home, type Locale } from '../../i18n';
 import { identity, identityPath } from '../../i18n/identity';
 import ProfessionalLinks from '../ui/ProfessionalLinks.astro';
 
 const { locale } = Astro.props as { locale: Locale };
+const hub = identityPath('links', locale);
+const t = identity[locale];
 ---
 
 <footer class="site-footer shell">
-  <a
-    href={home(locale)}
-    class="brand"
-    aria-label={`danielkulique — ${identity[locale].home}`}
-  >
-    <span class="prompt-mark" aria-hidden="true">
-      &gt;_
-    </span>
-    danielkulique
-  </a>
-  <ProfessionalLinks locale={locale} variant="footer" />
-  <a class="footer-source" href={identityPath('links', locale)}>
-    {identity[locale].linkHub}
-  </a>
+  <SiteLogo locale={locale} />
+  {Astro.url.pathname === hub ? (
+    <div class="professional-links professional-links-footer">
+      <a class="footer-source" href={identityPath('projects', locale)}>
+        {t.projects}
+      </a>
+      <a class="footer-source" href={identityPath('research', locale)}>
+        {t.research}
+      </a>
+      <a class="footer-source" href={home(locale) + '#contact'}>
+        {copy[locale].contact}
+      </a>
+    </div>
+  ) : (
+    <>
+      <ProfessionalLinks locale={locale} variant="footer" />
+      <a class="footer-source" href={hub}>
+        {t.linkHub}
+      </a>
+    </>
+  )}
 </footer>

@@ -1,12 +1,14 @@
 ---
 import IdentityLayout from './IdentityLayout.astro';
 import type { Locale } from '../../i18n';
-import { identity, identityPath } from '../../i18n/identity';
+import { identity } from '../../i18n/identity';
+import Publications from './Publications.astro';
+import { ArrowDown } from '@lucide/astro';
 import { getScholarship } from '../../data/scholarship';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = identity[locale];
-const { activities, publications } = await getScholarship();
+const { activities, publications, byId } = await getScholarship();
 ---
 
 <IdentityLayout
@@ -15,6 +17,13 @@ const { activities, publications } = await getScholarship();
   title={t.research}
   description={t.researchIntro}
 >
+  <a
+    slot="intro-action"
+    class="text-link directory-action"
+    href="#publications"
+  >
+    {t.publications} <ArrowDown size={17} aria-hidden="true" />
+  </a>
   <div class="shell directory-stack">
     {activities.map(({ id, data }) => (
       <section
@@ -45,15 +54,13 @@ const { activities, publications } = await getScholarship();
         {publications
           .filter((publication) => publication.data.relatedProject === id)
           .map((publication) => (
-            <a
-              class="text-link directory-action"
-              href={`${identityPath('publications', locale)}#${publication.id}`}
-            >
+            <a class="text-link directory-action" href={`#${publication.id}`}>
               {t.relatedPublication}{' '}
               <span lang="pt-BR">({publication.data.event.short})</span>
             </a>
           ))}
       </section>
     ))}
+    <Publications locale={locale} publications={publications} byId={byId} />
   </div>
 </IdentityLayout>
